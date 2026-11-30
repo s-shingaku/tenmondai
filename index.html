@@ -256,6 +256,64 @@ header h1 small{display:block;font-size:11px;color:var(--sub);font-weight:500}
 /* RV1-3（D60 の3・4-2）：ホームの「今日の観測」の枠のすぐ下の、次の一手のボタン（行き先のボタンがホームにないときだけ。角に 37 の「次はここ」） */
 .hmnxgo{position:relative;display:block;width:100%;margin-top:8px;text-align:center;font-size:15px;font-weight:700;padding:9px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff8e1;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--ink)}
 .gnext .nxnew,.hmnxgo .nxnew{right:auto;left:8px;top:-9px}
+
+/* --- UI2（UI 点検 UI1 の T1・T9・P3・P10。文は変えない） --- */
+/* T1：問題を解いているあいだ（body.qplay＝34_home.js）は、いちばん上の「Ｓ進学クラス　灯暦の天文台　社会」の帯を出さず、余白を詰める。「1/○・やめる」の行は上につけたまま（答え合わせの帯でスクロールしても押し出されない） */
+body.qplay header{display:none}
+body.qplay .wrap{padding-top:8px}
+body.qplay .bar{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px 6px;padding:6px 16px}
+body.qplay .hud{margin-bottom:4px}
+body.qplay .timer{margin-bottom:8px}
+@media (max-height:700px){
+ body.qplay .bar{padding:4px 16px;margin-bottom:4px}
+ body.qplay .hud{margin-bottom:2px}
+ body.qplay .hp{font-size:17px}
+ body.qplay .combo{min-height:18px;font-size:14px}
+ body.qplay .timer{margin-bottom:6px}
+ body.qplay .card{padding:10px 12px 12px}
+ body.qplay .card .tag{margin-bottom:2px}
+ body.qplay .card .lead{margin-bottom:4px!important;line-height:1.45}
+ body.qplay .q{font-size:18px;line-height:1.5;margin-bottom:8px}
+ body.qplay .q.sm{font-size:15px;margin-bottom:6px}
+ body.qplay .choices{gap:6px}
+ body.qplay .ch{padding:7px 10px;min-height:44px}
+ body.qplay .ch.txt{font-size:14px;line-height:1.4}
+ body.qplay .ch b{width:24px;height:24px;font-size:13px}
+ body.qplay .decide{margin-top:8px}
+ body.qplay .decide>.btn{padding-top:9px;padding-bottom:9px}
+ body.qplay .oxrow{padding-top:5px;padding-bottom:5px}
+ body.qplay .tlans{min-height:52px;margin:6px 0}
+ body.qplay .tlctl{margin-bottom:8px}
+ body.qplay .tlgrid{grid-template-columns:repeat(4,minmax(56px,64px));gap:6px;margin-bottom:8px}
+ body.qplay .tlp{aspect-ratio:auto;height:54px;min-height:54px;font-size:28px}
+ body.qplay .tkyrow .tkyans{min-height:52px}
+ body.qplay .nenpad{gap:6px;margin:4px auto 6px}
+ body.qplay .nenpad .tkd{aspect-ratio:auto;min-height:50px;height:50px;font-size:24px}
+ body.qplay .nenpad .tlb{min-height:50px;height:50px}
+}
+/* P10：途中の折り返し。行の頭に小さな「ゃ」や「。」を出さない（strict）・最後の行に「る。」だけが落ちないように整える（pretty）・文の中では長い語や「数と単位」を区切りで折り返す（auto-phrase。対応していないブラウザは今のまま）・ふりがなの付いた語は途中で割らない */
+body{line-break:strict;text-wrap:pretty}
+p,li,.q,.lead,.ch,.fb,.note,.why,.oxrow .tx,.kob,.opbub,.tu,.fx,.dlg .card{word-break:auto-phrase;overflow-wrap:break-word}
+ruby{white-space:nowrap}
+/* P3：［答えを見る（★が下がる）］は見た目の大きさは D62 のまま（小さい）で、押せる所だけ上下左右にのばして高さ 44px 以上に */
+.btn.obsee{position:relative}
+.btn.obsee::before{content:"";position:absolute;left:-8px;right:-8px;top:calc(50% - 23px);height:46px}
+/* T2：時代別の正答率の表は、360px でも右の「○％」が枠の外に切れない（列の幅を決め、棒は残りの幅。長い時代の名前は2行に） */
+.erat{table-layout:fixed}
+.erat td:first-child{width:6.6em;white-space:normal;line-height:1.3;word-break:auto-phrase}
+.erat td:last-child{width:3.6em}
+.erat .b{min-width:0}
+/* P4：★の濃い星を文字と同じ黒に（★1 と ★0〈4つともうすい〉の差を大きく。金・青い★・夜空の★は今までどおり） */
+.st{color:#1b1b1b}
+/* P5：押せる所を 44px に（見た目はほぼそのまま）。問題の★の「？」は★の札の上下に押せる所をのばす・年号120 の段のボタンは高さ44・ホームの緑の帯の［見る］［×］は押せる所を44×44（帯の高さは今のまま） */
+.st.tap{position:relative}
+.st.tap::before{content:"";position:absolute;left:-4px;right:-4px;top:calc(50% - 22px);height:44px}
+.nenbtns .nenb{min-height:44px}
+.banner button{position:relative;align-self:stretch;min-width:44px}
+.banner button::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* T9：まちがえた選択肢にも右に ×（正解の ○ と同じ形。色だけで伝えない） */
+.ch.wrong::after,.tlans.ng::after{content:"×";flex:none;margin-left:auto;padding-left:6px;font-size:22px;font-weight:700;line-height:1;color:var(--ng)}
+.ch.txt.wrong::after{align-self:center}
 /* 地図 */
 .mapbox{background:#dfeef5;border-radius:14px;border:1.5px solid var(--ink);overflow:hidden}
 .mapbox svg{display:block;width:100%;height:auto}
@@ -429,6 +487,8 @@ textarea{width:100%;font:12px/1.4 monospace;border:1.5px solid var(--ink);border
 .lowfx .szaurA{display:none}
 /* 星座がまだ届いていない章（K2） */
 .szres.wait{border-style:dashed;background:#10162e}
+/* UI2（P5）：夜空の①〜⑧は見た目の高さはそのまま、押せる所を上下にのばして高さ44px（横は8つ並ぶので、ボタンの幅のまま） */
+.szdots button::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 22px);height:44px}
 /* 中ボス・大ボス（B1） */
 .bscard{border-color:#7a1f17}
 .bsbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
@@ -822,6 +882,9 @@ span.wdrt{cursor:default}
 .wdrx{margin-top:2px;padding:6px 4px;border-top:1px dashed var(--line)}
 .wdrx .wdfx{margin-top:4px}
 .wdbigit.wdrow.lock .wdrn b{color:#9a9a9a}
+/* UI2（T8）：星祭りの棚のたたんだ章（15 の treHtml） */
+.trefold{margin:14px 0 4px}
+.trefold>summary .trebadge{margin-left:4px;flex:none;white-space:nowrap}
 /* ===== 初めての人への案内（U1、v10） ===== */
 .gintro,.gsky{position:relative;border:2px solid #e0a100;background:#fff9e3;border-radius:14px;padding:10px 40px 10px 12px;margin-bottom:12px;font-size:13.5px;line-height:1.55}
 .gintro .gk,.gsky .gk{font-size:12px;font-weight:700;color:#8a6200;letter-spacing:.08em;margin-bottom:2px}
@@ -1360,6 +1423,8 @@ html.kbg8:not(.hon-mode):not(.tenka-mode) .links,html.kbg8:not(.hon-mode):not(.t
 .kot .kotl.kouw{border-color:#8fa4e8;background:#f6f8ff}
 .kot .kotl.kouw b{color:#3d55a8}
 .lowfx .kocomp .koimg{transition:none}
+/* UI2（T7）：チュートリアル（.tu）・初見の説明（.shkfx）・こよみの入った演出の箱（.fx.kofx）が出ているあいだは、後ろの結果画面（#app に .score のある画面だけ）のこよみの枠（.kores・1日目の .kday・こよみの .ko）を隠す（場所はそのまま。チュートリアルが帯の後ろの一言を押せる形〈31 の tuSay の o.under＝v39〉のときは、その一言〈.kores〉は隠さない）（こよみが2人同時に見えないように。箱を閉じれば元どおり） */
+body:has(>.tu:not([data-under])) #app:has(.score) :is(.kores,.kday,.ko),body:has(>.tu[data-under]) #app:has(.score) :is(.kday,.ko):not(.kores .ko),body:has(>.shkfx) #app:has(.score) :is(.kores,.kday,.ko),body:has(>.fx.kofx) #app:has(.score) :is(.kores,.kday,.ko){visibility:hidden}
 /* ===== 観測と記録の係しるべ（CH3、D17 の14・16）：絵は高さ80px・名前は絵の下・帳面のような吹き出し・夜空の上はうすい青の縁 ===== */
 .sr{display:flex;align-items:flex-end;gap:8px;text-align:left;margin:6px 0;animation:srIn .3s ease-out both}
 .srf{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:57px}
@@ -1615,6 +1680,10 @@ body:has(.bshud.kkn) header *,body:has(.card.kkchal) header *{border-color:#8fa4
 @keyframes mgTw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
 .lowfx .mgtw,.lowfx .mgcoin,.lowfx .mgjar.glow{animation:none}
 @media (prefers-reduced-motion:reduce){.mgtw,.mgcoin,.mgjar.glow{animation:none}}
+/* UI2（T3）：箱（.dlg）の下に続きがあるあいだ（06 の dlgMore が .dlgmore を付ける）、箱の下のふちに白い影と下向きの印。押せる物の上には重ならない（pointer-events:none） */
+.dlg .card.dlgmore::after{content:"";position:sticky;display:block;bottom:-16px;height:44px;margin:-44px -16px -16px;pointer-events:none;z-index:3;
+ background:linear-gradient(45deg,transparent 45%,var(--sub) 45%,var(--sub) 55%,transparent 55%) calc(50% - 5px) 26px/10px 10px no-repeat,linear-gradient(-45deg,transparent 45%,var(--sub) 45%,var(--sub) 55%,transparent 55%) calc(50% + 5px) 26px/10px 10px no-repeat,linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.96) 55%);border-radius:0 0 14px 14px}
+@media (max-height:700px){.hmdlg .hmlinks{gap:6px}.hmdlg .hmlinks .reset{padding:6px 12px;font-size:14px}.hmdlg .hmfoot{margin-top:4px}}
 /* ===== オープニング（OP1、D33）：その子の夜空・題字と合言葉（Zen Old Mincho）・教科の札とＳ進学クラス（しっぽり明朝）・天文台の屋根のこよみとしるべ・今日 思い出す問題と［はじめる］（丸ゴシック）・流れ星 ===== */
 body.opopen{overflow:hidden}
 .op{position:fixed;inset:0;z-index:9000;overflow:hidden;color:#f3ead2;background:radial-gradient(120% 70% at 70% 0%,#24346a 0%,#141f45 45%,#0a1230 100%);cursor:default;-webkit-tap-highlight-color:transparent;transition:opacity .25s ease}
@@ -1667,6 +1736,10 @@ body.opopen{overflow:hidden}
 /* 演出をへらす：星はまたたかない・流れ星は光の筋を残すだけ（30 が動かさない） */
 .lowfx .op .opst circle.tw,.op.low .opst circle.tw{animation:none}
 @media (prefers-reduced-motion:reduce){.op .opst circle.tw{animation:none}}
+/* UI2（P1）：背の低い画面では、こよみの一言の吹き出しを、こよみの足もとの下（屋根の上）に出す（30_title.js の opBubFit が .low を付ける。幅を広げて行数をへらす。しっぽは上向き） */
+.op .opbub.low{bottom:auto;top:calc(92px + 8px);width:min(330px,92vw);font-size:14px;line-height:1.45;padding:6px 12px 4px}
+.op .opbub.low small{margin-top:-2px}
+.op .opbub.low::after{bottom:auto;top:-8px;transform:rotate(225deg)}
 /* ===== 初回のチュートリアル（TU1、D34）：こよみの重ね（①②は画面全体の夜空・③〜⑦は画面の下の帯）・とばす・タップで次へ・⑦の下の小さな注 ===== */
 .tu{position:fixed;inset:0;z-index:8990;display:flex;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:'Zen Maru Gothic',system-ui,sans-serif}
 .tu.full{align-items:center;background:radial-gradient(120% 70% at 70% 0%,#24346a 0%,#141f45 45%,#0a1230 100%)}
@@ -1718,6 +1791,8 @@ body.opopen{overflow:hidden}
 .krfresh{min-height:44px;padding:6px 14px;border:none;background:none;color:#c9d4ff;font-family:'Zen Maru Gothic',system-ui,sans-serif;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .op .krfresh{margin-top:-4px}
 .tu #krFreshTu{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap}
+/* UI2（T14）：記録を上書きする［読み込む］は、［ホームへ］（白い枠）と見分けのつく色の形にする（だいだいの地・太い枠） */
+.btn.imp{background:#fff1dc;color:#7a3b00;border:2px solid #c76a00}
 /* ===== 初見の説明（CH6）：画面の中の吹き出し（.shk.shkin）・同じ暗い地の上の箱（.fx.shkfx）・タップで次へと段の数 ===== */
 .shk.shkin{position:relative;margin:4px 0 12px;padding:8px 10px 6px;border:2px solid #e0a100;border-radius:14px;background:#fffdf3;box-shadow:0 2px 8px rgba(120,90,0,.15);cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
 .shk .shkc{margin:0}
@@ -1913,6 +1988,8 @@ body.hmhome:has(.mgear) .wrap{padding-top:24px}   /* マスター版だけ：⚙
 .tu.tbre .tbnx .shknx{color:#ffd25a}
 .tu.tbre .tbnx .shknx span{color:#b9c4ec}
 @media (max-width:360px){.tbpage .tbrow b{font-size:13px}}
+/* UI2（T8）：手引きのまだ見ていない説明のたたんだ行（35 の tbView） */
+.tbfold{margin:6px 0 4px}
 /* ===== 口上の書体（KJ1。build.py が fonts/YujiBoku-Regular.ttf から、演出に出る字だけを抜き出して作る。手で直さない） ===== */
 /* 書体 Yuji Boku（Kinuta Font Factory。https://github.com/google/fonts の ofl/yujiboku）から、演出に出る字だけを抜き出した版。
    この書体のライセンス（SIL Open Font License 1.1）の全文：
@@ -2418,6 +2495,9 @@ header .nenbadge.glow .nenmark{animation:nenGlow 1.6s ease-out 1}
 .nenfx .nentale{text-align:left;margin-top:10px}
 .nenres .s{font-size:12px}
 .score:has(.nentaM) .msg+.time{display:none}   /* タイムアタックの結果は、上の「タイム ○秒」だけにする */
+/* ===== ふりがな（UI3、P8・T11）：44_furi.js が付ける ruby.fu と、星祭りの棚の品の名前 ===== */
+ruby.fu rt,.treit b rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
+ruby.fu{ruby-position:over}
 </style>
 </head>
 <body>
@@ -3018,9 +3098,9 @@ chPart("H1","tre",{
  {k:"fuhon",sh:4,nm:"富本銭",yomi:"ふほんせん",
   ds:"天武天皇のころにつくられたと考えられている銅の銭。1998年、奈良県明日香村の飛鳥池遺跡でたくさん見つかり、和同開珎（708年）より古いことが分かった。"},
  {k:"takamatsu",sh:4,nm:"高松塚古墳の壁画",yomi:"たかまつづかこふんのへきが",
-  ds:"奈良県明日香村の高松塚古墳（7世紀末から8世紀初めごろ）の石室に描かれた絵。1972年に見つかり、色あざやかな女性たちの姿（「飛鳥美人」）や、天井の星の図などが描かれている。国宝。"},
+  ds:"奈良県明日香村の高松塚古墳（7世紀末から8世紀初めごろ）の石室にえがかれた絵。1972年に見つかり、色あざやかな女性たちの姿（「飛鳥美人」）や、天井の星の図などがえがかれている。国宝。"},
  {k:"biwa",sh:5,nm:"螺鈿紫檀五絃琵琶",yomi:"らでんしたんのごげんびわ",
-  ds:"正倉院に伝わる宝物の一つで、夜光貝などで飾られた五本の弦の琵琶。今に残る五弦の琵琶は世界でこれだけといわれる。正倉院の宝物は、聖武天皇が亡くなった後、光明皇后が天皇ゆかりの品を東大寺の大仏にささげたことに始まる。"},
+  ds:"正倉院に伝わる宝物の一つで、夜光貝などでかざられた五本の弦の琵琶。今に残る五弦の琵琶は世界でこれだけといわれる。正倉院の宝物は、聖武天皇が亡くなった後、光明皇后が天皇ゆかりの品を東大寺の大仏にささげたことに始まる。"},
  {k:"mokkan",sh:5,nm:"木簡",yomi:"もっかん",
   ds:"文字を書いた木の札。平城宮・平城京のあとからは、地方から都へ送られた特産物に付けた荷札の木簡がたくさん見つかり、奈良時代のくらしが分かる。平城宮跡から出た木簡は、木簡として初めて国宝になった。"},
  {k:"mido",sh:6,nm:"御堂関白記",yomi:"みどうかんぱくき",
@@ -3028,7 +3108,7 @@ chPart("H1","tre",{
  {k:"genji",sh:6,nm:"源氏物語絵巻",yomi:"げんじものがたりえまき",
   ds:"紫式部が書いた『源氏物語』の場面を、文と絵で表した絵巻。今に残るものは、平安時代の終わりごろ（12世紀）につくられ、物語の絵巻として最も古い。国宝。"},
  {k:"heike",sh:7,nm:"平家納経",yomi:"へいけのうきょう",
-  ds:"1164年、平清盛ら平家の一族が、今の広島県の厳島神社に納めたお経の巻物。金や銀などでとても美しく飾られ、平家の栄えたようすを伝える。国宝。"},
+  ds:"1164年、平清盛ら平家の一族が、今の広島県の厳島神社に納めたお経の巻物。金や銀などでとても美しくかざられ、平家の栄えたようすを伝える。国宝。"},
  {k:"sosen",sh:7,nm:"宋銭",yomi:"そうせん",
   ds:"中国の宋でつくられた銅の銭。平安時代の終わりの12世紀中ごろから、宋との貿易でたくさん輸入された。朝廷は初め使うことを禁じたが、鎌倉時代には各地で使われるようになった。"}
  ]
@@ -3466,7 +3546,7 @@ chPart("H2","boss",{
   win:"2度の襲来を退けた。見事な守りである。"},
  {id:"yoshimitsu",big:false,name:"足利義満",who:"2つを1つにまとめよ",ids:["A17","A18","A19","A20","A21","C8","C9","C10","B2","B5","B8","B10"],range:"南北朝と室町の社会",ty:"streak",
   say:"わたしは足利義満。2つに分かれていた朝廷を、1つにまとめた。そなたも、答えをとぎれさせずにつないでみよ。十の問いに続けて正解すれば、そなたの勝ちだ。",
-  win:"とぎれぬ答え、見事。金閣のように輝いておる。"},
+  win:"とぎれぬ答え、見事。金閣のようにかがやいておる。"},
  {id:"yoshimasa",big:false,name:"足利義政",who:"乱れた世を語れ",ids:["A22","A23","A24","A25","A26","A27","C11","C12","B4","B7","B11"],range:"応仁の乱と戦国",ty:"all",
   say:"わたしは足利義政。わたしのあとつぎをめぐる争いなどから、京都で11年も戦乱が続いた。乱れた世の中のことを、正しく語れるか。",
   win:"見事じゃ。そなたの答えには、少しの乱れもない。"},
@@ -3521,19 +3601,19 @@ chPart("H2","tre",{
  // 宝物（sh：章の中の棚の番号。0から。棚の中は届く星座の順）
  items:[
  {k:"heikemono",sh:0,sz:"genpei",nm:"平家物語",yomi:"へいけものがたり",
-  ds:"平家の一族が栄え、そしてほろびるまでを描いた軍記物語。作者は分かっていない。鎌倉時代の前期にはもとの形ができ、琵琶法師が琵琶をひきながら語り伝えた。"},
+  ds:"平家の一族が栄え、そしてほろびるまでをえがいた軍記物語。作者は分かっていない。鎌倉時代の前期にはもとの形ができ、琵琶法師が琵琶をひきながら語り伝えた。"},
  {k:"azuma",sh:0,sz:"yumiya",nm:"吾妻鏡",yomi:"あずまかがみ",
   ds:"鎌倉幕府がまとめた歴史書。1180年、平氏をたおすよう命じる知らせが伊豆の源頼朝に届いたところから、1266年までの幕府のできごとが書かれている。"},
  {k:"goseibai",sh:1,sz:"tachi",nm:"御成敗式目",yomi:"ごせいばいしきもく",
   ds:"1232年、執権の北条泰時が定めた、武士のための法律。51か条からなる。江戸時代には、子どもが読み書きを習う手本（往来物）としても、たくさん出版された。"},
  {k:"teppau",sh:1,sz:"gunsen",nm:"てつはう",yomi:"",
-  ds:"元軍が使った、火薬で爆発させる兵器。長崎県松浦市の鷹島の沖の海底（弘安の役で元の船が沈んだ所）から、実物が見つかっている。"},
+  ds:"元軍が使った、火薬で爆発させる兵器。長崎県松浦市の鷹島の沖の海底（弘安の役で元の船がしずんだ所）から、実物が見つかっている。"},
  {k:"taiheiki",sh:2,sz:"kinkaku",nm:"太平記",yomi:"たいへいき",
-  ds:"後醍醐天皇が鎌倉幕府をたおそうとしたところから始まり、南北朝の争いを描いた軍記物語。全40巻。14世紀の後半にできたと考えられている。"},
+  ds:"後醍醐天皇が鎌倉幕府をたおそうとしたところから始まり、南北朝の争いをえがいた軍記物語。全40巻。14世紀の後半にできたと考えられている。"},
  {k:"eiraku",sh:2,sz:"bashaku",nm:"永楽通宝",yomi:"えいらくつうほう",
   ds:"明でつくられた銅の銭。室町時代に、明との貿易などでたくさん日本に入り、江戸時代の初めまで広く使われた。"},
  {k:"imagawa",sh:3,sz:"ginkaku",nm:"今川仮名目録",yomi:"いまがわかなもくろく",
-  ds:"1526年、駿河（今の静岡県）の戦国大名、今川氏親が定めた分国法。けんかをした者は、理由を問わず両方を罰するというきまり（けんか両成敗）が知られている。子の今川義元が条文を書き足した。"},
+  ds:"1526年、駿河（今の静岡県）の戦国大名、今川氏親が定めた分国法。けんかをした者は、理由を問わず両方をばっするというきまり（けんか両成敗）が知られている。子の今川義元が条文を書き足した。"},
  {k:"hinawa",sh:3,sz:"nanban",nm:"火縄銃",yomi:"ひなわじゅう",
   ds:"1543年に種子島に伝わった鉄砲。島の領主の種子島時堯が2丁を買い、刀をつくる職人の八板金兵衛にまねてつくらせた。やがて全国に広まった。"}
  ]
@@ -3609,15 +3689,15 @@ chPart("H2","skill",{list:[
   lr:"鎌倉を本拠地として武士を従え、1192年に征夷大将軍となった。手がらを立てた武士には、新しい領地をあたえた。"},
  {k:"takauji",nm:"足利尊氏の『九州からの再起』",who:"足利尊氏",waza:"九州からの再起",kj:"集",yomi:"きゅうしゅうからのさいき",lv:"normal",how:{t:"shop"},q:["C9"],
   e:[{restore:{run:3,n:1}},{restore:{run:2,n:1}},{restore:{run:2,n:2}}],
-  ds:["1プレイに1回、コンボが途切れたあと3問続けて正解すると、途切れる前のコンボにもどる。",
-      "1プレイに1回、コンボが途切れたあと2問続けて正解すると、途切れる前のコンボにもどる。",
-      "1プレイに2回、コンボが途切れたあと2問続けて正解すると、途切れる前のコンボにもどる。"],
+  ds:["1プレイに1回、コンボがとぎれたあと3問続けて正解すると、とぎれる前のコンボにもどる。",
+      "1プレイに1回、コンボがとぎれたあと2問続けて正解すると、とぎれる前のコンボにもどる。",
+      "1プレイに2回、コンボがとぎれたあと2問続けて正解すると、とぎれる前のコンボにもどる。"],
   lr:"後醍醐天皇に味方して鎌倉幕府をたおしたが、のちに天皇と対立した。京都の戦いで敗れて九州へのがれたが、再び力をたくわえて京都に入り、幕府を開いた。"},
  {k:"godaigo",nm:"後醍醐天皇の『建武の新政』",who:"後醍醐天皇",waza:"建武の新政",kj:"光",yomi:"けんむのしんせい",lv:"weak",how:{t:"s3",n:10},q:["C8"],
   e:[{keepFirst:{q:5}},{keepFirst:{q:7}},{keepFirst:{q:10}}],
-  ds:["プレイの最初の5問は、まちがえてもコンボが途切れない。",
-      "プレイの最初の7問は、まちがえてもコンボが途切れない。",
-      "プレイの最初の10問は、まちがえてもコンボが途切れない。"],
+  ds:["プレイの最初の5問は、まちがえてもコンボがとぎれない。",
+      "プレイの最初の7問は、まちがえてもコンボがとぎれない。",
+      "プレイの最初の10問は、まちがえてもコンボがとぎれない。"],
   lr:"鎌倉幕府がたおれたあと、天皇中心の建武の新政を始めたが、武士の不満から短い期間でくずれた。のちに吉野にうつり、南朝を開いた。"},
  {k:"gotoba",nm:"後鳥羽上皇の『承久の挙兵』",who:"後鳥羽上皇",waza:"承久の挙兵",kj:"炎",yomi:"じょうきゅうのきょへい",lv:"mine",how:{t:"s3",n:10},q:["C4"],
   e:[{hpTime:{hp:1,sec:2}},{hpTime:{hp:2,sec:2}},{hpTime:{hp:2,sec:1}}],
@@ -3882,7 +3962,7 @@ chPart("H3","boss",{
  title:"近世の語り部",   // 大ボスに初めて勝ったときの称号
  list:[
  {"id": "nobunaga", "big": false, "name": "織田信長", "who": "ふたたび", "ids": ["A1", "A2", "A3", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"], "range": "天下統一への歩み", "ty": "all", "say": "また会ったな。わたしは織田信長。桶狭間で今川義元を破り、長篠では鉄砲で武田氏の軍を破った。天下統一へ向かう道のりを、正しく答えてみよ。", "win": "見事。そなたは、天下統一への道すじをしかとつかんでおる。"},
- {"id": "iemitsu", "big": false, "name": "徳川家光", "who": "何度でも江戸へ", "ids": ["A4", "A5", "A6", "A7", "A8", "A9", "A11", "A12", "A13", "A14", "A15", "A16", "C9", "C10", "C11", "C12"], "range": "江戸幕府と鎖国", "ty": "retry", "say": "わたしは3代将軍、徳川家光。大名たちに、1年おきに江戸へ来させた。まちがえた問いも、参勤交代のように何度でも戻ってくる。最後まで答えぬいてみよ。", "win": "見事。幕府のしくみも鎖国も、しかと心得ておるな。"},
+ {"id": "iemitsu", "big": false, "name": "徳川家光", "who": "何度でも江戸へ", "ids": ["A4", "A5", "A6", "A7", "A8", "A9", "A11", "A12", "A13", "A14", "A15", "A16", "C9", "C10", "C11", "C12"], "range": "江戸幕府と鎖国", "ty": "retry", "say": "わたしは3代将軍、徳川家光。大名たちに、1年おきに江戸へ来させた。まちがえた問いも、参勤交代のように何度でももどってくる。最後まで答えぬいてみよ。", "win": "見事。幕府のしくみも鎖国も、しかと心得ておるな。"},
  {"id": "oshio", "big": false, "name": "大塩平八郎", "who": "天下の台所から問う", "ids": ["A17", "A18", "A19", "A20", "A21", "A22", "A23", "A24", "A25", "A26", "A27", "A28", "A29", "A30", "C13", "C23"], "range": "窓口と産業・人々のくらし", "ty": "streak", "say": "わたしは大塩平八郎。大阪町奉行所の役人だった。全国の米や品物が集まる大阪で、人々のくらしを見てきた。外国との窓口と、人々の仕事やくらしのことを、とぎれずに答えてみよ。十の問いに続けて正解すれば、そなたの勝ちだ。", "win": "とぎれぬ答え、見事。人々のくらしを、よく学んでおる。"},
  {"id": "yoshimune", "big": false, "name": "徳川吉宗", "who": "目安箱に答えを", "ids": ["A10", "A31", "A32", "A33", "A34", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C24"], "range": "江戸の改革", "ty": "all", "say": "わたしは8代将軍、徳川吉宗。目安箱を設けて、人々の声を政治に生かした。江戸の改革のことを、正しく答えてみよ。", "win": "見事。そなたの答えは、目安箱に入れるにふさわしい。"},
  {"id": "ieyasu", "big": true, "name": "徳川家康", "who": "大ボス・天下を治めた者", "keys": null, "range": "近世の全58問", "ty": "big", "say": "わたしは徳川家康。関ヶ原の戦いに勝ち、江戸に幕府を開いた。天下を治めた者として問う。天下統一から江戸の改革まで、すべてを語ってみよ。", "win": "近世のすべてを語れる者よ。そなたの学びは、次の時代へ続いていく。"}
@@ -3931,7 +4011,7 @@ chPart("H3","tre",{
  {"k": "bukehatto", "sh": 1, "sz": "gyoretsu", "nm": "武家諸法度", "yomi": "ぶけしょはっと", "ds": "江戸幕府が大名を取りしまるために定めたきまり。1615年に初めて出され、そのあとも新しい将軍がつくたびに大名に示された。1635年、3代将軍家光のときには、参勤交代などが書き加えられた。"},
  {"k": "fusetsu", "sh": 1, "sz": "fumie", "nm": "オランダ風説書", "yomi": "おらんだふうせつがき", "ds": "オランダ船が長崎の出島に来るたびに、オランダ商館長が江戸幕府に出した、海外のできごとの報告書。鎖国のあいだ、幕府はこれで世界のようすを知った。1852年の風説書には、アメリカの軍艦が日本へ向かう準備をしていることが書かれていた。"},
  {"k": "tawaramono", "sh": 2, "sz": "madoguchi", "nm": "俵物", "yomi": "たわらもの", "ds": "いりこ（干したなまこ）・干しあわび・ふかのひれなどの海産物を、俵につめたもの。長崎から清へさかんに輸出され、清では料理の材料として好まれた。田沼意次は、俵物の輸出に力を入れた。"},
- {"k": "senba", "sh": 2, "sz": "komedawara", "nm": "千歯こき", "yomi": "せんばこき", "ds": "くしのように並んだ歯のすき間に、刈り取った稲の穂を通して、もみを落とす農具。麦にも使われた。江戸時代に広まり、それまでのやり方より作業が2〜3倍速くなった。"},
+ {"k": "senba", "sh": 2, "sz": "komedawara", "nm": "千歯こき", "yomi": "せんばこき", "ds": "くしのように並んだ歯のすき間に、かり取った稲の穂を通して、もみを落とす農具。麦にも使われた。江戸時代に広まり、それまでのやり方より作業が2〜3倍速くなった。"},
  {"k": "meyasu", "sh": 3, "sz": "koban", "nm": "目安箱", "yomi": "めやすばこ", "ds": "1721年、徳川吉宗が、庶民の意見や願いを受け付けるために設けた投書の箱。町医者の小川笙船の投書をきっかけに、貧しい病人のための小石川養生所がつくられた。"},
  {"k": "kujikata", "sh": 3, "sz": "asamayama", "nm": "公事方御定書", "yomi": "くじかたおさだめがき", "ds": "1742年、徳川吉宗の命令でまとめられた、裁判の基準となるきまり。上下2巻で、下巻は判決や刑罰の基準を定めた103か条からなり、「御定書百箇条」とも呼ばれた。"}
  ]
@@ -3945,7 +4025,7 @@ chPart("H3","goods",{list:[
   ds:"江戸時代の日本で、西洋から伝わった機械時計をもとにつくられた時計。そのころは、日の出から日の入りまでと、日の入りから日の出までを、それぞれ6つに分けて時刻を数えていた。昼と夜の長さは季節で変わるので、和時計には、文字盤の目もりを動かすなどのくふうがされた。"},
  {k:"shuinjo",ty:"try",nm:"朱印状",yomi:"しゅいんじょう",ef:"近世の上級編に1問挑戦できる",
   fx:"近世の上級編「見分ける」の問題に、1問だけ挑戦できる（近世の上級編に挑戦できるようになるまで）",
-  ds:"徳川家康が、東南アジアなどへ向かう大名や商人の船にあたえた、海外へ渡ることを許す証明書。この証明書を持った船による貿易を、朱印船貿易という。"}
+  ds:"徳川家康が、東南アジアなどへ向かう大名や商人の船にあたえた、海外へわたることを許す証明書。この証明書を持った船による貿易を、朱印船貿易という。"}
 ]});
 /* ===== 章のデータ：第3章 H3 近世　スキル5つ（SK1、2026-11-17。「claude/問題/スキル_一覧_案.md」〈確定〉の3の文を変えずに入れた） ===== */
 // 形は H2_skill.js と同じ。田沼意次は「化ける地雷」（スキル.md の6-2）：nm3・yomi3・lr3・hint・bake を持つ
@@ -4691,7 +4771,7 @@ chPart("H5","tre",{
  {"k": "toka", "sh": 1, "sz": "orizuru", "nm": "陶貨", "yomi": "とうか", "ds": "戦争の終わりのころ、お金の材料の金属が足りなくなったため、粘土などからつくられた焼き物のお金。1945年に約1500万枚がつくられたが、使われないまま戦争が終わった。"},
  {"k": "suminuri", "sh": 2, "sz": "tohyo", "nm": "墨ぬり教科書", "yomi": "すみぬりきょうかしょ", "ds": "戦争が終わった1945年の秋、新しい教科書が間に合わなかったため、それまでの教科書のうち、ふさわしくないとされた部分を墨でぬって使った教科書。"},
  {"k": "dasshi", "sh": 2, "sz": "pen", "nm": "給食の脱脂粉乳", "yomi": "きゅうしょくのだっしふんにゅう", "ds": "戦争のあと食料が足りなかったころ、1947年から都市の小学校で学校給食が始まった。外国からの援助の食料が使われ、牛乳から脂肪を取りのぞいて粉にした脱脂粉乳を、お湯でといて飲んだ。"},
- {"k": "denkigama", "sh": 3, "sz": "panda", "nm": "自動式電気釜", "yomi": "じどうしきでんきがま", "ds": "スイッチを入れると、自動で火加減を調節してご飯を炊く電気釜。1955年に日本で初めて売り出され、かまどで火をおこしてご飯を炊く手間を大きく減らした。"},
+ {"k": "denkigama", "sh": 3, "sz": "panda", "nm": "自動式電気釜", "yomi": "じどうしきでんきがま", "ds": "スイッチを入れると、自動で火加減を調節してご飯をたく電気釜。1955年に日本で初めて売り出され、かまどで火をおこしてご飯をたく手間を大きく減らした。"},
  {"k": "zerokei", "sh": 3, "sz": "shinkansen", "nm": "0系新幹線", "yomi": "ゼロけいしんかんせん", "ds": "1964年10月1日に開業した東海道新幹線を走った、最初の新幹線の車両。世界の高速鉄道のさきがけとなり、2008年まで走り続けた。2007年に機械遺産に選ばれた。"}
  ]
 });
@@ -4735,9 +4815,9 @@ chPart("H5","skill",{list:[
   lr:"新潟県の出身。新幹線や高速道路で日本列島を結び、工業を地方に広げる「日本列島改造論」をとなえて、1972年に首相となった。その年のうちに中国を訪れて、国交を正常化した。"},
  {k:"macarthur",nm:"マッカーサーの『GHQの占領』",who:"マッカーサー",waza:"GHQの占領",kj:"遠",yomi:"じーえいちきゅーのせんりょう",lv:"mine",how:{t:"s3",n:10},q:["C3"],
   e:[{comboCap:{cap:4,loss:2}},{comboCap:{cap:4,loss:0}},{comboCap:{cap:9,loss:0}}],
-  ds:["まちがえても、コンボが途切れない。ただし、コンボは4までしか進まず、まちがえるとHPが2減る（HPは♥の勝負だけ）。",
-      "まちがえても、コンボが途切れない。ただし、コンボは4までしか進まない。",
-      "まちがえても、コンボが途切れない。ただし、コンボは9までしか進まない。"],
+  ds:["まちがえても、コンボがとぎれない。ただし、コンボは4までしか進まず、まちがえるとHPが2減る（HPは♥の勝負だけ）。",
+      "まちがえても、コンボがとぎれない。ただし、コンボは4までしか進まない。",
+      "まちがえても、コンボがとぎれない。ただし、コンボは9までしか進まない。"],
   lr:"アメリカの陸軍の軍人。1945年8月、神奈川県の厚木飛行場に降り立ち、連合国軍の最高司令官として、1951年まで日本の占領と改革を指揮した。"}
 ]});
 /* ===== 章のデータ：第5章 H5 昭和・戦争・戦後　知る人ぞ知る（SJ2、D27。一覧＝知る人ぞ知る_第5章_一覧_案.md の確定のまま。make_sj.py で作った） ===== */
@@ -5129,7 +5209,7 @@ chPart("H6","boss",{
  list:[
  {"id": "shomu", "big": false, "name": "聖武天皇", "who": "古代の文化とことばをたどれ", "ids": ["B1", "B2", "A1", "A7", "A8", "C1", "C2", "C3", "A9", "A10", "A11", "A12", "C6", "A13", "A14", "C4", "C5"], "range": "飛鳥・奈良の文化と、古代のことば", "ty": "all", "say": "わたしは聖武天皇。仏教の力で、世の中を安らかにしようとした。古代の文化と、文字やことばの歩みを、正しく答えてみよ。", "win": "見事。古代の文化とことばを、しかと学んでおる。"},
  {"id": "hideyoshi", "big": false, "name": "豊臣秀吉", "who": "都の文化を見とどけよ", "ids": ["A2", "B3", "A16", "B10", "A15", "B4", "A3", "A4", "B5", "A17", "A18", "C7", "A19", "C8", "C9", "C10", "B6"], "range": "国風文化から桃山文化まで", "ty": "streak", "say": "わたしは豊臣秀吉。戦国の世をおさめ、天下を統一した。平安から桃山まで、都で花開いた文化を、とぎれずに答えてみよ。十の問いに続けて正解すれば、そなたの勝ちだ。", "win": "見事。そなたの答えは、最後までとぎれなかった。"},
- {"id": "gennai", "big": false, "name": "平賀源内", "who": "町人の文化と学問をきわめよ", "ids": ["A5", "A6", "A27", "A26", "A21", "C11", "C12", "A20", "A25", "C13", "C14", "A22", "C16", "A29", "A23", "A24", "C15"], "range": "江戸の町人の文化と学問", "ty": "retry", "say": "わたしは平賀源内。学問から、ものづくりまで、何にでも挑んだ。まちがえた問いも、何度でもそなたの前にもどってくる。江戸の文化と学問を、最後まで答えぬいてみよ。", "win": "見事。江戸の文化と学問を、しかと語れるな。"},
+ {"id": "gennai", "big": false, "name": "平賀源内", "who": "町人の文化と学問をきわめよ", "ids": ["A5", "A6", "A27", "A26", "A21", "C11", "C12", "A20", "A25", "C13", "C14", "A22", "C16", "A29", "A23", "A24", "C15"], "range": "江戸の町人の文化と学問", "ty": "retry", "say": "わたしは平賀源内。学問から、ものづくりまで、何にでもいどんだ。まちがえた問いも、何度でもそなたの前にもどってくる。江戸の文化と学問を、最後まで答えぬいてみよ。", "win": "見事。江戸の文化と学問を、しかと語れるな。"},
  {"id": "ogai", "big": false, "name": "森鷗外", "who": "西洋に学んだ人々を語れ", "ids": ["A30", "C17", "B7", "C18", "A28", "B8", "C19", "C20", "C21", "C22", "C23", "C24", "C25", "C26", "B9"], "range": "西洋に学んだ近代の学問と文学", "ty": "all", "say": "わたしは森鷗外。ドイツに留学して医学を学び、軍医として働きながら小説も書いた。西洋に学んだ人々の学問と文学を、正しく答えてみよ。", "win": "見事。新しい時代の学問と文学を、よく学んでおる。"},
  {"id": "murasaki", "big": true, "name": "紫式部", "who": "大ボス・文化史を語りつぐ者", "keys": null, "range": "文化史・学問史の全66問", "ty": "big", "say": "わたしは紫式部。都で筆をとり、物語を書いた。奈良の都から昭和まで、日本の文化と学問の歩みを、すべて語ってみよ。", "win": "文化と学問の歩みを語れる者よ。先人の残したものを、これからも大切に学び続けよ。"}
  ]
@@ -5345,13 +5425,13 @@ const GOLD_HINT="時をへだてても思い出せる者に、金の星が宿る
 // slot＝枠に付けて使う／pas＝いつも効く（経験値）／god＝神スキル
 const SK={
  himiko:{name:"卑弥呼の『鬼道のまじない』",who:"卑弥呼",waza:"鬼道のまじない",ty:"slot",ds:"1プレイの最初のまちがいだけ、HPが減らない。",lr:"まじないの力で、争いの続いたくにぐにをまとめた女王。"},
- kikiwake:{name:"聖徳太子の『十人の聞き分け』",who:"聖徳太子",waza:"十人の聞き分け",ty:"slot",ds:"1プレイに1回、まちがいの選択肢を1つ消せる。使った問題は、正解しても★・経験値・ごほうびは増えない。あしたからまた出る（まちがえると★が下がる）。○×と並べかえでは使えない。",lr:"一度に10人の話を聞き分けたという伝説がある。"},
+ kikiwake:{name:"聖徳太子の『十人の聞き分け』",who:"聖徳太子",waza:"十人の聞き分け",ty:"slot",ds:"1プレイに1回、まちがいの選択肢を1つ消せる。使った問題は、正解しても★・経験値・ごほうびは増えない。明日からまた出る（まちがえると★が下がる）。○×と並べかえでは使えない。",lr:"一度に10人の話を聞き分けたという伝説がある。"},
  jihi:{name:"行基の『菩薩の慈悲』",who:"行基",waza:"菩薩の慈悲",ty:"pas",get ds(){return `まちがえたことのある問題に正解すると、経験値＋${CFG.pct.jihi}％。`},lr:"人々のために橋や池をつくり、大仏づくりにも協力した僧。"},
- fukutsu:{name:"鑑真の『六度目の渡海』",who:"鑑真",waza:"六度目の渡海",ty:"slot",ds:"1プレイに1回、自動で発動。まちがえてもコンボが途切れない。",lr:"何度も渡航に失敗しながら、ついに日本へ来た唐の僧。"},
+ fukutsu:{name:"鑑真の『六度目の渡海』",who:"鑑真",waza:"六度目の渡海",ty:"slot",ds:"1プレイに1回、自動で発動。まちがえてもコンボがとぎれない。",lr:"何度も渡航に失敗しながら、ついに日本へ来た唐の僧。"},
  gakumon:{name:"菅原道真の『天神の学問』",who:"菅原道真",waza:"天神の学問",ty:"pas",get ds(){return `今日の観測を終えた日にたまる星のしずくが、${CFG.shizuku.gaku[0]/10}割多くなる（少なくとも1つ）。`},lr:"学問にすぐれ、のちに学問の神としてまつられた。"},
  ogori:{name:"平清盛の『驕れる平家』",who:"平清盛",waza:"驕れる平家",ty:"slot",get ds(){return `経験値＋${CFG.pct.ogori}％。ただし、まちがえるとHPが2減る。`},lr:"武士として初めて太政大臣となり、平氏は栄華をきわめた。"},
  tamura:{name:"坂上田村麻呂の『征夷の遠征』",who:"坂上田村麻呂",waza:"征夷の遠征",ty:"slot",ds:"都道府県（公民の章は仕事の主体・省庁）の問題の制限時間が1問1秒のびる。",lr:"征夷大将軍として、遠く東北まで軍を進めた。"},
- murasaki:{name:"紫式部の『五十四帖の長編』",who:"紫式部",waza:"五十四帖の長編",ty:"slot",ds:"まちがえてコンボが途切れても、半分が残る。",lr:"長い長い物語『源氏物語』を書き上げた。"},
+ murasaki:{name:"紫式部の『五十四帖の長編』",who:"紫式部",waza:"五十四帖の長編",ty:"slot",ds:"まちがえてコンボがとぎれても、半分が残る。",lr:"長い長い物語『源氏物語』を書き上げた。"},
  sei:{name:"清少納言の『枕草子の観察眼』",who:"清少納言",waza:"枕草子の観察眼",ty:"slot",ds:"まちがえたとき、まちがえやすい組がもう1行出る。",lr:"『枕草子』で、ものごとをするどく見つめた。"},
  daibutsu:{name:"聖武天皇の『鎮護の大仏』",who:"聖武天皇",waza:"鎮護の大仏",ty:"slot",ds:"最大HP＋1。",lr:"国を守るため、東大寺に大仏をつくらせた。"},
  mochizuki:{name:"藤原道長の『望月の栄華』",who:"藤原道長",waza:"望月の栄華",ty:"god",ds:"1プレイに1回使える。使うと、そのプレイの間ずっとコンボの倍率が最大（2倍）になる。",lr:"自分の栄華を、欠けたところのない満月にたとえた歌をよんだ。"}
@@ -5378,7 +5458,7 @@ const ROAD=[
  ["sk:daibutsu","lv",14],
  ["slot3","lv",16,"スキル枠3","スキルを3つ付けられる。"],
  ["f:erastat","advPlays",1,"時代別の正答率","結果画面に、時代ごとの正答率（公民の章は分野ごと。苦手の傾向）が出る。"],
- ["f:zksort","a3",5,"図鑑の並べ替え","図鑑を時代順（公民の章は分野ごと）に並べ替えられる。"],
+ ["f:zksort","a3",5,"図鑑の並べかえ","図鑑を時代順（公民の章は分野ごと）に並べかえられる。"],
  ["f:zoom","a3",10,"星座の線の意味","星座の線をタップすると、結ばれた2つの関係が分かる。"],
  ["f:kyushu","title",1,"九州のパネル","上級編の称号「見分けの達人」の記念に、地図の九州のパネルが完成する。"]
 ].map(([id,t,v,nm,ds])=>{CFG.road[id]=v;return{id,t,nm,ds,
@@ -5389,11 +5469,11 @@ const roadName=r=>r.nm||SK[r.id.slice(3)].name;
 const roadDesc=r=>r.ds||SK[r.id.slice(3)].ds;
 /* --- 上級編の開き方（U4、v15、時間の壁と成長.md の①）：開く道筋の順番待ちに入れない。
    その章の Step1 の全問が★1以上（1回以上正解）になったら、そのプレイの結果画面ですぐ開く（11_result.js の finish）。記録は d.open の "f:adv"（v14 までと同じid） --- */
-const ADV_OPEN={id:"f:adv",nm:"上級編「見分ける」",ds:"Step1 の問題を全部1回以上正解した！ 正しい文とまちがいの文を見分ける問題に挑戦できる。"};
+const ADV_OPEN={id:"f:adv",nm:"上級編「見分ける」",ds:"基本の問題を全部1回以上正解した！ 正しい文とまちがいの文を見分ける問題に挑戦できる。"};
 const advCh=()=>CFG.ch[0].id;   // 第1章（記録の id は f:adv のまま）
 // K2（v16）：上級編は章ごと。記録の id は、第1章が "f:adv"（v15 までと同じ）、第2章からは "f:adv:単元ID"（例 f:adv:H2）。d.open に入る
 const advId=ch=>ch===advCh()?ADV_OPEN.id:ADV_OPEN.id+":"+ch;
-const advOf=ch=>ch===advCh()?ADV_OPEN:{id:advId(ch),nm:`上級編「見分ける」（${chNo(ch)}）`,ds:`${chNo(ch)}の Step1 の問題を全部1回以上正解した！ 正しい文とまちがいの文を見分ける問題に挑戦できる。`};
+const advOf=ch=>ch===advCh()?ADV_OPEN:{id:advId(ch),nm:`上級編「見分ける」（${chNo(ch)}）`,ds:`${chNo(ch)}の基本の問題を全部1回以上正解した！ 正しい文とまちがいの文を見分ける問題に挑戦できる。`};
 // G2（v17）：「1回以上正解」は、見聞の「初めて正解した印」（記録 kb.s、19_growth.js）か、今の★が1以上。★が日がたって0に下がっても、1回正解した問題は数える
 const advNeed=(d,ch=advCh())=>{const s=d.kb&&d.kb.s||[];return chQ(ch).filter(q=>!s.includes(q.id)&&effM(d,q.id)<1).length};   // まだ1回も正解していない Step1 の問題の数
 const advCan=(d,ch=advCh())=>advNeed(d,ch)===0;
@@ -5713,11 +5793,11 @@ function mTile(d,CH,key,name,sub,cls=""){const b=d.best[recKey(key,CH)];
 // 上級編（今の章）：問題数と時間の言い方・カード（34 の advView が出す。超上級の入り口もこの中）・まだ開いていないときの条件の文（U4、v15：Step1 の全問を1回以上正解）
 const advSub=()=>`${Object.values(CFG.advN).reduce((a,b)=>a+b,0)}問・${fmtT([1,2,3,4,5].reduce((t,k)=>t+CFG.advN[k]*CFG.atime[k],0))}以内`;
 function advCardHtml(d,CH){const AC=chAdv(CH);   // K2：今の章の上級編（記録の id は advId）
-  return `<div class="card"><div class="tag">${CH}　Step2　見分ける</div><div class="ttl">上級編</div>
+  return `<div class="card"><div class="tag">${chNo(CH)}　見分ける</div><div class="ttl">上級編</div>
     <p class="lead">まちがい2つ・○×・1つ選ぶ・2つ選ぶ・並べかえ。全部合って正解。</p>
     <div class="menu">${mItem(d,CH,"ADV","上","見分ける",advSub(),hmGauge("★3以上",AC.filter(a=>effM(d,a.id)>=3).length,AC.length,"テーマ"),"all")}${supMenuHtml(d,CH)}</div></div>`}
 function advLockHtml(d,CH){const qn=chQ(CH).length,ok=qn-advNeed(d,CH),rd=advReady(CH);
-  return `<div class="lock"><b>🔒 上級編「見分ける」</b>Step1 の${qn}問を、全部1回以上正解すると挑戦できるようになる<div class="expbar"><i style="width:${Math.min(100,ok/qn*100)}%"></i></div>今 ${ok} / ${qn}問${rd?(ok>=qn?"（次のプレイのあとで挑戦できるようになる！）":""):ok>=qn?"（条件を満たした！ 上級編は準備中。まもなく届く）":"<br>この章の上級編は、準備中（まもなく届く）"}</div>`}
+  return `<div class="lock"><b>🔒 上級編「見分ける」</b>基本の問題${qn}問を、全部1回以上正解すると挑戦できるようになる<div class="expbar"><i style="width:${Math.min(100,ok/qn*100)}%"></i></div>今 ${ok} / ${qn}問${rd?(ok>=qn?"（次のプレイのあとで挑戦できるようになる！）":""):ok>=qn?"（条件を満たした！ 上級編は準備中。まもなく届く）":"<br>この章の上級編は、準備中（まもなく届く）"}</div>`}
 // 次に開くもの・順番待ち（U4、v15）・次に届くもの（U10、星の水がめ）。ホームのタイルの下と、34 の「くわしく」に出す。文は v39 のまま
 function nextOpenHtml(d){
   const nx=ROAD.find(x=>!opened(d,x.id)),cx=ctx(d);
@@ -5756,7 +5836,7 @@ function menu(){
     <span class="pinfo"><span class="hmlv1"><span class="rank">${r[1]}</span><span class="hmlvm">くわしく</span></span><span class="expbar"><i style="width:${L.rest/L.need*100}%"></i></span>
     <span class="stats">${kb||`次のレベルまで あと ${L.need-L.rest} EXP`}</span></span></button></div>
   ${koMenuHtml(d)||(typeof srMenuHtml==="function"?srMenuHtml(d):"")||guideIntroHtml(d)}
-  <button class="today ${obDone(d)?"done":""}" id="today">${!obDone(d)&&obSize(d)?`<div class="k">今日の観測</div>${obMarks(d)}<div class="s">5分くらい</div>`:`<div class="k">今日の観測　済み</div>${obMarks(d)}<div class="s">${obSize(d)?"もう1回できるよ":"今日の分はおしまい"}</div>`}</button>${szNew?`<button class="chsz" id="chSz" data-ch="${szNew}"><b>🌟 ${chNo(szNew)}の星座が届いた！</b><small>★3にした問題が、${chSky(szNew)}に灯る。押して見に行こう</small></button>`:""}
+  <button class="today ${obDone(d)?"done":""}" id="today">${!obDone(d)&&obSize(d)?`<div class="k">今日の観測</div>${obMarks(d)}<div class="s">5分くらい</div>`:`<div class="k">今日の観測　済み</div>${obMarks(d)}<div class="s">${obSize(d)?"もう1回できるよ":"今日の分はおしまい"}</div>`}</button>${szNew?`<button class="chsz" id="chSz" data-ch="${szNew}"><b>🌟 ${chNo(szNew)}の星座が届いた！</b><small>★3にした問題が、${chSky(szNew)}に灯る。おして見に行こう</small></button>`:""}
   ${wdUpMenuHtml(d)}
   ${grMenuHtml(d)}
   <div class="hmch"><div class="hmk">学ぶ章</div>
@@ -5801,7 +5881,7 @@ function applyFx(d){
 function fxView(){
   const d=load();
   const el=popup(`<div class="tag">演出をへらす</div>
-  <p style="font-size:13px">オンにすると、夜空と地図の動き（虹の流れ・星のまたたき・揺れる星・二重の輪・波・天の川）を止め、流れ星とオーロラを出さないようにします。完成やレベルアップの演出は、1回目からタップで飛ばせます。スマホが重いとき、動きが気になるときに使ってください。</p>
+  <p style="font-size:13px">オンにすると、夜空と地図の動き（虹の流れ・星のまたたき・ゆれる星・二重の輪・波・天の川）を止め、流れ星とオーロラを出さないようにします。完成やレベルアップの演出は、1回目からタップで飛ばせます。スマホが重いとき、動きが気になるときに使ってください。</p>
   <p style="font-size:13px;margin-top:8px">今：<b>${d.lowFx?"オン（へらしている）":"オフ（ふつう）"}</b></p>
   <div class="row"><button class="btn" id="fxTg">${d.lowFx?"もとにもどす":"演出をへらす"}</button></div>`);
   el.querySelector("#fxTg").onclick=()=>{const d2=load();d2.lowFx=d2.lowFx?0:1;save(d2);el.remove();menu()};
@@ -5818,15 +5898,17 @@ function popup(html){
   const el=document.createElement("div");el.className="dlg";
   el.innerHTML=`<div class="card"><div class="dlgxw"><button class="dlgx" type="button" aria-label="とじる">×</button></div>${html}<div class="row"><button class="btn ghost" data-close>とじる</button></div></div>`;   // U10（⑧）：長いポップアップでも、右上の×をいつも押せる（カードの中だけスクロール）
   document.body.appendChild(el);el.querySelector("[data-close]").onclick=()=>el.remove();el.querySelector(".dlgx").onclick=()=>el.remove();
-  el.onclick=e=>{if(e.target===el)el.remove()};return el;
+  el.onclick=e=>{if(e.target===el)el.remove()};dlgMore(el.querySelector(".card"));return el;
 }
+// UI2（T3）：箱の中に続き（下へスクロールできる所）があるあいだは、箱の下のふちに影と下向きの印（.dlgmore。u10.css）。いちばん下まで見たら消す
+function dlgMore(c){if(!c)return;const f=()=>{c.classList.toggle("dlgmore",c.scrollHeight-c.clientHeight-c.scrollTop>6)};c.addEventListener("scroll",f,{passive:true});requestAnimationFrame(f);setTimeout(f,400)}
 // U10（⑧、v33）：いつも押せる「もどる」。画面を描いたあとに呼ぶ。下の「メニューへ」「もどる」のボタン（sel。なければ #back）と同じ動きの細い帯を、画面のいちばん上に置く（スクロールしてもついてくる。css は u10.css の .bkbar）。
 // name：まん中に出す画面の名前。sel2：右にも置くボタン（夜空の「メニューへ」）。下のボタンはそのまま残す
 function backBar(name,sel,sel2){
   const b=app.querySelector(sel||"#back");if(!b||app.querySelector(".bkbar"))return;
   const b2=sel2?app.querySelector(sel2):null;
   const el=document.createElement("div");el.className="bkbar";
-  el.innerHTML=`<button type="button" class="bkb">← ${b.textContent.trim()}</button><b class="bkn">${name||""}</b>${b2?`<button type="button" class="bkb bk2">${b2.textContent.trim()}</button>`:`<span class="bksp"></span>`}`;
+  el.innerHTML=`<button type="button" class="bkb">← ${(typeof furiTxt==="function"?furiTxt(b):b.textContent).trim()}</button><b class="bkn">${name||""}</b>${b2?`<button type="button" class="bkb bk2">${(typeof furiTxt==="function"?furiTxt(b2):b2.textContent).trim()}</button>`:`<span class="bksp"></span>`}`;
   app.insertBefore(el,app.firstChild);
   el.querySelector(".bkb").onclick=()=>b.click();
   if(b2)el.querySelector(".bk2").onclick=()=>b2.click();
@@ -5837,7 +5919,7 @@ function a2hsHelp(){
   <h4>iPhone（Safari）</h4><ol><li>このページをSafariで開く（ほかのアプリの中の画面で開いているときは、画面の［…］か共有のボタンから「Safariで開く」）</li><li>アドレス欄の横の共有ボタン（四角から矢印が出ているマーク）をタップ。見当たらないときは［…］の中にある</li><li>「ホーム画面に追加」をタップ（見えないときは、下へ動かすか「その他」の中）</li><li>右上の「追加」をタップ</li></ol>
   <h4>iPhone（Chrome）</h4><ol><li>このページをChromeで開く</li><li>アドレス欄の右の共有ボタンをタップ（右下の［…］のメニューにはありません）</li><li>「ホーム画面に追加」→ 右上の「追加」をタップ</li></ol>
   <h4>Android（Chrome）</h4><ol><li>このページをChromeで開く</li><li>右上の︙（メニュー）をタップ</li><li>「ホーム画面に追加」をタップ</li></ol>
-  <h4>気をつけること</h4><ul style="padding-left:20px;font-size:14px"><li style="margin-bottom:4px">iPhoneでは、Safari・Chrome・ホーム画面のアイコンで記録が別々です。追加したら、いつもアイコンから開こう。</li><li style="margin-bottom:4px">先にブラウザで解いた記録は、アイコンのほうには入りません。続けたいときは「記録の書き出し・読み込み」で書き出して、アイコンから開いたほうで読み込もう。</li><li style="margin-bottom:4px">プライベートブラウズ（Safari）やシークレット（Chrome）では開かないで。閉じると記録が消えます。</li></ul>`);   // IP1（2026-11-25）：iPhone の Chrome の手順・Safari の共有ボタンの場所・気をつけること〈文は相談41 で副塾長が確定〉
+  <h4>気をつけること</h4><ul style="padding-left:20px;font-size:14px"><li style="margin-bottom:4px">iPhoneでは、Safari・Chrome・ホーム画面のアイコンで記録が別々です。追加したら、いつもアイコンから開こう。</li><li style="margin-bottom:4px">先にブラウザで解いた記録は、アイコンのほうには入りません。続けたいときは「記録の書き出し・読みこみ」で書き出して、アイコンから開いたほうで読みこもう。</li><li style="margin-bottom:4px">プライベートブラウズ（Safari）やシークレット（Chrome）では開かないで。閉じると記録が消えます。</li></ul>`);   // IP1（2026-11-25）：iPhone の Chrome の手順・Safari の共有ボタンの場所・気をつけること〈文は相談41 で副塾長が確定〉
 }
 
 /* ===== 予報 ===== */
@@ -5849,28 +5931,28 @@ const dec=s=>decodeURIComponent(escape(atob(s)));
 function dataView(o){
   if(typeof krView==="function")return krView(o);   // KR1（D35 の①⑤）：読み込みの確かめの箱・1つ前の記録・最後に控えを取った日・記録を戻す（32_kiroku.js）。下は KR1 の前の形（予備）
   const d=load();const code="BD1."+enc(JSON.stringify(d));
-  app.innerHTML=`<div class="card"><div class="tag">記録の書き出し・読み込み</div>
+  app.innerHTML=`<div class="card"><div class="tag">記録の書き出し・読みこみ</div>
   <p class="lead">機種変更や、ブラウザを変えるときに使います。下の文字をまるごとコピーして、LINEのKeepメモなどに保存しておこう。</p>
   <b style="font-size:14px">書き出し（今の記録）</b>
   <textarea id="outT" readonly>${code}</textarea>
   <div class="row"><button class="btn" id="copy">コピーする</button></div>
-  <b style="font-size:14px;display:block;margin-top:16px">読み込み</b>
-  <p style="font-size:12px;color:var(--sub)">保存しておいた文字をはりつけて「読み込む」。今の記録は上書きされます。</p>
+  <b style="font-size:14px;display:block;margin-top:16px">読みこみ</b>
+  <p style="font-size:12px;color:var(--sub)">保存しておいた文字をはりつけて「読みこむ」。今の記録は上書きされます。</p>
   <textarea id="inT" placeholder="BD1. で始まる文字をはりつける"></textarea>
-  <div class="row"><button class="btn ghost" id="imp">読み込む</button></div>
+  <div class="row"><button class="btn imp" id="imp">読みこむ</button></div>
   <p id="msg" style="font-size:13px;margin-top:8px"></p>
   <div class="row"><button class="btn ghost" id="back">ホームへ</button></div></div>`;
   const msg=document.getElementById("msg");
   document.getElementById("copy").onclick=()=>{const t=document.getElementById("outT");t.select();
     const done=()=>msg.textContent="コピーしました。";
-    if(navigator.clipboard)navigator.clipboard.writeText(code).then(done,()=>{try{document.execCommand("copy");done()}catch(e){msg.textContent="長押しして、すべて選択からコピーしてください。"}});
-    else{try{document.execCommand("copy");done()}catch(e){msg.textContent="長押しして、すべて選択からコピーしてください。"}}};
+    if(navigator.clipboard)navigator.clipboard.writeText(code).then(done,()=>{try{document.execCommand("copy");done()}catch(e){msg.textContent="長おしして、すべて選択からコピーしてください。"}});
+    else{try{document.execCommand("copy");done()}catch(e){msg.textContent="長おしして、すべて選択からコピーしてください。"}}};
   document.getElementById("imp").onclick=()=>{
     const s=document.getElementById("inT").value.trim();let obj=null;
-    try{if(!s.startsWith("BD1."))throw 0;obj=JSON.parse(dec(s.slice(4)));if(typeof obj!=="object"||typeof obj.exp!=="number"||!obj.m)throw 0}catch(e){msg.textContent="読み込めませんでした。文字が全部コピーできているか確かめてください。";msg.style.color="var(--ng)";return}
-    dialog(`Lv${levelOf(obj.exp).lv}の記録を読み込みます。今の記録は上書きされます。よいですか？`,"読み込む",()=>{try{localStorage.setItem(KEY,JSON.stringify(obj))}catch(e){}menu()});
+    try{if(!s.startsWith("BD1."))throw 0;obj=JSON.parse(dec(s.slice(4)));if(typeof obj!=="object"||typeof obj.exp!=="number"||!obj.m)throw 0}catch(e){msg.textContent="読みこめませんでした。文字が全部コピーできているか確かめてください。";msg.style.color="var(--ng)";return}
+    dialog(`Lv${levelOf(obj.exp).lv}の記録を読みこみます。今の記録は上書きされます。よいですか？`,"読みこむ",()=>{try{localStorage.setItem(KEY,JSON.stringify(obj))}catch(e){}menu()});
   };
-  document.getElementById("back").onclick=menu;backBar("記録の書き出し・読み込み");
+  document.getElementById("back").onclick=menu;backBar("記録の書き出し・読みこみ");
 }
 
 /* --- スキル画面は 23_skill.js の skills()（SK1。ロック・進化・神スキル3つ） --- */
@@ -6283,7 +6365,7 @@ let szI=null,szSel=null,szSelE=null,szPopNext=null;   // szPopNext（K2）：「
 function szRingInfo(d,id){
   const a=SZRING[id];if(!a||!opened(d,advId(QBY[id].ch)))return "";   // K2：その章の上級編
   const on=szRing(d,id);
-  return `<div class="szrg${on?" on":""}"><b>${on?"◎ 二重の輪":"二重の輪"}</b>${a.map(x=>`<span>${szAdvName(x)}　${stars(d,x)}</span>`).join("")}<em>${on?"上級編でも★3以上。二重の輪で輝いています。":`${a.length>1?"どちらも":""}★3にすると、この星が二重の輪で輝きます。`}</em></div>`;
+  return `<div class="szrg${on?" on":""}"><b>${on?"◎ 二重の輪":"二重の輪"}</b>${a.map(x=>`<span>${szAdvName(x)}　${stars(d,x)}</span>`).join("")}<em>${on?"上級編でも★3以上。二重の輪でかがやいています。":`${a.length>1?"どちらも":""}★3にすると、この星が二重の輪で輝きます。`}</em></div>`;
 }
 // 揺れる星の説明と復習ボタン
 function szFcInfo(){return ""}   // RV1-3（RV1-T No 35〜38）：予報・くすみの一言はなくなった
@@ -6301,7 +6383,7 @@ function skyView(i){
   else if(szSel){const s=c.S[szSel],q=QBY[s.id],v=effM(d,s.id);
     if(v<SZLIT)info=`<div class="szhd"><b>？？？</b><span class="szty">${qSec(q).name}の問題</span></div><div>${stars(d,s.id)}</div>${grTapHtml(d,s.id)}${szRingInfo(d,s.id)}`;
     else{const rl=rel?c.E.filter(e=>e[0]===szSel||e[1]===szSel).map(e=>{const o=e[0]===szSel?e[1]:e[0];
-        return effM(d,c.S[o].id)>=SZLIT?`<li><b>― ${c.S[o].n}</b><span>${e[2]}</span></li>`:`<li><span class="szq">― ？？？</span><span>相手の星が光ると、関係が見られます。</span></li>`}).join(""):"";
+        return effM(d,c.S[o].id)>=SZLIT?`<li><b>― ${c.S[o].n}</b><span>${e[2]}</span></li>`:`<li><span class="szq">― ？？？</span><span>相手の星が灯ると、関係が見られます。</span></li>`}).join(""):"";
       info=`<div class="szhd"><b>${s.n}</b><span class="szty">${qSec(q).name}の問題</span></div><div>${stars(d,s.id)}</div>${grTapHtml(d,s.id)}${szFcInfo(d,s.id)}${szRingInfo(d,s.id)}${rl?`<ul>${rl}</ul>`:""}`}}
   else{info=`<p class="szph">星（暗い点も）をタップすると、★が見られます。${rel?"線をタップすると、結ばれた2つの関係が分かります。":""}</p>`;
     // RV1-3（RV1-T No 39・40）：揺れている「？」の星（予報・くすみ）はなくなった
@@ -6309,7 +6391,7 @@ function skyView(i){
     info+=grSkyHtml(c,d)}   // 芽・実り・金のつぼみ（G1・G2、19_growth.js）
   const rn=szRingAll(c);
   app.innerHTML=`<div class="szwrap">
-  <div class="szhead"><div><div class="szera">${chSky(c.ch)}　${c.no} ${c.era}</div><div class="szname">${szName(c,f)}${szBadge(f)}${(n=>n?`<span class="szbadge rbwsoon">虹まで　あと${n}日</span>`:"")(typeof nxRainN==="function"?nxRainN(c,d):0)}</div></div><div class="szcnt">光った星<b>${f.n}<small>／${c.ids.length}</small></b>${adv&&rn?`<span class="szrc">二重の輪 ${szRingN(c,d)}／${rn}</span>`:""}</div></div>
+  <div class="szhead"><div><div class="szera">${chSky(c.ch)}　${c.no} ${c.era}</div><div class="szname">${szName(c,f)}${szBadge(f)}${(n=>n?`<span class="szbadge rbwsoon">虹まで　あと${n}日</span>`:"")(typeof nxRainN==="function"?nxRainN(c,d):0)}</div></div><div class="szcnt">灯った星<b>${f.n}<small>／${c.ids.length}</small></b>${adv&&rn?`<span class="szrc">二重の輪 ${szRingN(c,d)}／${rn}</span>`:""}</div></div>
   <div class="szbar"><i style="width:${f.n/c.ids.length*100}%"></i></div>
   ${koSkyHtml(d)||guideSkyHtml(d)||(typeof kkSkyHtml==="function"?kkSkyHtml(d):"")||(typeof skySrHtml==="function"?skySrHtml(d,c):"")}
   <div class="szsky${typeof kkSekkiCls==="function"?kkSekkiCls():""}" id="szsky">${typeof kkSekkiLab==="function"?kkSekkiLab():""}${szSVG(c,d,{hit:true,hitE:rel,sel:szSel,selE:szSelE,fc:true,pops:szPopNext===c.ch?(()=>{const a=c.ids.map(k=>c.S[k].id).filter(id=>effM(d,id)>=SZLIT),st=Math.min(.35,2.3/Math.max(1,a.length));szPopNext=null;return Object.fromEntries(a.map((id,i)=>[id,+(.3+i*st).toFixed(2)]))})():{}})}</div>
@@ -6390,7 +6472,7 @@ function sourcesView(back,ch){
     return `<div class="srcc"><b>${c.no} ${szName(c,f)}</b><span>${c.era}</span>${c.photo.map(p=>`<img src="${SZIMG[p.img]}" alt="${esc(p.title)}" loading="lazy"><div class="srct">${p.title}</div><div class="srcr">${p.credit}</div>`).join("")}<p>${c.cap}</p></div>`}).join("");
   const src=ch?[...L.flatMap(c=>c.photo.map(p=>p.credit)),...((CHD[ch]&&CHD[ch].sz&&CHD[ch].sz.src)||[])].filter((v,i,a)=>a.indexOf(v)===i):[...SZSRC,MAP_SRC];
   app.innerHTML=`<div class="card"><div class="tag">資料と出典${ch?`　${chFull(ch)}`:""}</div>
-  <p class="lead">${ch?`${chSky(ch)}の星座`:"星座"}が完成したときに浮かんだ本物の資料を、ここでもう一度見られます。</p>${cards}
+  <p class="lead">${ch?`${chSky(ch)}の星座`:"星座"}が完成したときにうかんだ本物の資料を、ここでもう一度見られます。</p>${cards}
   <b style="font-size:13px;display:block;margin-top:14px">${ch?"この章の資料の出典":"このアプリで使っている資料の出典"}</b>
   <ul class="srcl">${src.map(t=>`<li>${t}</li>`).join("")}</ul>
   <p style="font-size:11px;color:var(--sub);margin-top:6px">ColBaseの画像は、ColBaseの利用規約に従って、出典を記して使っています。画像は表示用に切り取り、小さくしています。</p>
@@ -6414,7 +6496,7 @@ function szResultHtml(d,before){
   const chs=ch.filter(x=>x.ids.length);
   if(chs.length){const last=chs[chs.length-1].c;const fl=chs.find(x=>x.ids.some(id=>(before[id]||0)<SZLIT));d.sz.last=(fl?fl.c:last).key;save(d)}
   const v=[n?`新しく灯った星 ${n}つ`:"",g?`金の星 ${g}つ`:"",rg?`二重の輪 ${rg}つ`:""].filter(x=>x).join("・");
-  return `<div class="szres"><div class="k">${[...new Set(ch.map(x=>chSky(x.c.ch)))].join("・")}</div><div class="v">${v}</div><div class="gres">正解した問題が星になった（★3）。タップすると夜空が見られる</div>
+  return `<div class="szres"><div class="k">${[...new Set(ch.map(x=>chSky(x.c.ch)))].join("・")}</div><div class="v">${v}</div><div class="gres">${n?"正解した問題が星になった（★3）。"+(g?"金色になった星もある（金の★5）。":""):g?"星が金色になった（金の★5）。":"二重の輪がついた星がある。"}タップすると夜空が見られる</div>
   <div class="szmini">${ch.map(({c})=>{const f=szFlags(c,d);return `<button data-sz="${SZ.indexOf(c)}">${szSVG(c,d,{mini:true,pops,ringPops:rpops})}<span>${c.no} ${szName(c,f)}</span></button>`}).join("")}</div></div>`;
 }
 
@@ -6618,7 +6700,7 @@ function afterAnswer(it,ok,res,fbHtml,autoOk){
   // D47（v48）：正解で自動で次へ進む待ち時間は一言の字数で（fbWait）。待つあいだに画面をタップすると一時停止（fbAuto。v51 から残り時間の線は出さない）。チュートリアルの③は今までどおり go(600)
   if(ok&&autoOk){const go=w=>{adv=setTimeout(next,w)};
     if(!(typeof tuAnswer==="function"&&tuAnswer(it,ok,res,()=>go(600))))fbAuto(fbWait(fbLen(extra+fbHtml)+(res.crit?fbLen("クリティカル！"):0)),next,0,last);return}   // TU1（D34）：こよみの③が出ているあいだは、自動で次へ進まない（閉じたら 0.6秒で次へ。31_tutorial.js）
-  fbEl.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"次へ"}</button></div>`);
+  fbEl.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"つぎへ"}</button></div>`);
   document.getElementById("next").onclick=()=>{clearTimeout(adv);next()};
   fbPlace();   // D47（v48）
   if(typeof tuAnswer==="function")tuAnswer(it,ok,res,null);   // TU1（D34）：こよみの④（最初にまちがえた問題）。閉じたら、今までどおり「次へ」
@@ -6693,8 +6775,8 @@ function obTimeUp(){
     const notes=[];skTake(d,notes);save(d);st.results.push({it,ok:false,v:"（答えを見た）",see:1});
     app.querySelectorAll(".ch").forEach(x=>{if(x.dataset.v===q.a)x.classList.add("correct")});
     const y=YOMI[q.a];
-    const sl=md&&md.crack?"答えを見たので、金にひびが入る（次に正解すると直る）。":md&&md.same?"":"答えを見たので、★が1つ下がる（あしたからまた出る）。";   // RV1-3（RV1-T の4）：［答えを見る］のあとの帯の1文
-    fb.innerHTML=`<div class="fb ng"><div class="big">時間切れ</div>${sl?`<div class="stl down"><span>${sl}</span></div>`:""}${notes.map(n=>`<div class="sk">${n}</div>`).join("")}<div class="ansline">答え：<b>${q.a}</b>${y?`<span class="yomi">${y}</span>`:""}</div>${q.note?`<div class="note">${q.note}</div>`:""}</div><div class="row"><button class="btn" id="obNx">${last?"結果を見る":"次へ"}</button></div>`;
+    const sl=md&&md.crack?"答えを見たので、金にひびが入る（次に正解すると直る）。":md&&md.same?"":md&&md.now===1&&md.eff<=1?"★1のまま（明日からまた出る）。":"答えを見たので、★が1つ下がる（明日からまた出る）。";   // RV1-3（RV1-T の4）：［答えを見る］のあとの帯の1文
+    fb.innerHTML=`<div class="fb ng"><div class="big">時間切れ</div>${sl?`<div class="stl down"><span>${sl}</span></div>`:""}${notes.map(n=>`<div class="sk">${n}</div>`).join("")}<div class="ansline">答え：<b>${q.a}</b>${y?`<span class="yomi">${y}</span>`:""}</div>${q.note?`<div class="note">${q.note}</div>`:""}</div><div class="row"><button class="btn" id="obNx">${last?"結果を見る":"つぎへ"}</button></div>`;
     fbPlace();document.getElementById("obNx").onclick=next;
     const cb=document.getElementById("combo");if(cb){cb.textContent=comboTxt();cb.className="combo"}};
   const cb=document.getElementById("combo");if(cb){cb.textContent=comboTxt();cb.className="combo"}
@@ -6708,12 +6790,20 @@ function fbWait(n){const c=CFG.fbt;return n>0?Math.min(c.max,Math.max(c.min,c.ba
 // 枠を出したあと（［次へ］を足したあとも）に呼ぶ：枠の高さぶんページの下に空きを足し、答え合わせの色の付いた選択肢が枠に隠れていたら、見える所まで少しスクロール
 function fbPlace(){
   const f=document.getElementById("fb");if(!f||!f.firstElementChild)return;
+  stRedraw();   // UI2（P4）：答え合わせのとき、問題の上の★も新しい数に描き直す（文は変えない）
   let sp=document.getElementById("fbsp");if(!sp){sp=document.createElement("div");sp.id="fbsp";app.appendChild(sp)}
   sp.style.height=f.offsetHeight+"px";
   const top=f.getBoundingClientRect().top;let lo=-1e9,hi=1e9;
   app.querySelectorAll(".ch.correct,.ch.wrong,.tlans.ok,.tlans.ng,.oxrow.r-ok,.oxrow.r-ng").forEach(x=>{const r=x.getBoundingClientRect();lo=Math.max(lo,r.bottom);hi=Math.min(hi,r.top)});
   if(lo>top-8){const dy=Math.min(lo-top+8,hi-8);if(dy>0)window.scrollBy(0,dy)}
 }
+// UI2（P4、UI 点検 UI1）：答え合わせの帯が出たら、問題の上の★（.card > .st）を記録の今の数で描き直す（帯の中の「★2 → ★3」と同じ数に。前は次の問題まで前の数のままだった）
+function stRedraw(){try{
+  const s=app.querySelector(".card > .st"),it=st&&st.set&&st.set[st.idx];if(!s||!it)return;
+  const id=it.q&&it.q.id||it.id;if(!id)return;
+  const t=document.createElement("div");t.innerHTML=stars(load(),id);const n=t.querySelector(".st");if(!n)return;
+  s.replaceWith(n);if(typeof stTap==="function")stTap();
+}catch(e){}}
 // 正解で自動で次へ進むとき：w ミリ秒で next。待つあいだは「タップで止める」の小さな字。
 // v51（U26。副塾長 2026-11-23 23:23「急かすゲージ廃止」）：枠の下のふちに縮む残り時間の線（.fbt）はやめた。引数 noLine は呼ぶ側を変えないために残すが、使わない。
 // v49（D47 の見直し）：画面のどこかをタップすると一時停止（自動で進むのをやめ、線と字を消して［次へ］〈last なら［結果を見る］〉を出す。まちがいのときと同じ形）。
@@ -6730,7 +6820,7 @@ function fbAuto(w,next,noLine,last){
     if(e.target&&e.target.closest&&e.target.closest("#quit,.dlg,.fx,.tu,.kutalk,.kufx,.henfx,.op"))return;
     e.preventDefault();e.stopPropagation();clearTimeout(adv);off();cur.fbPause=true;
     f.querySelectorAll(".fbtap").forEach(x=>x.remove());
-    f.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"次へ"}</button></div>`);
+    f.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"つぎへ"}</button></div>`);
     document.getElementById("next").onclick=()=>{clearTimeout(adv);next()};
     fbPlace()};
   document.addEventListener("click",tap,true);
@@ -6788,9 +6878,9 @@ function finish(why){
     c/n>=.8?"あと少し！ まちがえた問題を解き直そう。":st.mode==="SUP"?SUP_MSG:st.mode==="ADV"?"まちがえた文の（　）を読んで、プリントで確かめよう。":"まとめを読み直してから、もう一度ちょうせんしよう。";
   const wl=answered.filter(r=>!r.ok);
   const E=st.exp;
-  const rows=lost?"":[["基本",E.base],["取り戻し",E.rec||0],...bossExpRow(),["金の星",E.gold],["コンボ",E.combo],["クリティカル",E.crit],["スキル",E.skill],["満点",bonus],[HON.row,HON.exp],[JIN.row,JIN.exp],["今日の観測",OB.exp]].filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]>0?"+":""}${r[1]}</td></tr>`).join("")+(st.nodue?`<tr><td>日が来ていない問題</td><td>0</td></tr>`:"");   // RV1-2（D61 の6-4）
+  const rows=lost?"":[["基本",E.base],["取りもどし",E.rec||0],...bossExpRow(),["金の星",E.gold],["コンボ",E.combo],["クリティカル",E.crit],["スキル",E.skill],["満点",bonus],[HON.row,HON.exp],[JIN.row,JIN.exp],["今日の観測",OB.exp]].filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]>0?"+":""}${r[1]}</td></tr>`).join("")+(st.nodue?`<tr><td>日が来ていない問題</td><td>0</td></tr>`:"");   // RV1-2（D61 の6-4）
   const cmp=opened(d,"f:compare")&&prevLast&&why==="end"?`<div class="cmp">前回 ${prevLast[0]}/${prevLast[1]}問 → 今回 <b>${c}/${n}問</b>${c>prevLast[0]?"　⤴ アップ！":""}</div>`:"";
-  const eraT=opened(d,"f:erastat")?`<b style="font-size:13px">時代別の正答率（Step1・最近30問ずつ）</b><table class="erat">${ERAS.filter(e=>d.era[e]).map(e=>{const s=d.era[e],r=[...s].filter(x=>x==="1").length/s.length;return `<tr><td>${e}</td><td><div class="b"><i style="width:${r*100}%"></i></div></td><td>${Math.round(r*100)}％</td></tr>`}).join("")}</table>`:"";
+  const eraT=opened(d,"f:erastat")?`<b style="font-size:13px">時代別の正答率（基本の問題・最近30問ずつ）</b><table class="erat">${ERAS.filter(e=>d.era[e]).map(e=>{const s=d.era[e],r=[...s].filter(x=>x==="1").length/s.length;return `<tr><td>${e}</td><td><div class="b"><i style="width:${r*100}%"></i></div></td><td>${Math.round(r*100)}％</td></tr>`}).join("")}</table>`:"";
   const wtxt=r=>r.it.k==="z"?supWtxt(r):r.it.k==="s1"?`${r.it.q.q}<br>→ <span class="a">${r.it.q.a}</span>${YOMI[r.it.q.a]?`<span class="y">${YOMI[r.it.q.a]}</span>`:""}<span class="yours">あなたの答え：${esc(r.v)}</span>`
     :`${tsuWrong(r)||`<span class="a">上級編（${ANAME[r.it.ty]}）</span>　${r.it.ty===5?"出来事の並べかえ":r.it.a.ttl}`}<span class="yours">あなたの答え：${esc(r.v)}</span>`;
   const NX=st.mode==="OB"?obNext(d):null;   // RV1-3（D60 の3）：今日の観測の結果画面の次の一手
@@ -6923,35 +7013,35 @@ const bossVisible=(d,ch)=>opened(d,"f:map")&&bossOfCh(ch).some(b=>bossCan(d,b)||
 const bossTitles=(d,ch=advCh())=>{const t=chTitle(ch,"boss");return t&&(bossVisible(d,ch)||d.titles.includes(t))?[t]:[]};
 // B5：問題の数は、その勝負の出題（items）で数える（本人が答えの問題をはぶく・上級編の文や並べかえを足すため）
 const bossRule=(b,items)=>{const n=items.length,L=items.filter(it=>it.b5L).length;
-  return {all:b.hp?`全${n}問。HPは${b.hp()}。HPが0になるか、時間切れで負け。`:`全${n}問。HPが0になるか、時間切れで負け。`,
-   streak:`${n}問の中から出題。${CFG.boss.streak}問連続で正解すれば勝ち。まちがえると連続は0に戻る。`,
+  return {all:`全${n}問。HPが0になるか、時間切れで負け。`,
+   streak:`${n}問の中から出題。${CFG.boss.streak}問連続で正解すれば勝ち。まちがえると連続は0にもどる。`,
    retry:`全${n}問。まちがえた問題は、あとでもう一度出る。全部正解したら勝ち。`,
    big:`全${bossIds(b).length}問から、すべての時代を合わせて${n-L}問${L?`、そのあと後半${L}問`:""}。HPが0になるか、時間切れで負け。`}[b.ty]};
 
 /* --- B5：試験官ごとの問題の形と、途中のひと言 --- */
 // f：pick＝選ぶ・goji＝誤字を見抜け・twin＝双子を見分けよ（逆引き）・tile＝書いて答えよ・adv＝わたしについてのうそを見抜け・big＝大ボス（前半 選ぶ → 後半 lt：sort＝並べかえ／adv＝上級編の文）
 // l：途中のひと言［①5問続けて正解・②残りHP1・③大ボスの後半に入る］。drop・adv・sort は章の中の id（組み立てたあとの頭は chPre で付ける）
-const B5F={pick:"選ぶ",goji:"誤字を見抜け",twin:"双子を見分けよ",tile:"書いて答えよ",adv:"わたしについてのうそを見抜け",big:"前半と後半"};
+const B5F={pick:"選ぶ",goji:"誤字を見ぬけ",twin:"双子を見分けよ",tile:"書いて答えよ",adv:"わたしについてのうそを見ぬけ",big:"前半と後半"};
 const BOSS_B5={
- himiko:{f:"pick",l:["ふふ、迷いのない答えよ。まじないで占うまでもない。","あと一つまちがえれば、そこまでじゃ。魏へ使いを送ったときのように、落ち着いて言葉を選べ。"]},
+ himiko:{f:"pick",l:["ふふ、迷いのない答えよ。まじないでうらなうまでもない。","あと一つまちがえれば、そこまでじゃ。魏へ使いを送ったときのように、落ち着いて言葉を選べ。"]},
  taishi:{f:"goji",l:["十人の訴えの半ばまで、聞き分けましたね。字のちがいにも、耳をすませなさい。","あと一つまちがえれば、そこまでです。十七条の憲法で役人の心がまえを示したように、心を正して答えなさい。"]},
  ganjin:{f:"twin",l:["ほっほ、よう見分けておる。唐招提寺を建てたころを思い出すわい。","あと一つで終わりじゃが、あわてることはない。わしも何度しくじっても、海をわたったのじゃ。"]},
  michinaga:{f:"tile",l:["ほう、月が満ちてきたな。望月の歌をよんだ夜のような、欠けのない答えよ。","欠けかけておるぞ。藤原氏の全盛を築いたわしの前で、一画たりとも欠かすでない。"]},
  kiyomori:{f:"big",lt:"sort",l:["そなたの答え、宋との貿易船のごとく勢いがある。","あと一つまちがえれば終わりぞ。武士として初めて太政大臣にのぼったこのわしも、油断はせなんだ。","ここからは時の流れを問う。わしが太政大臣になるまでの出来事を、古い順に並べてみせよ。"]},
  H2_masako:{f:"twin",l:["よく見分けていますね。頼朝どのと義経、守護と地頭。似たものほど、まちがえやすいのです。","あと一つまちがえれば終わりですよ。承久の乱の前、わたしが武士たちに団結をうったえたように、心を一つにして答えなさい。"]},
  H2_tokimune:{f:"goji",l:["よくぞ退けた！ 元の要求をはねつけたように、誤字もはねつけよ！","あと一つで終わりだ。だが引くな！ 2度の襲来にも、わたしは立ち向かったぞ。"]},
- H2_yoshimitsu:{f:"pick",l:["半ばまで、見事につないでおられる。2つの朝廷を1つにまとめたように、とぎれさせてはなりませぬぞ。","あと一つまちがえれば、そこまで。北山の金閣のように、最後まで輝いてごらんなされ。"]},
+ H2_yoshimitsu:{f:"pick",l:["半ばまで、見事につないでおられる。2つの朝廷を1つにまとめたように、とぎれさせてはなりませぬぞ。","あと一つまちがえれば、そこまで。北山の金閣のように、最後までかがやいてごらんなされ。"]},
  H2_yoshimasa:{f:"tile",l:["ほう……乱れぬ筆づかいよのう。東山の銀閣で、静かに筆をとりたくなるわ。","ああ、乱れてきたのう。京都で11年も続いたあの戦乱のようになっては困る。一字ずつ、心しずかに。"]},
  H2_nobunaga:{f:"big",lt:"sort",l:["ふっ……桶狭間の死闘を思い出すわ。そなた、なかなかやるではないか。","あと一つまちがえれば終わりじゃ。今川の大軍を破ったわしの前で、気をぬくな！","ここからは中世の流れじゃ。源平の争いから桶狭間まで、出来事を古い順に並べてみよ。"]},
  H3_nobunaga:{f:"adv",tw:1,drop:["C1","C2","C3","C4"],adv:["X1"],sort:["EV1","EV2","EV3","EV4","EV5"],
-  l:["ほう、わしについてのうそを見抜きおったか。尾張から天下をめざしたわしの目と、同じくらい鋭いのう。","あと一つまちがえれば終わりじゃ。わしの前で、うそと本当を取りちがえるでないぞ！"]},
+  l:["ほう、わしについてのうそを見ぬきおったか。尾張から天下をめざしたわしの目と、同じくらいするどいのう。","あと一つまちがえれば終わりじゃ。わしの前で、うそと本当を取りちがえるでないぞ！"]},
  H3_iemitsu:{f:"goji",l:["よく覚えておる。参勤交代を武家諸法度に加えたのは、このわしである。","あと一つまちがえれば終わりである。ポルトガル船を寄せつけなかったように、まちがいを寄せつけるな。"]},
  H3_oshio:{f:"twin",l:["よく見分けた！ 百姓一揆と打ちこわし、苦しむ人々の動きを、わたしは見すごせなかった！","あと一つで終わりだ！ だが、あきらめるな。わたしは1837年、人々を救おうと立ち上がったのだ！"]},
  H3_yoshimune:{f:"tile",drop:["C17","C18","C19"],adv:["W4"],l:["よい書きぶりだ。1716年に8代将軍となったわたしも、感心するぞ。","あと一つまちがえれば終わりだ。小石川養生所をつくったときのように、ていねいに。一字ずつ書け。"]},
  H3_ieyasu:{f:"big",lt:"sort",l:["ふむ……なかなかやる。将軍を秀忠にゆずったあとも、わしは目を光らせておったがな。","あと一つまちがえれば終わりじゃな。さて、関ヶ原のような天下分け目の一問、どう出るかな。","さて、ここからは近世の流れを問うとしよう。桶狭間から天保の改革まで、出来事を古い順に並べてみよ。"]},
  H4_ryoma:{f:"pick",l:["やるのう！ 薩摩と長州をつないだときみたいに、ええ流れぜよ。","あと一つまちがえたら終わりじゃき。あせらんと、ゆっくり思い出しや。新しい時代の夜明けは、もうすぐぜよ。"]},
  H4_itagaki:{f:"goji",l:["見事！ 国民が政治に参加する、それが自由民権運動なのであります！","あと一つで終わりであります。しかし、自由は死なない！ 最後まで、字のちがいを見のがしてはならん！"]},
- H4_komura:{f:"twin",l:["日清と日露、正確に見分けている。ロシアとの講和会議にも、この正確さが要った。","あと一つまちがえれば終わりだ。関税自主権を取りもどすまで、条約改正も長い交渉だった。粘り強く。"]},
+ H4_komura:{f:"twin",l:["日清と日露、正確に見分けている。ロシアとの講和会議にも、この正確さが要った。","あと一つまちがえれば終わりだ。関税自主権を取りもどすまで、条約改正も長い交渉だった。ねばり強く。"]},
  H4_hara:{f:"tile",l:["よい筆だ。自分の政党の党員で内閣をつくったときのように、筋が通っている。","あと一つまちがえれば終わりだ。米騒動のあとの政治のように、落ち着いて立て直しなさい。"]},
  H4_ito:{f:"big",lt:"sort",l:["よく学んでおる。ドイツで憲法を学んだころの、わたしのようだ。","あと一つまちがえれば終わりである。初代の内閣総理大臣として言う。最後まで気をぬくでない。","ここからは近代の歩みを問う。ペリーの来航から大日本帝国憲法、そしてその先まで、出来事を古い順に並べてみせよ。"]},
  H5_inukai:{f:"goji",l:["ほう、よう見ておる。話せばわかる、とはこのことじゃのう。","あと一つで終わりじゃ。わしの名の字も、あわてずに確かめなされ。"]},
@@ -6959,7 +7049,7 @@ const BOSS_B5={
  H5_yoshida:{f:"tile",l:["ほう、思ったより達者な筆だ。講和会議で条約に調印した、わたしの筆といい勝負だな。","あと一つまちがえれば終わりだぞ。内閣を5回つくった者として忠告する。あわてる者ほど、字をまちがえる。"]},
  H5_tanaka:{f:"twin",l:["わっはっは、よく見分けた！ 首相になったその年に北京へ行った、わしの決断ぐらい速いな！","あと一つまちがえれば終わりだ。よし、日本列島改造の気合いで、似た出来事を取りちがえるなよ！"]},
  H5_sato:{f:"big",lt:"sort",l:["よく覚えている。沖縄の復帰を実現するまで、わたしも一つずつ積み上げた。","あと一つまちがえれば終わりだ。非核三原則を表明したときのように、慎重に考えなさい。","ここからは昭和の流れを問う。世界恐慌から日中平和友好条約まで、出来事を古い順に並べなさい。"]},
- P12_kenpo:{f:"tile",l:["よく記した。1946年11月3日、わたしが公布された日の言葉のように正しい。","あと一つまちがえれば終わりである。国立公文書館に眠るわたしの文字のように、一字ずつ、ていねいに記せ。"]},
+ P12_kenpo:{f:"tile",l:["よく記した。1946年11月3日、わたしが公布された日の言葉のように正しい。","あと一つまちがえれば終わりである。国立公文書館にねむるわたしの文字のように、一字ずつ、ていねいに記せ。"]},
  P12_hanashi:{f:"goji",l:["半ばまで読み進めましたね。わたしのページの、大きな巻物の絵は見つけましたか。","あと一つまちがえると、終わりになってしまいます。わたしは中学生のためにつくられた本。ゆっくり読み返しましょう。"]},
  P12_kokkai:{f:"twin",l:["三つの権力を、よく見分けておる。1936年から、わたしはこの国の話し合いを見てきた。","あと一つまちがえれば終わりである。法律を定める立法権は、わたしの中の国会がもつ。取りちがえるでないぞ。"]},
  P12_saikosai:{f:"pick",l:["よく学んでいる。法律が憲法に反していないかを調べるように、筋道を立てているな。","あと一つまちがえれば終わりだ。1974年からここで裁きを見てきたわたしが言う。落ち着いて考えなさい。"]},
@@ -6972,7 +7062,7 @@ const BOSS_B5={
  // B5-2（2026-11-26）：織姫の章 H6 の5人。一覧は「claude/問題/H6_B5_試験官の形とひと言_案.md」（確定）
  H6_shomu:{f:"twin",l:["見事に見分けておる。わたしは、新しく切り開いた田を、いつまでも自分のものにしてよいと定めた。そなたの学びも、いつまでもそなたのものだ。","あと一つまちがえれば、そこまでだ。わたしは都を何度も移したが、そなたは答えまで迷わせてはならぬ。似たものほど、落ち着いて見分けよ。"]},
  H6_hideyoshi:{f:"pick",l:["ほう、半ばまで、とぎれずに来たな。国じゅうの田畑を一つずつ測らせたわたしのように、一問ずつ確かめて進め。","あと一つまちがえれば、そこまでだ。小田原を囲んだときも、わたしはあわてず、じっくり待った。落ち着いて選べ。"]},
- H6_gennai:{f:"goji",l:["よく見抜いた。わたしは各地の薬や石を集めて、本物かどうかを見くらべる会を開いたものだ。そなたの目も、なかなかたしかだ。","あと一つまちがえれば終わりだ。まちがえた問いは、またもどってくるぞ。わたしも、こわれた機械を何年もかけて直した。あきらめずに、字をよく確かめよ。"]},
+ H6_gennai:{f:"goji",l:["よく見ぬいた。わたしは各地の薬や石を集めて、本物かどうかを見くらべる会を開いたものだ。そなたの目も、なかなかたしかだ。","あと一つまちがえれば終わりだ。まちがえた問いは、またもどってくるぞ。わたしも、こわれた機械を何年もかけて直した。あきらめずに、字をよく確かめよ。"]},
  H6_ogai:{f:"tile",l:["よい筆づかいだ。わたしの名の「鷗」のように画数の多い字も、そなたなら、しっかり書けそうだな。","あと一つまちがえれば終わりだ。わたしは子どもたちの名の字も、一字ずつ選んでつけた。そなたも一字ずつ、確かめて書け。"]},
  H6_murasaki:{f:"big",lt:"sort",l:["よどみのない語りですね。書きたいことが次々にわいてくるときの、わたしの筆のようです。","あと一つまちがえれば、そこまでです。わたしは幼いころ、父がきょうだいに教える漢文を横で聞いて、先に覚えてしまいました。落ち着いて、学んだことを思い出しなさい。","ここからは、時の流れを問います。千年をこえる文化と学問の歩みを、古い順に並べてごらんなさい。"]}
 };
@@ -7036,7 +7126,7 @@ function b5FormHtml(b,items){
   if(c.f==="goji"&&items.some(it=>it.goji))t="答えの字をまちがえた選択肢がまざる問題がある。正しく書かれた答えを選ぶ。";
   if(c.f==="twin"&&items.some(it=>it.rev))t="答えの語を見て、その答えになる問いを選ぶ問題がある。";
   if(c.f==="tile"){const n=items.filter(it=>it.tile).length;t=(n?`${n}問は、答えの字をパネルから組み立てて答える。`:"")+(items.some(it=>it.k==="a"&&it.ty===4)?"わたしの改革についての文から、あてはまるものを2つ選ぶ問題もある。":"")}
-  if(c.f==="adv"){const p=[];if(items.some(it=>it.k==="a"&&it.ty===1))p.push("わたしについての文から、まちがっているものを2つ見抜く問題");if(items.some(it=>it.ty===5))p.push("天下統一の出来事を並べる問題");t=p.length?p.join("と")+"がある。":""}
+  if(c.f==="adv"){const p=[];if(items.some(it=>it.k==="a"&&it.ty===1))p.push("わたしについての文から、まちがっているものを2つ見ぬく問題");if(items.some(it=>it.ty===5))p.push("天下統一の出来事を並べる問題");t=p.length?p.join("と")+"がある。":""}
   if(c.f==="big"){const L=items.filter(it=>it.b5L).length;
     t=L?(c.lt==="sort"?`後半の${L}問は、並べかえ（上級編で正解したことのある出来事から）。`:`後半の${L}問は、上級編の文（上級編で正解したことのある中身から）。`)
       :(c.lt==="sort"?"上級編で出来事を正しく並べると、後半に並べかえが出るようになる。":"上級編で正解すると、後半に上級編の文が出るようになる。")}
@@ -7087,9 +7177,11 @@ function bossIntro(id){
   <div class="bsname"><span class="bsseal2">試<br>験</span><div><b>${b.name}</b><small>${b.who}</small></div></div>
   <p class="bssay">${hon?`「${hon}」<br>`:""}「${inn||b.say}」</p>${tk?tk.lines.join(""):""}
   <div class="bsrule"><b>勝負のルール</b><p>${bossRule(b,items)}</p>${b5FormHtml(b,items)}<p>範囲：${b.range}　HP ${hp}　制限時間 ${fmtT(bossLimit(d,b,items))}</p>
-  <p class="bsnote">金の★5の問題も出る。まちがえると、金にひびが入る（ひびのまま、もう一度まちがえると★4）。${bossWon(d,b)?`勝利の経験値は、初めて勝ったときだけ。まちがえた問題は★が1つ下がり、範囲に★${CFG.boss.need}より下の問題があると、★${CFG.boss.need}にもどすまで挑めない。`:`初めて勝つと経験値＋${b.big?CFG.boss.big:CFG.boss.mid}。まちがえた問題は★が1つ下がり、範囲に★${CFG.boss.need}より下の問題があると、★${CFG.boss.need}にもどすまで挑めない。`}</p></div>
+  <p class="bsnote">金の★5の問題も出る。まちがえると、金にひびが入る（ひびのまま、もう一度まちがえると★4）。${bossWon(d,b)?`勝利の経験値は、初めて勝ったときだけ。まちがえた問題は★が1つ下がり、範囲に★${CFG.boss.need}より下の問題があると、★${CFG.boss.need}にもどすまでいどめない。`:`初めて勝つと経験値＋${b.big?CFG.boss.big:CFG.boss.mid}。まちがえた問題は★が1つ下がり、範囲に★${CFG.boss.need}より下の問題があると、★${CFG.boss.need}にもどすまでいどめない。`}</p></div>
   <div class="row"><button class="btn ghost" id="bsBack">ホームへ</button><button class="btn" id="bsGo">勝負する</button></div></div>`;
   document.getElementById("bsBack").onclick=menu;
+  {const bk=document.createElement("div");bk.className="bkbar";bk.innerHTML=`<button type="button" class="bkb">← もどる</button><b class="bkn"></b><span class="bksp"></span>`;   // UI2（T15）：試験官の前の画面から、いつも押せる「← もどる」で試験官の一覧（34 の bossView。その試験官の章で描く）へ。下の［ホームへ］はそのまま
+   app.insertBefore(bk,app.firstChild);bk.querySelector(".bkb").onclick=()=>{if(typeof chWith==="function"&&b.ch)chWith(b.ch,()=>bossView());else bossView()}}
   document.getElementById("bsGo").onclick=()=>wdAsk("BOSS:"+id,()=>bossStart(id,items));   // RV1-2（D62 の8-1）：試験官でも品物を1つまで使える
   window.scrollTo(0,0);
 }
@@ -7263,7 +7355,7 @@ function bossPost(it0,ok,res,fb,autoOk){
     else if(st.idx===st.set.length-1){const recent=st.set.slice(-3).filter(x=>x.q).map(x=>x.q.id);   // 問題が尽きたら、もう一回り
       const {rest}=bossOrder(d,B.pool.filter(id=>!recent.includes(id)),0);st.set.push(...b5Deco(d,b,rest))}}
   if(b.ty==="retry"&&!ok)st.set.push(cur.k==="a"?(cur.ty===5?{k:"a",ty:5,id:"T5",ev:shuffle(cur.ev.slice())}:mkAdv(d,cur.a)):cur.rev?{...cur,rev:shuffle(cur.rev.slice())}:{...cur,panel:null});
-  if(!ok){if(b.ty==="streak"&&B.best>0)fb+=`<div class="sk">連続が0に戻った…</div>`;
+  if(!ok){if(b.ty==="streak"&&B.best>0)fb+=`<div class="sk">連続が0にもどった…</div>`;
     if(b.ty==="retry")fb+=`<div class="sk">この問題は、あとでもう一度出る</div>`}
   B.run=ok?B.run+1:0;
   if(ok&&B.run>=CFG.boss.run)b5Say(0);
@@ -7287,7 +7379,7 @@ function bossAfter(ok,res,fbHtml,autoOk){
     :`<div class="fb ng"><div class="big">× ざんねん</div>${extra}${fbHtml}</div>`;
   // D47（v48）：待ち時間は一言の字数で（ボスの途中のひと言も数える）・残り時間の線・タップですぐ次へ
   if(ok&&autoOk&&!last){fbPlace();fbAuto(fbWait(fbLen(extra+fbHtml)+(res.crit?fbLen("クリティカル！"):0)+(st.boss&&st.boss.ln&&st.boss.ln.until>=st.idx?fbLen(st.boss.ln.t):0)),next);return}
-  fbEl.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"次へ"}</button></div>`);
+  fbEl.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"つぎへ"}</button></div>`);
   document.getElementById("next").onclick=()=>{clearTimeout(adv);next()};
   fbPlace();   // D47（v48）
 }
@@ -7306,16 +7398,16 @@ function bossWin(){
 /* --- 結果画面（11_result.js の finish から呼ぶ） --- */
 function bossMsg(why){
   const b=BOSSBY[st.boss.id];
-  return st.boss.won?`合格！ ${b.name}との勝負に勝った。`:why==="over"?"HPが0になった。まちがえた問題は、日をあけて正解して★3にもどしてから、また挑もう。"
-    :why==="time"?"時間切れ。まちがえた問題は、日をあけて正解して★3にもどしてから、また挑もう。":"とちゅうでやめたので、経験値は0。";
+  return st.boss.won?`合格！ ${b.name}との勝負に勝った。`:why==="over"?"HPが0になった。まちがえた問題は、日をあけて正解して★3にもどしてから、またいどもう。"
+    :why==="time"?"時間切れ。まちがえた問題は、日をあけて正解して★3にもどしてから、またいどもう。":"とちゅうでやめたので、経験値は0。";
 }
 // 記念（K2）：範囲が ids のボスは、星座が届いていれば、範囲の問題だけでできた星座の夜空に朱印（bossSkyOf）。まだなら「合格」の印と、星座が届くと朱印が押されること
 const bossSz=b=>SZ.filter(c=>b.keys?b.keys.includes(c.key):!!b.ids&&c.ch===b.ch&&c.ids.every(k=>b.ids.includes(c.S[k].id)));
-const bossMemo=b=>b.big?`称号「${chTitle(b.ch,"boss")}」と、地図の${chOf(b.ch).panel}のパネルの朱印`:bossSz(b).length?`${bossSz(b).map(c=>c.no).join("")}の星座の夜空に「合格」の朱印`:`「合格」の印（${b.range}）。星座が届くと、夜空に朱印が押される`;
+const bossMemo=b=>b.big?`称号「${chTitle(b.ch,"boss")}」と、地図の${chOf(b.ch).panel}のパネルの朱印`:bossSz(b).length?`${bossSz(b).map(c=>c.no).join("")}の星座の夜空に「合格」の朱印`:`「合格」の印（${b.range}）。星座が届くと、夜空に朱印がおされる`;
 function bossResultHtml(){
   const B=st.boss,b=BOSSBY[B.id];
   if(b.res)return b.res(B);
-  if(!B.won)return `<div class="bsres"><div class="bsline">${b.name}「またいつでも挑むがよい。」</div>${b.ty==="streak"?`<div class="s">最高 ${B.best}問連続</div>`:""}</div>`;
+  if(!B.won)return `<div class="bsres"><div class="bsline">${b.name}「またいつでもいどむがよい。」</div>${b.ty==="streak"?`<div class="s">最高 ${B.best}問連続</div>`:""}</div>`;
   return `<div class="bsres win"><span class="bsstamp">合<br>格</span><div class="bsline">${b.name}「${b.win}」</div>
   ${B.first?`<div class="s">初めての勝利！ 記念：${bossMemo(b)}</div>`:""}
   ${B.bonus?`<div class="s">勝利の経験値 ＋${B.bonus}</div>`:`<div class="s">勝利の経験値は、初めて勝ったときだけ。</div>`}</div>`;
@@ -7450,7 +7542,7 @@ function honEnter(mode){
   save(d);
   if(h.tk)tenkaFx(()=>honIntro(mode));else honFx(()=>honIntro(mode));   // F2：関ヶ原は朝の濃い霧（天下人は霧が晴れて金の光）
 }
-const HON_INV={kb:"小早川が寝返った",ts:"徳川からの使者"};
+const HON_INV={kb:"小早川がねがえった",ts:"徳川からの使者"};
 function honIntro(mode){
   clearInterval(tick);clearTimeout(adv);if(st)st.done=true;
   const d=load(),h=honDay(d),tk=!!h.tk,n=honNeed(mode);
@@ -7458,8 +7550,8 @@ function honIntro(mode){
   app.innerHTML=`<div class="card honintro ${tk?"tk":""}"><div class="tag">${honTag(mode)}${honInv?`　<span class="honinvtag">${HON_INV[honInv]}</span>`:""}</div>
    <div class="honttl">${tk?"天下人モード":"関ヶ原モード"}</div>
    <ul class="honrule"><li>${n}問・1問${CFG.hon.sec}秒</li><li>まちがえる・時間切れでHP−${CFG.hon.dmg}（誤字はHP−1）</li>
-   <li>初めての満点で <b>＋${tk?CFG.tenka.clear:CFG.hon.clear} EXP</b></li><li>HPが0になったり、とちゅうでやめたりすると、今日はもう挑めない</li></ul>
-   <p class="honleft">関ヶ原に挑めるのは、今日あと ${Math.max(0,CFG.hon.perDay-h.n)} 回</p>
+   <li>初めての満点で <b>＋${tk?CFG.tenka.clear:CFG.hon.clear} EXP</b></li><li>HPが0になったり、とちゅうでやめたりすると、今日はもういどめない</li></ul>
+   <p class="honleft">関ヶ原にいどめるのは、今日あと ${Math.max(0,CFG.hon.perDay-h.n)} 回</p>
    <div class="row"><button class="btn ghost" id="honNo">やめる</button><button class="btn honbtn" id="honGo">始める</button></div></div>`;
   document.getElementById("honNo").onclick=()=>{honInv=null;honBody("");menu()};   // 招待を断っても損はない（回数は始めたときに数える）
   document.getElementById("honGo").onclick=()=>honStart(mode);
@@ -7524,7 +7616,7 @@ function honShow(){
   app.querySelectorAll(".ch").forEach(b=>b.onclick=()=>honJudge(b));
   document.getElementById("quit").onclick=()=>{
     st.running=false;
-    const el=dialog("とちゅうでやめると失敗になり、経験値は0、今日はもう関ヶ原に挑めません。やめますか？","やめる",()=>finish("quit"));
+    const el=dialog("とちゅうでやめると失敗になり、経験値は0、今日はもう関ヶ原にいどめません。やめますか？","やめる",()=>finish("quit"));
     el.querySelector("#dno").addEventListener("click",()=>{st.running=true});
   };
   clearInterval(tick);
@@ -7583,7 +7675,7 @@ function honJudge(b){
   // 正解は自動で次へ（関ヶ原は速さの勝負）。まちがいは解説を読んでから
   // D47（v48）：枠の置き場所とタップですぐ次へだけ、ほかとそろえる（待ち時間は今のまま。残り時間の線は出さない）
   if(ok){fbPlace();fbAuto(fb||extra||res.crit?1000:650,next,1,last);return}
-  fbEl.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"次へ"}</button></div>`);
+  fbEl.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"つぎへ"}</button></div>`);
   document.getElementById("next").onclick=()=>{clearTimeout(adv);next()};
   fbPlace();   // D47（v48）
 }
@@ -7592,7 +7684,7 @@ function honJudge(b){
 // ふつうのセット：今日遊んだことを記録し、入り口②③の招待を出す。関ヶ原：満点のボーナス・失敗のペナルティ・後かたづけ。連打のゲームオーバーの一行（F2）
 function honResult(d,why,c,n){
   const h=honDay(d),out={exp:0,row:"",html:""};
-  const ren=st.ren?`<div class="get over ren"><div class="k">連打</div><div class="v">あわてて押した答えが続いた</div><div class="s">一問ずつ、落ち着いて読もう</div></div>`:"";
+  const ren=st.ren?`<div class="get over ren"><div class="k">連打</div><div class="v">あわてておした答えが続いた</div><div class="s">一問ずつ、落ち着いて読もう</div></div>`:"";
   if(st.mode!=="HON"){
     // E3（v18）：今日遊んだセットは章ごとのキー（recKey。第1章はモードのまま＝前の版の記録と同じ、第2章からは H2:ALL の形）で覚える
     if(why!=="quit"&&HON_SETS.includes(st.mode)&&!h.played.includes(recKey(st.mode,st.ch)))h.played.push(recKey(st.mode,st.ch));
@@ -7609,7 +7701,7 @@ function honResult(d,why,c,n){
     h.fails=(h.fails||0)+1;
     const soft=d.calm>=CFG.hon.calm;if(!soft)h.ban=true;
     const left=Math.max(0,CFG.hon.perDay-h.n);
-    out.html=ren+`<div class="get over"><div class="k">${name}　失敗</div><div class="v">${why==="quit"?"とちゅうで陣を引いた":"総くずれ…"}</div><div class="s">${soft&&left?`落ち着いていたので、陣はまだくずれていない（今日あと${left}回）`:"今日はもう関ヶ原に挑めない。また明日"}</div></div>`;
+    out.html=ren+`<div class="get over"><div class="k">${name}　失敗</div><div class="v">${why==="quit"?"とちゅうで陣を引いた":"総くずれ…"}</div><div class="s">${soft&&left?`落ち着いていたので、陣はまだくずれていない（今日あと${left}回）`:"今日はもう関ヶ原にいどめない。また明日"}</div></div>`;
     if(SEKI_LOSE)out.html+=SEKI_LOSE(d)||"";   // D18 の6：石田三成の隠しスキル（Y1）
   }else{
     out.html=`<div class="hint">${name}は、初めての満点なら ＋${tk?CFG.tenka.clear:CFG.hon.clear} EXP。まちがえた問題は、明日の観測でもう一度出るよ。</div>`;
@@ -7639,8 +7731,8 @@ function honInvite(d,why,force){
   if(!k)return "";
   if(!h.iv.includes(k))h.iv.push(k);
   return k==="kb"
-   ?`<div class="get sekiinv" data-inv="kb" data-m="${m}"><div class="k">小早川が寝返った！</div><div class="v">今こそ天下分け目</div>
-     <div class="s">小早川…関ヶ原の戦いの最中に、西軍から東軍に寝返った大名</div>
+   ?`<div class="get sekiinv" data-inv="kb" data-m="${m}"><div class="k">小早川がねがえった！</div><div class="v">今こそ天下分け目</div>
+     <div class="s">小早川…関ヶ原の戦いの最中に、西軍から東軍にねがえった大名</div>
      <div class="row"><button class="btn ghost" data-sekino>今日は見送る</button><button class="btn sekigo" data-sekigo>関ヶ原へ</button></div><div class="s sm">断っても、損はない</div></div>`
    :`<div class="get sekiinv ts" data-inv="ts" data-m="${m}"><div class="k">徳川からの使者</div><div class="v">「明日まで待てぬ。今日決着をつけよう」</div>
      <div class="row"><button class="btn ghost" data-sekino>今日は見送る</button><button class="btn sekigo" data-sekigo>関ヶ原へ</button></div><div class="s sm">断っても、損はない</div></div>`;
@@ -7689,11 +7781,11 @@ function kuFx(k,done){
 // KU_SAY：案内役の部品（CH2）が入れる関数 (段階,文の html,終わったら)。入っていなければ、吹き出しだけを出す（キャラの絵はまだない）
 let KU_SAY=null;
 const KU_TALK=[
- "あわてて押した答えが続いたよ。この句が最後までそろうと…。一問ずつ、落ち着いて読もう。",
+ "あわてておした答えが続いたよ。この句が最後までそろうと…。一問ずつ、落ち着いて読もう。",
  "句が「知る」までそろってしまった。次にそろったら、何が起きるか…。問題は、最後まで読んでから答えよう。",
  "「時は今　天が下知る　五月かな」は、明智光秀が本能寺の変の少し前に、京都の愛宕山の連歌の会でよんだと伝えられる句だよ。「天」は「あめ」、「五月」は「さつき」と読む。"+
  "「あめ」を「雨」とかけると、五月の雨の季節の句。でも、「時」を光秀の一族とされる土岐氏、「天が下知る」を「天下を治める」と読むと、天下を取る決意をこめた句にも読める。"+
- "本当にその意味だったのかは、今もはっきりしていないんだ。この句のあと、光秀は本能寺の織田信長をおそった（1582年、本能寺の変）。<br>あわてて押し続けると、答えは燃えてしまう。一問ずつ、落ち着いて読もう。"
+ "本当にその意味だったのかは、今もはっきりしていないんだ。この句のあと、光秀は本能寺の織田信長をおそった（1582年、本能寺の変）。<br>あわてておし続けると、答えは燃えてしまう。一問ずつ、落ち着いて読もう。"
 ];
 function kuTalk(k,done){
   if(KU_SAY)return KU_SAY(k,KU_TALK[k-1],done);
@@ -7764,14 +7856,14 @@ function tenkaFx(done){
 // 診断：ランクが上がったときに、高い組み合わせから一言。ときどき、いちばん低いものに合ったヒント（1日1回まで）。
 // 数値は 01_config.js の CFG.mask（v8で移した）
 const MK_DIAG={  // 慎重さ・節度・克服が高いか（1か0）の組み合わせ → 一言
- "111":"そなたは慎重にして節度を知り、粘り強き者なり。まことの学び手なり。",
- "101":"そなたは慎重にして粘り強き者なり。",
+ "111":"そなたは慎重にして節度を知り、ねばり強き者なり。まことの学び手なり。",
+ "101":"そなたは慎重にしてねばり強き者なり。",
  "110":"そなたは落ち着きと節度をそなえし者なり。",
  "011":"そなたは日々こつこつと、つまずきを乗りこえる者なり。",
  "100":"そなたは落ち着いて問いに向かう者なり。",
  "010":"そなたは日々ほどよく学ぶ者なり。",
  "001":"そなたは一度のつまずきで終わらぬ者なり。",
- "000":"そなたの伸びしろは、はかり知れぬ。"
+ "000":"そなたののびしろは、はかり知れぬ。"
 };
 const MK_HINT={calm:"落ち着いて解く者に、幸運が訪れる。",sd:"ほどよく学び、ほどよく休む者に、運が向く。",kf:"つまずいた問いに、もう一度向き合う者は強くなる。"};
 const MK_REST="今日はよく学んだ。続きは明日にすると、運が向くかもしれない。（今日の観測は別）";
@@ -7898,7 +7990,7 @@ const WDI={
   ds:"遣唐使は、唐の進んだ制度や文化を学ぶために送られた使い。630年に初めて送られ、894年、菅原道真の意見で停止された。船が嵐にあうことも多く、命がけの旅だった。"},
  kitora:{nm:"キトラ古墳の天文図",yomi:"きとらこふんのてんもんず",keep:true,ty:"keep",ef:"星座の完成まで、あといくつか分かる",
   fx:"一度買えばずっと使える。夜空で、まだ完成していない星座の線画がうっすら見え、「あと○つで完成」が出る（暗い星の名前は「？？？」のまま）",
-  ds:"奈良県明日香村のキトラ古墳（7世紀末から8世紀初めごろ）の石室の天井に描かれた星の図。本格的な円形の星図としては、東アジアに残る最古の例といわれる。"}
+  ds:"奈良県明日香村のキトラ古墳（7世紀末から8世紀初めごろ）の石室の天井にえがかれた星の図。本格的な円形の星図としては、東アジアに残る最古の例といわれる。"}
 };
 const WDORDER=["rokoku","haniwa","kentoshi","kitora"];   // RV1-2（D62 の8-3）：銅鏡は店に出さない
 // C5：章ごとの品物（章のデータの部品 goods。CFG.ch の章の順）。WDI に足す（g:true・ch）。店に並ぶのは、その章が届いてから（wdOn）
@@ -8031,7 +8123,7 @@ function wdPlan(w,p){
   return{use,v};
 }
 const wdPlanTxt=pl=>`${WDUP_K.filter(t=>pl.use[t]).map(t=>`${WDUP[t].nm}${pl.use[t]}枚`).join("・")}を、和同開珎${pl.v}枚に両替して買う？`;
-const wdPlanLine=pl=>wdPlanTxt(pl).replace(/して買う？$/,"する（おつりは和同開珎で戻る）");   // 宝物・高額の品物の「○○を△枚で買う？」の下に出す一行
+const wdPlanLine=pl=>wdPlanTxt(pl).replace(/して買う？$/,"する（おつりは和同開珎でもどる）");   // 宝物・高額の品物の「○○を△枚で買う？」の下に出す一行
 function wdPlanDo(w,pl){WDUP_K.forEach(t=>{if(pl.use[t])w.up[t]-=pl.use[t]});w.n+=pl.v}
 function wdConfirm(html,ok,onOk){
   const el=document.createElement("div");el.className="dlg";
@@ -8047,7 +8139,7 @@ function wdNijiAsk(pl,go){if(pl&&pl.use.niji)wdConfirm(`<div class="treci">${wdI
 function wdPay(p,icon,onOk){
   const pl=wdPlan(wdR(load()),p);if(!pl)return;
   if(!pl.v)return onOk();
-  wdConfirm(`<div class="treci">${icon}</div><b>${wdPlanTxt(pl)}</b><p>おつりは和同開珎で戻る</p>`,"両替して買う",()=>wdNijiAsk(pl,()=>{
+  wdConfirm(`<div class="treci">${icon}</div><b>${wdPlanTxt(pl)}</b><p>おつりは和同開珎でもどる</p>`,"両替して買う",()=>wdNijiAsk(pl,()=>{
     const d=load(),w=wdR(d),p2=wdPlan(w,p);if(!p2)return;wdPlanDo(w,p2);save(d);onOk()}));
 }
 
@@ -8062,7 +8154,7 @@ const WDBIG={
   ds:"記紀（きき）は、『古事記』と『日本書紀』をまとめた呼び名。古事記は712年、稗田阿礼（ひえだのあれ）がよみ覚えていた話を、太安万侶（おおのやすまろ）が書き記した。日本書紀は720年、舎人親王（とねりしんのう）らがまとめた全30巻の歴史書で、神話の時代から持統天皇の時代までの出来事を、年代の順に書いている。どちらも奈良時代のはじめにつくられた。"},
  tenka:{nm:"天下布武の印",yomi:"てんかふぶのいん",ef:"「入試の陣」に挑戦できる",
   fx:"一度手に入れれば、ずっと使える。届いたすべての章から、語句・正誤・並べかえなど入試の形の問題を20問、5分で解く「入試の陣」に挑戦できるようになる。",
-  ds:"織田信長が、1567年に美濃（今の岐阜県）を手に入れたころから、手紙などに押した印。「天下布武」の4文字がきざまれている。武の力で天下を治めるという意味だといわれてきたが、ここでの「天下」は京都とそのまわりのことだ、という見方もある。"}
+  ds:"織田信長が、1567年に美濃（今の岐阜県）を手に入れたころから、手紙などにおした印。「天下布武」の4文字がきざまれている。武の力で天下を治めるという意味だといわれてきたが、ここでの「天下」は京都とそのまわりのことだ、という見方もある。"}
 };
 const WDBIG_K=["shoso","kiki","tenka"];
 // 店に出ているか（まだの段は灰色の「？？？」）。正倉院＝最初の星座が完成してから、記紀の巻物＝正倉院を手に入れて第2章が届いてから、天下布武の印＝記紀の巻物を手に入れて第3章が届いてから
@@ -8386,11 +8478,11 @@ function shopView(back,tab,keep){
   const body=wdTab==="tre"?treHtml(d)
    :wdTab==="skill"?SKH
    :wdTab==="keep"?`${goal}${row("kitora")}<div class="trech wdbighd">高額の品物<small>一度手に入れれば、ずっと使える</small></div>${WDBIG_K.map(big).join("")}`
-   :`${goal}<p class="wdhow1">プレイを始めるときに「使う品物」を聞かれます。名前を押すと、説明が開きます。</p>
-   <details class="wdhow"><summary>使い方</summary><div class="wdsteps">使い方：①ここで買う → ②セットや上級編、試験官などを押すと「使う品物」を聞かれる → ③選ぶと、そのプレイで効く（1回に${N}個${N>1?"まで":""}）</div>
+   :`${goal}<p class="wdhow1">プレイを始めるときに「使う品物」を聞かれます。名前をおすと、説明が開きます。</p>
+   <details class="wdhow"><summary>使い方</summary><div class="wdsteps">使い方：①ここで買う → ②セットや上級編、試験官などをおすと「使う品物」を聞かれる → ③選ぶと、そのプレイで効く（1回に${N}個${N>1?"まで":""}）</div>
    <p class="lead">和同開珎は、★が初めて上がったときと、金の星のお手入れで正解したとき、今日の観測を終えた日に手に入ります。品物は1回のプレイに${N}個まで使えます${N>1?"（同じ品物は1つまで）":""}（今日の観測・入試の陣・関ヶ原では使えません。試験官は1つまで）。${WDUP_K.some(t=>w.up[t])?"和同開珎が足りないときは、銀・金の銭を両替して買えます。":""}</p></details>
    ${WD_GRP.map(grp).join("")}`;
-  app.innerHTML=`<div class="card wdshop"><div class="wdhead"><b class="wdttl">店</b><div class="wdsum">${WDUP_K.some(t=>w.up[t])?`合わせて 和同開珎 <b>${V}</b>枚ぶん　・　`:""}これまでに ${w.got}枚</div></div>
+  app.innerHTML=`<div class="card wdshop"><div class="wdhead"><b class="wdttl">店</b><div class="wdsum">${WDUP_K.some(t=>w.up[t])?`合わせて 和同開珎 <b>${V}</b>枚ぶん<br>`:""}これまでに手に入れた和同開珎 ${w.got}枚</div></div>
    <div class="wdtop">${wdPurseHtml(w,true)}</div>
    ${typeof srShopHtml==="function"?srShopHtml(d):""}
    ${wdFieldHtml(d,0)}
@@ -8503,22 +8595,29 @@ function treFx(d){
 
 // 宝物庫のタブの中身（shopView から）
 function treHtml(d){
-  treNews(d);   // 宝物庫を開いたら、届いた知らせは出したことにする
+  const nws=treNews(d);   // 宝物庫を開いたら、届いた知らせは出したことにする（UI2：返す棚の番号は、下の「開いておく章」に使う）
   const w=wdR(d),n=treN(d),title=d.titles.includes(TRE_TITLE),V=wdWorth(w);   // C5：上の段の銭の値打ちも足して数える（足りない分は両替）
   const tile=t=>{const p=treP(t.sh);
-    if(treHas(d,t.k))return `<button class="treit have" data-card="${t.k}">${treIcon(t.k)}<b>${t.nm}</b><small>カードを見る</small></button>`;
+    if(treHas(d,t.k))return `<button class="treit have" data-card="${t.k}">${treIcon(t.k)}<b>${typeof furiTre==="function"?furiTre(t):t.nm}</b><small>カードを見る</small></button>`;
     if(!treItemArrived(d,t))return `<div class="treit lock">${treIcon("box")}<b>？？？</b><small>星座がもう1つ完成すると届く</small></div>`;   // K1：宝物ごとに届く星座がある棚（第2章から）
-    return `<div class="treit">${treIcon(t.k)}<b>${t.nm}</b><button class="btn" data-tbuy="${t.k}" ${V<p?"disabled":""}>${p}枚で買う</button>${V<p?`<small>あと${p-V}枚</small>`:""}</div>`};
+    return `<div class="treit">${treIcon(t.k)}<b>${typeof furiTre==="function"?furiTre(t):t.nm}</b><button class="btn" data-tbuy="${t.k}" ${V<p?"disabled":""}>買う（${p}枚）</button>${V<p?`<small>あと${p-V}枚</small>`:""}</div>`};
   const shelf=(s,i)=>{const ar=treArrived(d,i),full=ar&&treFull(d,i);
     return `<div class="tresh${full?" full":""}${ar?"":" lock"}"><div class="trehd"><b>${treShelfName(i)}</b>${ar&&!treOf(i).some(t=>treHas(d,t.k))?`<span class="trebadge new">届いた！</span>`:""}${full?`<span class="trebadge">そろった</span>`:""}</div>
      ${ar?`<div class="treitems">${treOf(i).map(tile).join("")}</div>`:`<div class="trenot">？？？　この時代の星座が完成すると届く</div>`}</div>`};
   return `${mgTanaHtml(d)}
    ${treChs().map(ch=>{const its=treChItems(ch),tt=chTitle(ch,"tre"),cn=its.filter(t=>treHas(d,t.k)).length,ht=d.titles.includes(tt);   // K2：章ごとに見出しと称号
-     return `${treChs().length>1?`<div class="trech">${chFull(ch)}</div>`:""}<div class="trecnt">星やどりの品 <b>${cn}</b>／${its.length}<span>${ht?`🏅 称号「${tt}」`:`${its.length}こそろうと、称号「${tt}」`}</span></div>
-   ${treChIdx(ch).map(i=>shelf(TRE_SHELF[i],i)).join("")}`}).join("")}`;
+     const body=`<div class="trecnt">星やどりの品 <b>${cn}</b>／${its.length}<span>${ht?`🏅 称号「${tt}」`:`${its.length}こそろうと、称号「${tt}」`}</span></div>
+   ${treChIdx(ch).map(i=>shelf(TRE_SHELF[i],i)).join("")}`;
+     if(treChs().length<2)return body;
+     // UI2（T8、画面のすっきりの決まり4）：今の章と、新しく品が届いた棚のある章は開いたまま。ほかの章は見出しと「星やどりの品 ○／○」の1行にたたむ（押すと今と同じ棚が開く。文は今までの見出しと数のまま）
+     if(ch===chCur()||TRE_FOLD.has(ch)||treChIdx(ch).some(i=>nws.includes(i)))return `<div class="trech">${chFull(ch)}</div>${body}`;
+     const nb=treChIdx(ch).some(i=>treArrived(d,i)&&!treOf(i).some(t=>treHas(d,t.k)));
+     return `<details class="ssfold trefold" data-ch="${ch}"><summary><span><span style="white-space:nowrap">${chFull(ch)}</span>　<span style="white-space:nowrap">星やどりの品 ${cn}／${its.length}</span></span>${nb?`<span class="trebadge new">届いた！</span>`:""}<span class="ssar">▶</span></summary>${body}</details>`}).join("")}`;
 }
+const TRE_FOLD=new Set();   // UI2（T8）：たたんだ章のうち、開いた章（ページを開き直すと、また今の章だけ開く）
 // shopView で画面を描いたあとに呼ぶ：買う・カード
 function treBind(back){
+  app.querySelectorAll(".trefold").forEach(x=>x.ontoggle=()=>{x.open?TRE_FOLD.add(x.dataset.ch):TRE_FOLD.delete(x.dataset.ch)});   // UI2（T8）
   app.querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>treCard(b.dataset.card));
   app.querySelectorAll("[data-tbuy]").forEach(b=>b.onclick=()=>treAsk(b.dataset.tbuy,back));
 }
@@ -8552,7 +8651,7 @@ function treBuy(k,back){
 function treCard(k,onClose,got){
   const t=TREBY[k];
   const el=document.createElement("div");el.className="dlg";
-  el.innerHTML=`<div class="card trecard">${got?`<div class="trek">星祭りの棚に飾った！</div>`:`<div class="tag">星祭りの棚　星やどりの品</div>`}
+  el.innerHTML=`<div class="card trecard">${got?`<div class="trek">星祭りの棚にかざった！</div>`:`<div class="tag">星祭りの棚　星やどりの品</div>`}
    <div class="treci">${treIcon(k)}</div><div class="trecn">${t.nm}</div><div class="trecy">${t.yomi}</div><div class="trece">${treShelfName(t.sh)}</div>
    <p class="treds">${t.ds}</p><div class="row"><button class="btn ghost" data-close>とじる</button></div></div>`;
   document.body.appendChild(el);
@@ -8684,7 +8783,7 @@ function guideNext(d){
 function guideIntroHtml(d){
   if(guideR(d).intro)return "";
   return `<div class="gintro" id="gIntro"><button class="gx" id="gIntroX" aria-label="閉じる">×</button><div class="gk">はじめに</div>
-   <ol><li>紙のプリントで覚えたことを、ここで確かめよう。</li><li>日をあけて、もう一度正解すると<b>★3</b>。夜空の星が光る。</li><li>毎日、まず「今日の観測」から。5分くらいで終わる。</li></ol></div>`;
+   <ol><li>紙のプリントで覚えたことを、ここで確かめよう。</li><li>日をあけて、もう一度正解すると<b>★3</b>。夜空の星が灯る。</li><li>毎日、まず「今日の観測」から。5分くらいで終わる。</li></ol></div>`;
 }
 // menu() で画面を描いた後に呼ぶ：光らせるボタンと一行の説明、はじめの説明の×
 function guideMenu(){
@@ -8708,7 +8807,7 @@ function guideMap(){
 }
 
 /* --- 夜空の見方 --- */
-const GUIDE_SKY=`<ol><li>1問＝1つの星。<b>★3</b>になると光る（暗い点は、まだ★2以下の問題）。</li><li>暗い星のうち、<b>つぼみ</b>（実り）は今日、正解すると光る。<b>芽</b>は、日をあけてから正解すると光る。</li><li>関係のある2つの星が両方光ると、線で結ばれる。</li><li>星座の星が全部光ると<b>完成</b>。本物の資料（写真）が見られる。</li></ol><p class="gsub">星をタップすると、何の問題の星か分かります。</p>`;
+const GUIDE_SKY=`<ol><li>1問＝1つの星。<b>★3</b>で灯る。</li><li><b>つぼみ</b>の星は今日の観測で、<b>芽</b>の星は日をあけて、正解していくと灯る。</li><li>星座の星が全部灯ると<b>完成</b>。本物の資料（写真）が見られる。</li></ol><p class="gsub">星をタップすると、何の問題の星か分かります。</p>`;
 // skyView の中、光った星のバーの下に入れる（初めて開いたとき。×で閉じるまで出す）
 function guideSkyHtml(d){
   if(guideR(d).sky)return "";
@@ -8765,17 +8864,17 @@ function stLine(res,how){
     const up=sc.filter(x=>x.w==="up"||x.w==="gold").length,dn=sc.filter(x=>x.w==="down").length;
     if(res.ok&&up){cls="up";t=`★が上がった出来事 ${up}つ ⤴`}
     else if(res.ok){cls="same";t=`★はそのまま：日をあけて正解すると上がる`}
-    else{cls="down";t=`順番がちがった出来事 ${sc.length}つ：${dn?"★が1つ下がる（あしたからまた出る）":"あしたからまた出る"}`}
+    else{cls="down";t=`順番がちがった出来事 ${sc.length}つ：${dn?"★が1つ下がる（明日からまた出る）":"明日からまた出る"}`}
   }else{
     const x=sc[0];
     if(x.w==="gold")return stBlueLine(how);   // 「金の星が宿った！」の行が出る
     if(x.w==="up"){cls="up";
       const sky=x.a===3&&SZOF[x.id]&&opened(load(),"f:map");
       t=`<b>${stN(x.b)} → ${stN(x.a)}</b> ⤴　${x.a===1?"★2は、日をあけて正解すると上がる":x.a===2?"★3は、日をあけて正解すると上がる":x.a===3?(sky?"夜空に星が灯る！":"★3！ 日をあけても思い出せた"):`金の★5は、今日から${C.goldGap}日以上あけて正解`}`}
-    else if(x.w==="down"){cls="down";t=`<b>${stN(x.b)} → ${stN(x.a)}</b>：まちがえると★が1つ下がる（あしたからまた出る）`}
+    else if(x.w==="down"){cls="down";t=`<b>${stN(x.b)} → ${stN(x.a)}</b>：まちがえると★が1つ下がる（明日からまた出る）`}
     else if(x.w==="goldSafe"){cls="gold";t=`金の★5にひびが入った（次に正解すると直る）`;
       {const d=load();if(typeof nxR==="function"&&!nxR(d).ck){nxR(d).ck=Date.now();save(d);t+=`</span></div><div class="stl kock"><span>金の星にひびが入ったね。でもだいじょうぶ、次に正解すればすぐ直るよ。`}}}   // RV1-3（D60 の4-3・6 の G）：ひびが初めて入ったときだけ、帯にこよみの1文
-    else if(x.w==="zero"){cls="down";t=`${stN(Math.max(1,x.a))}のまま（あしたからまた出る）`}
+    else if(x.w==="zero"){cls="down";t=`${stN(Math.max(1,x.a))}のまま（明日からまた出る）`}
     else{cls="same";t=x.w==="kiki"?`${stN(x.b)}のまま：聞き分けを使ったので★は上がらない`
       :x.w==="goldKeep"?`金の★5のまま：次のお手入れまで${Math.max(1,((obQ(load(),x.id)||{}).n||obDay()+1)-obDay())}日`
       :x.w==="wait4"?`★4のまま：今日から${C.goldGap}日以上あけて正解すると金の★5`
@@ -8795,16 +8894,16 @@ function starHelp(){
   return popup(`<div class="tag">記憶の灯のしくみ</div>
   <p class="stone">記憶の灯（★）は、覚えた印ではなく、<b>忘れずにいる印</b>。</p>
   <h4>上がるとき（正解したとき）</h4>
-  <table class="sttbl">${row(S(2),"★2","初めて出た問題に正解（まちがえたら★1）")}${row(S(3),"★3","日をあけて正解。夜空の星が光り、図鑑のカードが手に入る")}${row(S(4),"★4","さらに日をあけて正解")}${row(`<span class="st gold">★★★★★</span>`,"金の★5","★4 のあと、さらに日をあけて正解")}</table>
+  <table class="sttbl">${row(S(2),"★2","初めて出た問題に正解（まちがえたら★1）")}${row(S(3),"★3","日をあけて正解。夜空の星が灯り、図鑑のカードが手に入る")}${row(S(4),"★4","さらに日をあけて正解")}${row(`<span class="st gold">★★★★★</span>`,"金の★5","★4 のあと、さらに日をあけて正解")}</table>
   <h4>青い灯</h4>
   <table class="sttbl">${row(`<span class="st blue">★★★</span>`,"青い灯","上級編で、つながるテーマや並べかえの出来事を1回正解した問題（夜空の二重の輪と同じ組）。青は下がらない")}${row(`<span class="st gold">★★★★★</span>${STB_DOT}`,"金と青","金の★5は金のまま、横に小さな青い点")}</table>
   <p class="stsub">★を上げる日は、★1 は次の日・★2 は${C.ob.iv[2]}日後・★3 は${C.ob.iv[3]}日後・★4 は${C.ob.iv[4]}日後。その日が来てから正解すると、★が1つ上がる（何日おくれても1つ）。同じ日に何回正解しても、上がるのは1つまで。</p>
   <h4>下がるとき</h4>
-  <ul class="stdn"><li>まちがえると、★が1つ下がる（1日に1つまで。★1 より下がらない）。あしたからまた出る。</li>
+  <ul class="stdn"><li>まちがえると、★が1つ下がる（1日に1つまで。★1 より下がらない）。明日からまた出る。</li>
   <li>日がたっただけでは、★は下がらない。</li>
   <li>金の★5 は、1回目のまちがいでは金のまま、ひびが入る。次に正解すると直る。ひびのまま、もう一度まちがえると★4。</li>
-  <li>金の★5 にも、ときどきお手入れの日が来る（${C.ob.gold[0]}日後、そのあとは${C.ob.gold[1]}日ごと）。お手入れで正解すると、輝きが長もちする。</li>
-  <li>時間切れで答えなかった問題は、まちがいに数えない（［答えを見る］を押したときは、まちがえたのと同じ）。</li></ul>
+  <li>金の★5 にも、ときどきお手入れの日が来る（${C.ob.gold[0]}日後、そのあとは${C.ob.gold[1]}日ごと）。お手入れで正解すると、かがやきが長もちする。</li>
+  <li>時間切れで答えなかった問題は、まちがいに数えない（［答えを見る］をおしたときは、まちがえたのと同じ）。</li></ul>
   <p class="stsub">${owns(d,"kikiwake")?"聖徳太子の『十人の聞き分け』を使った問題は、正解しても★が上がらない。":""}${supHelpTxt(d)}</p>`);   // RV1-3（RV1-T の3）：D59 の2 の形に書き直した（数は CFG.ob から）
 }
 // 問題の画面の★をタップすると「★のしくみ」（タイマーは止める）
@@ -9142,7 +9241,7 @@ function grTomorrowHtml(d){
 /* ===== 成長の五角形（D12） ===== */
 // 5つの軸（届いた章の全部をまとめた割合 0〜100）。書くは文字タイル（M2）が入るまで null＝「？」
 // 書くは、文字タイルの部品（M1）の tileKen(d)→{n:書けた語,all:文字タイルに出る語}（全部の章）から
-const GR_AX=[["覚える","Step1 の問題で、★3以上の割合"],["保つ","Step1 の問題で、金の★5の割合"],["見分ける","上級編のテーマで、★3以上の割合"],["並べる","並べかえの出来事で、★3以上の割合"],["書く","文字タイルで一度でも書けた語の割合（文字タイルが入ると見られる）"]];
+const GR_AX=[["覚える","基本の問題で、★3以上の割合"],["保つ","基本の問題で、金の★5の割合"],["見分ける","上級編のテーマで、★3以上の割合"],["並べる","並べかえの出来事で、★3以上の割合"],["書く","文字タイルで一度でも書けた語の割合（文字タイルが入ると見られる）"]];
 function grAxes(d,t=Date.now()){
   const p=(ids,f)=>ids.length?Math.round(ids.filter(f).length/ids.length*100):null,q=Q.map(x=>x.id);
   const tk=typeof tileKen==="function"?tileKen(d):null,w=tk&&tk.all?tk.n/tk.all:null;
@@ -9185,8 +9284,8 @@ function grBody(g,anim){
 <div class="grleg">${P?`<span><i class="c"></i>今回（Lv${L.lv}・${grDate(L.t)}）</span><span><i class="p"></i>前回（Lv${P.lv}・${grDate(P.t)}）</span>`:`<span><i class="c"></i>Lv${L.lv}・${grDate(L.t)}</span>`}</div>
 <table class="grtbl">${GR_AX.map(([nm,ds],i)=>{const v=L.v[i],pv=P&&P.v[i],up=v!=null&&pv!=null&&v>pv;return `<tr${up?' class="up"':""}><td><b>${nm}</b></td><td>${v==null?"？":v}${up?` <span class="grup">⤴${v-pv}</span>`:""}</td><td>${ds}</td></tr>`}).join("")}</table>
 ${L.kb?`<p class="grkb">見聞 <b>${L.kb[0]}</b>／${L.kb[1]}${P&&P.kb&&L.kb[0]>P.kb[0]?` <span class="grup">⤴${L.kb[0]-P.kb[0]}</span>`:""}<small>初めて正解した中身の数（軸には入れない。同じ日でも広がる）</small></p>`:""}
-${L.why==="ch"?`<p class="grnote">新しい章の問題が加わったので、割合はいったん小さくなる（伸びしろが広がった）。前回の形は重ねていない。</p>`:""}
-<p class="grnote">どの軸も★で決まる（日をあけて思い出すほど伸びる）。次の五角形は、Lv${nx}${nr?`「${nr[1]}」`:""}になったとき${CFG.ch.length>1||grChN()>1?"か、新しい章が届いたとき":""}。</p>`;
+${L.why==="ch"?`<p class="grnote">新しい章の問題が加わったので、割合はいったん小さくなる（のびしろが広がった）。前回の形は重ねていない。</p>`:""}
+<p class="grnote">どの軸も★で決まる（日をあけて思い出すほどのびる）。次の五角形は、Lv${nx}${nr?`「${nr[1]}」`:""}になったとき${CFG.ch.length>1||grChN()>1?"か、新しい章が届いたとき":""}。</p>`;
 }
 // 結果画面（11_result.js の finish から。レベルアップ・昇格のすぐ後）。節目なら、その時点の五角形を記録して出す
 function grResultHtml(d,before,after){
@@ -9297,7 +9396,7 @@ function kbResultHtml(d){
 // 図鑑（06_screens.js の zukan から。いちばん上の「図鑑 ○／○」のすぐ下）：章ごとの見聞と「見聞をきわめた」の印（K2 で章の見出しができたら、そこへ移す）
 // SS1（S8、相談51）：o＝{open:開いている章, all:全部の章を開く（差しこみ口 HK.zkAll。確かめの道具だけが使う。ふだんは空）, n:章→カードの数, body:章→その章のカードの html}。カードのある章の行はボタンで、押すとその章のカードが行のすぐ下に開く
 function kbZukanHtml(d,o){kbR(d);
-  return `<div class="kbzk">${kbChs().map(c=>{const [n,t]=kbN(d,c.id),dn=d.kb.done[c.id],in_=`<span>${chFull(c.id)}</span><span>見聞 ${n}／${t}</span>${dn?`<span class="kbseal">見聞をきわめた</span>`:""}`;
+  return `<div class="kbzk">${kbChs().map(c=>{const [n,t]=kbN(d,c.id),dn=d.kb.done[c.id],in_=`<span>${chFull(c.id)}</span>${(cq=>cq.length?`<span>カード ${cq.filter(q=>d.cards.includes(q.id)).length}／${cq.length}</span>`:"")(CARDQ.filter(q=>q.ch===c.id))}${dn?`<span class="kbseal">見聞をきわめた</span>`:""}`;
     if(!o||!o.n(c.id))return `<div class="kbzr${dn?" dn":""}">${in_}</div>`;
     const op=!!o.all||o.open===c.id;return `<button type="button" class="kbzr kbzb${dn?" dn":""}${op?" on":""}" data-zch="${c.id}" aria-expanded="${op}">${in_}<span class="ssar">▶</span></button>${op?`<div class="kbzbody">${o.body(c.id)}</div>`:""}`}).join("")}</div>`}
 
@@ -9365,7 +9464,7 @@ function kbStHelp(ch){
     return `<tr class="${i===s?"on":i<s?"got":""}"><td><i class="kbsw" style="background:${KB_STAGE[i][4]}"></i></td><td><b>${KB_STAGE[i][0]}</b>　${i?`<ruby>${KB_STAGE[i][1]}<rt>${KB_STAGE[i][2]}</rt></ruby>`:"生成り"}${un(i).map(u=>`<br><small>${u.nm}が${u.vb||"使える"}ようになる</small>`).join("")}</td><td>${need}</td></tr>`};
   return popup(`<div class="tag">見聞の段</div>
   <p class="stone">${chFull(ch)}：見聞 <b>${n}</b>／${t}（${t?Math.floor(n/t*100):0}%）</p>
-  <p class="stsub">見聞は、初めて正解した中身の数（Step1・上級編の文・並べかえの出来事・文字タイル）。同じ問題のくり返しでは増えず、忘れても減らない。章ごとに見聞が増えると段が進み、ホームの背景の色が変わる。段は下がらない。</p>
+  <p class="stsub">見聞は、初めて正解した中身の数（基本の問題・上級編の文・並べかえの出来事・文字タイル）。同じ問題のくり返しでは増えず、忘れても減らない。章ごとに見聞が増えると段が進み、ホームの背景の色が変わる。段は下がらない。</p>
   <table class="kbsttbl">${KB_STAGE.map((_,i)=>i===KB_NIJI&&chNone(ch,"sz")?"":row(i)).join("")}</table>
   ${s===KB_NIJI&&dull?`<p class="stsub">今は★が下がって星座の虹がうすれているので、虹が少しくすんでいる（段はそのまま）。</p>`:""}`);
 }
@@ -9454,9 +9553,9 @@ const supAll=ch=>SUP.filter(x=>x.ch===ch);   // スイッチに関係なく、�
 const chSup=ch=>supOn()?supAll(ch||chCur()):[];   // ほかの部品（入試の陣 N2 など）が超上級の文を使うときは、いつもこれを通す（スイッチが切れていれば空）
 const supReady=ch=>supAll(ch).length>0&&advReady(ch);   // その章の超上級の部品と上級編の部品が届いている
 // 章ごとの id・名前（S2。上級編の advId・advOf と同じ形）：第1章は "f:sup"（S1 のまま）、第2章からは "f:sup:単元ID"
-const SUP_OPEN={id:"f:sup",nm:"超上級「理由まで見抜く」",ds:"上級編の全テーマを1回以上正解した！ まちがいの文の、どこがどうまちがっているかを見抜く問題に挑戦できる。"};
+const SUP_OPEN={id:"f:sup",nm:"超上級「理由まで見ぬく」",ds:"上級編の全テーマを1回以上正解した！ まちがいの文の、どこがどうまちがっているかを見ぬく問題に挑戦できる。"};
 const supId=ch=>ch===advCh()?SUP_OPEN.id:SUP_OPEN.id+":"+ch;
-const supOf=ch=>ch===advCh()?SUP_OPEN:{id:supId(ch),nm:`超上級「理由まで見抜く」（${chNo(ch)}）`,ds:`${chNo(ch)}の上級編の全テーマを1回以上正解した！ まちがいの文の、どこがどうまちがっているかを見抜く問題に挑戦できる。`};
+const supOf=ch=>ch===advCh()?SUP_OPEN:{id:supId(ch),nm:`超上級「理由まで見ぬく」（${chNo(ch)}）`,ds:`${chNo(ch)}の上級編の全テーマを1回以上正解した！ まちがいの文の、どこがどうまちがっているかを見ぬく問題に挑戦できる。`};
 const supTitle=ch=>chTitle(ch,"sup");
 const supTitles=(d,ch=chCur())=>supOn()&&opened(d,supId(ch))&&supTitle(ch)?[supTitle(ch)]:[];   // メニューの称号の一覧（06）
 // 見聞（19_growth.js の kbAll）：開いた章の超上級の文だけを全部の数に入れる（開いた日に伸びしろが増える。S2・Claude判断）。
@@ -9508,10 +9607,10 @@ function supMenuHtml(d,ch=chCur()){
   if(opened(d,supId(ch))){
     const ids=L.map(x=>x.id),b=d.best[recKey("SUP",ch)],s3=ids.filter(id=>effM(d,id)>=3).length;
     // MN1（D36 の 3-2）：ゲージは、名前と数字つきの金色の1本（34 の hmGauge）。数は「★3以上の文の数 ÷ 文の数」
-    return `<button class="mbtn sup ${b?"cleared":""}" data-k="SUP"><span class="no">超</span><span class="tx"><b>理由まで見抜く</b><span>超上級・${CFG.sup.n}問・${fmtT(CFG.sup.n*CFG.sup.time)}以内</span>${hmGauge("★3以上",s3,L.length,"文")}</span>${b?`<span class="medal"><b>★満点</b>${fmtT(b)}</span>`:""}</button>`;
+    return `<button class="mbtn sup ${b?"cleared":""}" data-k="SUP"><span class="no">超</span><span class="tx"><b>理由まで見ぬく</b><span>超上級・${CFG.sup.n}問・${fmtT(CFG.sup.n*CFG.sup.time)}以内</span>${hmGauge("★3以上",s3,L.length,"文")}</span>${b?`<span class="medal"><b>★満点</b>${fmtT(b)}</span>`:""}</button>`;
   }
   const A=chAdv(ch).length,ok=A-supNeed(d,ch);
-  return `<div class="lock suplock"><b>🔒 超上級「理由まで見抜く」</b>上級編の${A}テーマを、全部1回以上正解すると挑戦できるようになる<div class="expbar"><i style="width:${Math.min(100,ok/A*100)}%"></i></div>今 ${ok} / ${A}テーマ${ok>=A?"（次のプレイのあとで挑戦できるようになる！）":""}</div>`;
+  return `<div class="lock suplock"><b>🔒 超上級「理由まで見ぬく」</b>上級編の${A}テーマを、全部1回以上正解すると挑戦できるようになる<div class="expbar"><i style="width:${Math.min(100,ok/A*100)}%"></i></div>今 ${ok} / ${A}テーマ${ok>=A?"（次のプレイのあとで挑戦できるようになる！）":""}</div>`;
 }
 
 /* --- プレイ：show()（10_play.js）の最初で it.k==="z" なら supShow --- */
@@ -9525,7 +9624,7 @@ function supShow(d,it){
   app.innerHTML=`<div class="bar"><span>${st.idx+1} / ${st.set.length}</span><div class="prog"><i style="width:${st.idx/st.set.length*100}%"></i></div><button class="quit" id="quit">やめる</button></div>
   <div class="hud">${st.timed?`<span class="hp">${hearts()}</span>`:`<span style="font-size:12px;color:var(--sub)">復習モード（HP・時間制限なし）</span>`}<span class="combo ${st.combo>=5?"big":""}" id="combo">${comboTxt()}</span></div>
   ${st.timed?`<div class="timer"><div class="tbar" id="tbar"><i></i></div><span class="tsec" id="tsec"></span></div>`:""}
-  <div class="card"><div class="tag">超上級　理由まで見抜く</div>${stars(d,it.id)}
+  <div class="card"><div class="tag">超上級　理由まで見ぬく</div>${stars(d,it.id)}
   <p class="lead" style="margin-bottom:4px">上級編「${z.ttl}」の、まちがいの文です。<b style="color:var(--ink)">どこが、どうまちがっている？</b></p>
   <div class="q sm supq">${z.s}</div>
   <div class="choices">${it.o.map((o,i)=>`<button class="ch txt" data-i="${i}"><b>${KANA[i]}</b><span>${o.t}</span></button>`).join("")}</div>
@@ -9569,7 +9668,7 @@ function supJudge(it,b){
   const fb=ok?"":`<div class="ansline">答え：<b>${KANA[it.o.findIndex(o=>o.ans)]}</b></div><div class="note">上級編「${it.z.ttl}」のまちがいの文。プリントで確かめよう。</div>`;
   afterAnswer(it,ok,res,fb,false);
   // ★の一行の「今日の復習」を、超上級の言い方にする（超上級の文は今日の復習に入らないため）
-  app.querySelectorAll("#fb .stl span").forEach(s=>{s.innerHTML=s.innerHTML.replace(/あしたからまた出る/,"次の超上級で先に出る")});
+  app.querySelectorAll("#fb .stl span").forEach(s=>{s.innerHTML=s.innerHTML.replace(/明日からまた出る/,"次の超上級で先に出る")});
 }
 
 /* --- 結果画面（11_result.js の finish から） --- */
@@ -9716,7 +9815,7 @@ const jinLimit=mode=>mode==="JIN"?jinC().time:0;
 function jinMenuHtml(d){
   if(!jinHas(d))return"";
   const C=jinC(),P=jinPlan(d),cs=P.chs,b=d.best.JIN,nw=!(d.jin&&d.jin.seen),got=d.titles.includes(JIN_TITLE);
-  const mix=[P.s1?`Step1 ${P.s1}`:"",P.adv?`上級編 ${P.adv}`:"",P.sort?`並べかえ ${P.sort}`:""].filter(Boolean).join("・");
+  const mix=[P.s1?`基本 ${P.s1}`:"",P.adv?`上級編 ${P.adv}`:"",P.sort?`並べかえ ${P.sort}`:""].filter(Boolean).join("・");
   return `<div class="card jin"><div class="tag">天下布武の印　入試の陣</div><div class="ttl">入試の陣</div>
   <p class="lead">${cs.length>1?`届いた${cs.length}つの章`:chNo(cs[0])}の全部から、入試の形の問題を混ぜて${C.n}問。品物は使えない。${P.ac.length<cs.length?`<br><small>上級編と並べかえは、上級編に挑戦できるようになった章から出る。</small>`:""}</p>
   <div class="menu"><button class="mbtn all jinb ${b?"cleared":""}${nw?" isnew":""}" data-k="JIN"><span class="no">陣</span><span class="tx"><b>入試の陣</b><span>${C.n}問・${fmtT(C.time)}以内（${mix}）</span><span class="jint">${got?`🏅 ${JIN_TITLE}`:`満点で称号「${JIN_TITLE}」`}</span></span>${b?`<span class="medal"><b>★満点</b>${fmtT(b)}</span>`:""}${nw?NW_DOT:""}</button></div></div>`;
@@ -9747,19 +9846,19 @@ function jinResult(d,why,c,n){
 /* --- 第1章の枠のスキル8つの進化（Ⅰ＝今のまま → Ⅱ 少し → Ⅲ 大きく）。q：Ⅲの条件の「その人物が答えの問題」（なければ第1章の問題の半分が★3） --- */
 const SK1_EV={
  himiko:{q:["C6"],e:[{guard:1},{guard:1,keep:1},{guard:1,keep:1,heal1:1}],
-  ds:[null,"1プレイの最初のまちがいだけ、HPが減らない。そのまちがいでは、コンボも途切れない。","1プレイの最初のまちがいだけ、HPが減らず、コンボも途切れない。HPが1になったとき、1度だけHPが1もどる。"]},
+  ds:[null,"1プレイの最初のまちがいだけ、HPが減らない。そのまちがいでは、コンボもとぎれない。","1プレイの最初のまちがいだけ、HPが減らず、コンボもとぎれない。HPが1になったとき、1度だけHPが1もどる。"]},
  kikiwake:{q:["A6"],e:[{kiki:{n:1}},{kiki:{n:2}},{kiki:{n:3}}],   // RV1-2（D62 の6-2）：Ⅰ＝1回・Ⅱ＝2回・Ⅲ＝3回（Ⅲの「経験値は半分にならない」はやめた）
-  ds:[null,"1プレイに2回、まちがいの選択肢を1つ消せる。使った問題は、正解しても★・経験値・ごほうびは増えない。あしたからまた出る（まちがえると★が下がる）。○×と並べかえでは使えない。","1プレイに3回、まちがいの選択肢を1つ消せる。使った問題は、正解しても★・経験値・ごほうびは増えない。あしたからまた出る（まちがえると★が下がる）。○×と並べかえでは使えない。"]},
+  ds:[null,"1プレイに2回、まちがいの選択肢を1つ消せる。使った問題は、正解しても★・経験値・ごほうびは増えない。明日からまた出る（まちがえると★が下がる）。○×と並べかえでは使えない。","1プレイに3回、まちがいの選択肢を1つ消せる。使った問題は、正解しても★・経験値・ごほうびは増えない。明日からまた出る（まちがえると★が下がる）。○×と並べかえでは使えない。"]},
  fukutsu:{q:["C8"],e:[{fukutsu:{n:1}},{fukutsu:{n:2}},{fukutsu:{n:3}}],
-  ds:[null,"1プレイに2回、自動で発動。まちがえてもコンボが途切れない。","1プレイに3回、自動で発動。まちがえてもコンボが途切れない。"]},
+  ds:[null,"1プレイに2回、自動で発動。まちがえてもコンボがとぎれない。","1プレイに3回、自動で発動。まちがえてもコンボがとぎれない。"]},
  ogori:{q:["C10"],e:[{ogori:{i:0}},{ogori:{i:1}},{ogori:{i:2,first1:1}}],
   ds:[null,{get t(){return `経験値＋${CFG.sk.ogori[1]}％。ただし、まちがえるとHPが2減る。`}},{get t(){return `経験値＋${CFG.sk.ogori[2]}％。ただし、まちがえるとHPが2減る（そのプレイの最初のまちがいだけは1）。`}}]},
  tamura:{q:["A21"],e:[{tamura:{s:1,b:0}},{tamura:{s:1,b:1}},{tamura:{s:2,b:1}}],
   ds:[null,"都道府県（公民の章は仕事の主体・省庁）と時代の問題の制限時間が1問1秒のびる。","都道府県（公民の章は仕事の主体・省庁）と時代の問題の制限時間が1問2秒のびる。"]},
  murasaki:{q:null,e:[{murasaki:{f:1/2}},{murasaki:{f:2/3}},{murasaki:{f:2/3,full:1}}],
-  ds:[null,"まちがえてコンボが途切れても、3分の2が残る。","まちがえてコンボが途切れても、3分の2が残る。1プレイに1回は、全部残る。"]},
+  ds:[null,"まちがえてコンボがとぎれても、3分の2が残る。","まちがえてコンボがとぎれても、3分の2が残る。1プレイに1回は、全部残る。"]},
  sei:{q:null,e:[{sei:{}},{sei:{ok:1}},{sei:{ok:1,keep:1}}],
-  ds:[null,"まちがえたとき、まちがえやすい組がもう1行出る。正解したときにも、まちがえやすい組が1行出る。","まちがえたとき、まちがえやすい組がもう1行出る。正解したときにも出る。まちがえやすい組のある問題でまちがえたときは、コンボが途切れない。"]},
+  ds:[null,"まちがえたとき、まちがえやすい組がもう1行出る。正解したときにも、まちがえやすい組が1行出る。","まちがえたとき、まちがえやすい組がもう1行出る。正解したときにも出る。まちがえやすい組のある問題でまちがえたときは、コンボがとぎれない。"]},
  daibutsu:{q:["C7"],e:[{hp:1},{hp:1,boss:1},{hp:2}],
   ds:[null,"最大HP＋1（試験官との勝負では＋2）。","最大HP＋2。"]}
 };
@@ -9820,8 +9919,8 @@ const skChOf=k=>SKD[k]?SKD[k].ch:CFG.ch[0].id;
    ・持っているポイント＝今のレベルまでに入った分（spEarn）＋ g（マスター版で足した分）− u（使った分）＋ b（徳政令で返った分）。
    ・記録 d.sp＝{pd:{key:払ったポイント}, op:{key:開放した時刻}, u, b, g, tk:持っている徳政令の数, f:初めてポイントで取得した時刻}。
      pd がないスキル（前の版の記録で持っているスキル）はタダのまま。徳政令は使えない（払っていないため）。 */
-const SP_TOKU={k:"tokusei",nm:"徳政令",yomi:"とくせいれい",ef:"ポイントで取得したスキルを1つ手放すと、払ったスキルポイントが全部もどる",
- fx:"スキルの画面で使う。ポイントで取得したスキルを1つ手放し、払ったポイントを全部取りもどす。手放したスキルは「取得できる」にもどり、もう一度ポイントで取得できる。ただし、進化の段と、進化までの回数・日数は消える（もう一度取得するとⅠから）。",
+const SP_TOKU={k:"tokusei",nm:"徳政令",yomi:"とくせいれい",ef:"ポイントで取得したスキルを1つ手放すと、はらったスキルポイントが全部もどる",
+ fx:"スキルの画面で使う。ポイントで取得したスキルを1つ手放し、はらったポイントを全部取りもどす。手放したスキルは「取得できる」にもどり、もう一度ポイントで取得できる。ただし、進化の段と、進化までの回数・日数は消える（もう一度取得するとⅠから）。",
  ds:"元寇のあと、恩賞が足りず生活に苦しむ御家人を救うため、1297年に鎌倉幕府が出した命令。御家人が借金のために売ったり質に入れたりした土地を、ただで取りもどせるようにした。しかし効果はあがらず、幕府の力はおとろえていった。"};
 const spNeed=k=>!!(SKD[k]&&SKD[k].how&&SKD[k].how.t!=="shop");   // ポイントで取得するスキルか
 function spCost(k){const c=CFG.sp.cost||{},r=SKD[k];let v=c[k]!=null?c[k]:r&&r.sp!=null?r.sp:r&&r.ty==="pas"?3:2;v=Math.round(+v)||2;return Math.max(1,Math.min(3,v))}
@@ -9844,15 +9943,22 @@ const spPaid=(d,k)=>owns(d,k)&&!!(d.sp&&d.sp.pd&&d.sp.pd[k]);   // ポイント�
 // スキルの画面のいちばん上（スタースキルの段・説明のすぐ下）の箱
 function spBoxHtml(d){const s=spR(d),h=spHave(d),L=lvNow(d);
   return `<div class="spbox"><div class="sphd"><span>スキルポイント</span><b>${h}</b><span class="spfrw">かけら ${spFragDots(L)}</span>${s.tk?`<span class="sptk">${spTokuIcon()}徳政令 ${s.tk}</span>`:""}</div></div>`}   // SS1（S7、相談51）：説明の文は、スキルの画面の「？」の箱へ（spBoxTxt）
-const spBoxTxt=d=>{const L=lvNow(d),nx=spNext(L),n=spPer();return `レベルが1上がるたびに、かけらが1つ入る。かけら${n}つで1ポイント（次は Lv${nx}）。${chNo(advCh())}のほかの章のスキルは、開放されたあと、ポイントを払って取得する。取得は取り消せないので、よく読んで選ぼう。`};
+const spBoxTxt=d=>{const L=lvNow(d),nx=spNext(L),n=spPer();return `レベルが1上がるたびに、かけらが1つ入る。かけら${n}つで1ポイント（次は Lv${nx}）。${chNo(advCh())}のほかの章のスキルは、開放されたあと、ポイントをはらって取得する。取得は取り消せないので、よく読んで選ぼう。`};
 // 開放ずみ・まだ取得していないスキル
 function spOpenHtml(d){
   const L=chList().flatMap(ch=>SK_CH[ch]||[]).filter(k=>spNeed(k)&&spOpen(d,k)&&!owns(d,k));if(!L.length)return "";
   const h=spHave(d);
-  return `<div class="branch spopen"><h3>取得できるスキル<small>${L.length}個・今 ${h}ポイント</small></h3><div class="sopts">${L.map(k=>{const c=spCost(k),r=SKD[k],ok=h>=c;
+  const one=k=>{const c=spCost(k),r=SKD[k],ok=h>=c;
     return `<div class="skc spc" data-sk="${k}"><div><span class="nm">${skNmCard(d,k)}</span><span class="spdot">${spDots(c)}</span>${SK[k].ty==="pas"?`<span class="ty pas">いつも効く</span>`:""}</div>
      <small class="spch">${chFull(r.ch)}</small><div class="ds">${skDs(d,k,1)}</div>${skEvo(k)?`<div class="sknext">進化すると強くなる</div>`:""}<div class="lr">${skLr(d,k)}</div>${skBake(k)?`<div class="skhint">${r.hint}</div>`:""}
-     <button class="btn" data-spget="${k}" ${ok?"":"disabled"}>取得する（スキルポイント${c}）</button>${ok?"":`<small class="spleft">あと${c-h}ポイント（レベルが上がると入る）</small>`}</div>`}).join("")}</div></div>`}
+     <button class="btn" data-spget="${k}" ${ok?"":"disabled"}>取得する（スキルポイント${c}）</button>${ok?"":`<small class="spleft">あと${c-h}ポイント（レベルが上がると入る）</small>`}</div>`};
+  // UI2（T8、画面のすっきりの決まり4。S7 と同じ形）：今の章のぶんだけ開き、ほかの章は「明月の章　取得できるスキル　3つ ▶」の1行にたたむ（押すと今と同じカードが開く）
+  const chs=[...new Set(L.map(k=>SKD[k].ch))],cur=chCur(),fold=chs.length>1;
+  const grp=ch=>{const G=L.filter(k=>SKD[k].ch===ch);if(!fold||ch===cur)return G.map(one).join("");
+    return `<details class="ssfold skfold spfold" data-ch="${ch}"${SP_FOLD.has(ch)?" open":""}><summary><span><span style="white-space:nowrap">${chNo(ch)}</span>　<span style="white-space:nowrap">${SP_FOLD_T(G.length)}</span></span><span class="ssar">▶</span></summary><div class="sopts">${G.map(one).join("")}</div></details>`};
+  return `<div class="branch spopen"><h3>取得できるスキル<small>${L.length}個・今 ${h}ポイント</small></h3><div class="sopts">${chs.map(grp).join("")}</div></div>`}
+const SP_FOLD=new Set();   // UI2（T8）：取得できるスキルのたたんだ章のうち、開いた章
+const SP_FOLD_T=n=>`取得できるスキル　${n}つ`;   // UI2（T8）：たたんだ行の文（副塾長の確認を取る文）
 // 持っているカードに「徳政令で手放す」（ポイントで取得したスキルだけ・徳政令を持っているとき）
 function spBackBtn(d,k){const s=d.sp;if(!s||!s.tk||!spPaid(d,k))return "";
   return `<button class="btn ghost spback" data-spback="${k}">${spTokuIcon()}徳政令で手放す（${s.pd[k]}ポイントもどる）</button>`}
@@ -10321,7 +10427,7 @@ function skills(){
     if(eqd(d2,k))d2.eq=d2.eq.filter(x=>x!==k);else if(d2.eq.length<slots(d2))d2.eq.push(k);save(d2);skills()});
   document.getElementById("back").onclick=menu;backBar("スキル");
   document.getElementById("skQ").onclick=()=>popup(`<div class="tag">スキル</div><p style="font-size:14px;margin-top:10px">${lead}</p><p style="font-size:13px;color:var(--sub);margin-top:8px">${spBoxTxt(d)}</p>`);   // SS1（S7）
-  app.querySelectorAll(".skfold").forEach(x=>x.ontoggle=()=>{x.open?SK_FOLD.add(x.dataset.ch):SK_FOLD.delete(x.dataset.ch)});
+  app.querySelectorAll(".skfold").forEach(x=>x.ontoggle=()=>{const F=x.classList.contains("spfold")?SP_FOLD:SK_FOLD;x.open?F.add(x.dataset.ch):F.delete(x.dataset.ch)});   // UI2（T8）：取得できるスキルのたたんだ行（.spfold）は SP_FOLD
 }
 const SK_FOLD=new Set();   // SS1：たたんだ章のうち、開いた章（ページを開き直すと、また全部たたむ）
 
@@ -10394,7 +10500,7 @@ const SK_LK=[
 const SK_AW={
  tsuda:{get ds(){return `プレイをコンボ${CFG.sk.aw.tsuda}から始め、まちがえてもコンボが${CFG.sk.aw.tsuda}より下がらない。`}},
  sei:{get ds(){return `まちがえやすい組のある問題に正解すると、HPが1もどり、コンボが1つ多く進む（HPは1プレイに${CFG.sk.aw.sei}回まで。最大HPまで）。`}},
- godaigo:{ds:"最後の問題まで、まちがえてもコンボが途切れない（HPは減る）。"},
+ godaigo:{ds:"最後の問題まで、まちがえてもコンボがとぎれない（HPは減る）。"},
  mitsunari:{get ds(){return `どのプレイでも、★が初めて上がった問題1問につき和同開珎＋1（1プレイに${CFG.sk.aw.mitsu}枚まで）。`}}
 };
 /* ボスの特効（一覧の3）。試験官の id（組み立てたあとの id）→ [{k:スキル, t:なぜ}] */
@@ -10470,7 +10576,7 @@ function skTokko(d,id){const a=(SK_TK[id]||[]).filter(r=>skOn(d,r.k));if(!a.leng
 // 因縁：置きかえるひと言（なければ ""）
 const skInnen=(d,id)=>{const r=SK_IN[id];return r&&r.ks.some(k=>skOn(d,k))?r.say:""};
 // 本人：いつものひと言の前に足す1行（なければ ""）
-const skHonin=(d,id)=>{const k=SK_HONIN[id];return k&&skOn(d,k)?`ほう、わたしの名を持つ力（${SK[k].name}）を身につけて、わたしに挑むか。おもしろい。`:""};
+const skHonin=(d,id)=>{const k=SK_HONIN[id];return k&&skOn(d,k)?`ほう、わたしの名を持つ力（${SK[k].name}）を身につけて、わたしにいどむか。おもしろい。`:""};
 
 /* --- 関ヶ原（F2 の 13_honnoji.js の差しこみ口 SEKI_BUFF・SEKI_LOSE に、ここからつなぐ。13 は直さない＝F2 の申し送りの2） --- */
 // SEKI_BUFF：13 の sekiBuff が honStart で1回 find（b.sk を読む）し、その行を st.seki にする。そのとき（天下人の印 h.tk を消す前）に記録を読んで、
@@ -10614,7 +10720,7 @@ function koMenuHtml(d){
   else if(typeof lkK2==="function"&&(n=lkK2(d))){}   // SK1-5：雲が晴れた（K2。1回だけ）
   else if(typeof mgKo==="function"&&(n=mgKo(d))){}   // U10：星降る夜（その日の最初のメニュー。今日の復習の知らせより先）
   else if(typeof tsuHas==="function"&&tsuHas(d)&&!(d.tsu&&d.tsu.seen)&&koOnce(d,"tsu"))n=["joy","通史の並べかえに挑戦できるようになったよ。章をまたいで、出来事を年代の順に並べよう。"];
-  else if(typeof jinHas==="function"&&jinHas(d)&&!(d.jin&&d.jin.seen)&&koOnce(d,"jin"))n=["joy","入試の陣に挑戦できるようになったよ。届いたすべての章から20問、本番のつもりで挑もう。"];
+  else if(typeof jinHas==="function"&&jinHas(d)&&!(d.jin&&d.jin.seen)&&koOnce(d,"jin"))n=["joy","入試の陣に挑戦できるようになったよ。届いたすべての章から20問、本番のつもりでいどもう。"];
   else if(wdR(d).kyoRet&&!wdR(d).kyoRet.s){const r=wdR(d).kyoRet;r.s=Date.now();n=["normal",`銅鏡は、店からなくなりました。持っていた銅鏡${r.n}つは、和同開珎${r.v}枚にかえました。`]}   // RV1-3（RV1-T の4。D62 の8-3）：銅鏡を返したときの一行（1回だけ）
   else if(typeof hsKo==="function"&&(n=hsKo(d))){}   // HS1（D50）：天文台が育った（T）・前の版の記録の子のはじめての天文台（P）・空が変わった（S。41_homesky.js）。今日の復習の知らせより先
   else{const tc=todayCount(d),w=koWd(d),sn=koSlotN(d);
@@ -10775,7 +10881,7 @@ function koFxWrap(f){
   const chs=chList();
   for(const ch of chs){
     if(advOf(ch).nm===f.v)return box("joy",ch===advCh()?"やったね！ 上級編『見分ける』に挑戦できるようになったよ。正しい文とまちがいの文を見分けよう。":`やったね！ ${koChName(ch)}の上級編に挑戦できるようになったよ。正しい文とまちがいの文を見分けよう。`,null,["go:adv:"+ch,"行ってみる"]);   // RV1-3（4-7）
-    if(typeof supOf==="function"&&supOf(ch).nm===f.v)return box("joy",`${chs.length>1?chNo(ch)+"の":""}超上級『理由まで見抜く』に挑戦できるようになったよ。まちがいの文の、どこがなぜまちがいかを見抜こう。`);
+    if(typeof supOf==="function"&&supOf(ch).nm===f.v)return box("joy",`${chs.length>1?chNo(ch)+"の":""}超上級『理由まで見ぬく』に挑戦できるようになったよ。まちがいの文の、どこがなぜまちがいかを見ぬこう。`);
   }
   const r=ROAD.find(r=>!r.id.startsWith("sk:")&&r.nm===f.v);
   const L={"f:map":["surprise","日本地図が見られるようになったよ！ ★3にした問題が、夜空の星になって光るんだ。"],
@@ -10817,12 +10923,12 @@ function koResultHtml(d,why,o={}){
   let face=null,html="",key=null,btn=null;
   const w=koWd(d),sn=koSlotN(d);
   if(w&&!w.seen){face="surprise";html=KO_WD1;btn=["wdres","拾いに行く ↓"]}   // CH2-2：未1（まだ1枚も拾っていない間は毎回。見聞の段より先＝KB_HOOK が譲る）
-  else if(why==="over"&&!st.boss&&st.mode!=="HON"&&!st.ren&&!k.f.over){key="over";face="sorry";html="惜しかったね。まちがえた問題は、明日の観測でもう一度出るよ。"}
+  else if(why==="over"&&!st.boss&&st.mode!=="HON"&&!st.ren&&!k.f.over){key="over";face="sorry";html="おしかったね。まちがえた問題は、明日の観測でもう一度出るよ。"}
   else if(d.kb&&Array.isArray(d.kb.b)&&d.kb.b.length&&!k.f.blue){key="blue";face="surprise";html=KO_ONCE.blue}
   else if(st.golds&&st.golds.length&&!k.f.hi){key="hi";face="normal";html=KO_ONCE.hi}
   else{
     const b=koBossNow(d).find(b=>!k.bs.includes(b.id));
-    if(b){k.bs.push(b.id);face="cheer";html=`${chList().length>1?chNo(b.ch)+"の":""}試験官『${b.name}』に挑戦できるようになったよ。ホームの『試験官との勝負』から挑もう。`;btn=["go:boss:"+b.id,"行ってみる"]}   // RV1-3（D60 の4-7）：［行ってみる］
+    if(b){k.bs.push(b.id);face="cheer";html=`${chList().length>1?chNo(b.ch)+"の":""}試験官『${b.name}』に挑戦できるようになったよ。ホームの『試験官との勝負』からいどもう。`;btn=["go:boss:"+b.id,"行ってみる"]}   // RV1-3（D60 の4-7）：［行ってみる］
     else if(o.promo&&!k.f["promo"+o.n]){key="promo"+o.n;face="surprise";html=`選択肢が${o.n}つに増えたよ。そのぶん、もらえる経験値も増えるんだ。`;st.koPromo=1}
     else if((st.kbGain||0)>0&&!k.f.kb1){key="kb1";face="normal";html="見聞は、初めて正解した中身の数だよ。同じ問題をくり返しても増えないけど、忘れても減らないんだ。"}
     else if(sn&&k.sl!==koDay()){k.sl=koDay();face="joy";html=koSl(sn);btn=["skill","スキルを付ける"]}   // CH2-2：未4（1日1回）
@@ -10922,7 +11028,7 @@ function koStarFx(k){const t=KO_STAR[k];if(!t)return null;return {k:"skstarko",k
 // 決まりは「claude/部品/届け/相談54/お祝いの一言_決定.md」の2・3、文は4（副塾長の確認済み。1文字も変えない）。年号120 の超級の文は 43_nen.js の NEN_SPKO（st.nenKo）。
 // 決めるのは 11 の finish の tuResult のあと（koCelPick）。順：こよみの挑戦状（26 が st.koSaid）→ 年号120 の超級 → C3 → C2 → C1 → C4 → C8 → C7 → C6 → C5。いちばん前の1つだけ言い、残りは持ち越さない。言うと決めたら st.koSaid（見聞の段・うわさ・今までの一言・しるべは次へ）
 // 出す所は koCelHtml(場所)：boss＝試験官の枠のすぐ下・jin＝入試の陣と年号120 の枠のすぐ下・ko＝今のこよみの一言の場所。記録は d.ko に足す形：cv（順に回す数 {c1,c3,c4,c5,c6}）・cl（C4 を言った日）
-const KO_CEL={c1:["勝ったね！ {章}の中ボスは、あと{n}人。その先で、{big}が待ってるよ。", "試験官に認められたね！ 範囲の問題を、しっかり見分けられた証拠だよ。中ボスは、あと{n}人。", "やったね、合格！ 次の試験官も、範囲の問題を★3以上にそろえてから挑もう。中ボスは、あと{n}人だよ。"],c2:["中ボスに全員勝った！ ついに大ボス『{big}』に挑戦できるようになったよ。ホームの『試験官との勝負』から挑もう。", "中ボスに全員勝った！ {章}の問題をあと{r}問★3以上にすると、大ボス『{big}』に挑戦できるよ。", "中ボスにも全員勝ったね！ これで{章}の試験官は、全員合格だよ。"],c3:["{big}に勝った！ {章}の全部の範囲から出る勝負に、合格したんだ。おめでとう！", "大ボスに合格！ ここまで★を一つずつ積み上げてきたのが、いちばんの勝因だよ。"],c4:[["cheer", "惜しかった！ まちがえた問題を確かめてから、もう一度挑もう。試験官は、いつでも待ってくれるよ。"], ["cheer", "今日はここまで。どの問題でつまずいたか分かったのが、次に勝つための一歩だよ。"], ["sorry", "くやしいね。でも、ここまで勝負できたのは、★を育ててきたからだよ。次はきっと届く。"]],c5:["星座がひとつ完成したよ！ 地図から夜空を見てみよう。", "また星座が完成したね。日をあけて正解し続けたから、星がそろったんだよ。", "星座の星が、全部そろった！ ★5まで育てると、星座に虹がかかるよ。"],c6:[["surprise", "星座に虹がかかった！ 時間をへだてても思い出せた星ばかりだね。"], ["joy", "虹の星座が、また増えたね。金の星にお手入れの日が来たら、今日の観測でみがき直そう。"]],c7:"上級編で満点！ 正しい文とまちがいの文を、全部見分けられたね。",c8:"入試の陣で満点！ 全部の章から出る問題を、時間内に答えきったんだね。本番でも、この力を出そう。"};
+const KO_CEL={c1:["勝ったね！ {章}の中ボスは、あと{n}人。その先で、{big}が待ってるよ。", "試験官に認められたね！ 範囲の問題を、しっかり見分けられた証拠だよ。中ボスは、あと{n}人。", "やったね、合格！ 次の試験官も、範囲の問題を★3以上にそろえてからいどもう。中ボスは、あと{n}人だよ。"],c2:["中ボスに全員勝った！ ついに大ボス『{big}』に挑戦できるようになったよ。ホームの『試験官との勝負』からいどもう。", "中ボスに全員勝った！ {章}の問題をあと{r}問★3以上にすると、大ボス『{big}』に挑戦できるよ。", "中ボスにも全員勝ったね！ これで{章}の試験官は、全員合格だよ。"],c3:["{big}に勝った！ {章}の全部の範囲から出る勝負に、合格したんだ。おめでとう！", "大ボスに合格！ ここまで★を一つずつ積み上げてきたのが、いちばんの勝因だよ。"],c4:[["cheer", "おしかった！ まちがえた問題を確かめてから、もう一度いどもう。試験官は、いつでも待ってくれるよ。"], ["cheer", "今日はここまで。どの問題でつまずいたか分かったのが、次に勝つための一歩だよ。"], ["sorry", "くやしいね。でも、ここまで勝負できたのは、★を育ててきたからだよ。次はきっと届く。"]],c5:["星座がひとつ完成したよ！ 地図から夜空を見てみよう。", "また星座が完成したね。日をあけて正解し続けたから、星がそろったんだよ。", "星座の星が、全部そろった！ ★5まで育てると、星座に虹がかかるよ。"],c6:[["surprise", "星座に虹がかかった！ 時間をへだてても思い出せた星ばかりだね。"], ["joy", "虹の星座が、また増えたね。金の星にお手入れの日が来たら、今日の観測でみがき直そう。"]],c7:"上級編で満点！ 正しい文とまちがいの文を、全部見分けられたね。",c8:"入試の陣で満点！ 全部の章から出る問題を、時間内に答えきったんだね。本番でも、この力を出そう。"};
 const koCelTxt=(t,v)=>t.replace(/\{(章|big|n|r)\}/g,(m,x)=>v[x]);
 function koCelRot(k,key,L){k.cv=k.cv||{};const n=k.cv[key]||0;k.cv[key]=n+1;return L[n%L.length]}
 function koCelPick(d,why,o={}){
@@ -10955,7 +11061,7 @@ const nxF1Fx=()=>st&&st.nxF1?[{k:"szf1",ko:1,cls:"kofx",t:koHtml("surprise",NX_F
 function nxR(d){const k=koR(d),x=k.nx=k.nx||{};x.yl=x.yl||{};x.yk=x.yk||{};x.st=x.st||{};x.st.m=x.st.m||{};x.ro=x.ro||{};return x}
 // 文（D60 の6。表情と言いかえ）
 const NX={
- up:["joy",["今日の観測で、★が〔n〕問上がったよ！","〔n〕問の★が、ひとつずつ上がったね。","よく覚えてたね、〔n〕問の★がひとつ伸びたよ！","やったね、今日の観測で★が〔n〕問育ったよ！","〔n〕問も思い出せたね、コツコツ続けた力だよ！","〔n〕問の星が、ぐんと強くなったよ！"]],
+ up:["joy",["今日の観測で、★が〔n〕問上がったよ！","〔n〕問の★が、ひとつずつ上がったね。","よく覚えてたね、〔n〕問の★がひとつのびたよ！","やったね、今日の観測で★が〔n〕問育ったよ！","〔n〕問も思い出せたね、コツコツ続けた力だよ！","〔n〕問の星が、ぐんと強くなったよ！"]],
  nw:["joy",["新しい問題に〔m〕問出会えたね。","新しい問題が〔m〕問ふえたよ、ここから育てよう！","今日は〔m〕問、初めての問題に挑戦したね。","新しい問題を〔m〕問、見つけたよ！","今日は〔m〕問、新しく知ることがふえたね！","初めての〔m〕問、よく挑戦したね！"]],
  full:["surprise",["全問正解、今日の観測はばっちりだね！","1問もまちがえずに、全部答えきったね！","やったね、全問正解だよ！","ぜんぶ大正解、今日の観測はかんぺきだよ！","全部正解、プリントで覚えた力がそのまま出たね！"]],
  low:["cheer",["だいじょうぶ、まちがえた問題は明日の観測でまた出るよ。","まちがえた所が分かっただけでも、大きな一歩だよ。","むずかしかったね、プリントで1回見直しておこう。","ここで気づけてよかったね、明日にはきっと答えられるよ。","おつかれさま、まちがえた分だけ次は強くなれるよ。"]],
@@ -11155,7 +11261,7 @@ function srMenuHtml(d){
 let srFcKeep=null;
 function srFcHtml(d,n){
   const k=srR(d),key=typeof SZ!=="undefined"&&typeof szI!=="undefined"&&SZ[szI]?SZ[szI].key:"";
-  const line=`揺れておる星が${n}つあるのう。わしの見立てでは、明日★が下がる星と、金がくすみかけた星じゃ。`;
+  const line=`ゆれておる星が${n}つあるのう。わしの見立てでは、明日★が下がる星と、金がくすみかけた星じゃ。`;
   if(k.f.fc)return srFcKeep&&srFcKeep===key?srHtml("report",line,{night:1,cls:"srsky"}):"";   // U7：×はなくした（メニューに戻るまで残る）
   if(!guideR(d).sky)return "";
   k.f.fc=Date.now();save(d);srFcKeep=key;
@@ -11173,11 +11279,11 @@ function srPent(html,d){
   if(!html||!st||st.koSaid||!d.gr||!d.gr.last)return html||"";
   const L=d.gr.last,P=L.why==="ch"?null:d.gr.prev,ax=GR_AX.map(a=>a[0]);
   let line;
-  if(L.why==="ch")line="新しい章の問題が加わって、五角形が小さくなったのう。伸びしろが広がったのじゃ。";
+  if(L.why==="ch")line="新しい章の問題が加わって、五角形が小さくなったのう。のびしろが広がったのじゃ。";
   else if(!P||L.why==="first"){let bi=-1;L.v.forEach((v,i)=>{if(v!=null&&(bi<0||v>L.v[bi]))bi=i});
     line=bi<0?"これが、おぬしのはじめての五角形じゃ。次の節目に、また記録しておこう。":`これが、おぬしのはじめての五角形じゃ。いちばん大きいのは『${ax[bi]}』の${L.v[bi]}。次の節目に、また記録しておこう。`}
   else{let bi=-1,bu=0;L.v.forEach((v,i)=>{const p=P.v[i];if(v!=null&&p!=null&&v-p>bu){bu=v-p;bi=i}});
-    line=bi<0?"前の節目から、伸びた軸はないのう。★は、日をあけて正解したときに上がるものじゃ。":`『${ax[bi]}』が${bu}伸びた。いちばんの伸びじゃ。${SR_WISE[bi]}`}
+    line=bi<0?"前の節目から、のびた軸はないのう。★は、日をあけて正解したときに上がるものじゃ。":`『${ax[bi]}』が${bu}のびた。いちばんののびじゃ。${SR_WISE[bi]}`}
   st.koSaid=1;
   return html+`<div class="srres">${srHtml("normal",line)}</div>`;
 }
@@ -11252,7 +11358,7 @@ function srShopSay(d,i){
   const B=srBuyable(d);
   if(i===1){const c=B.filter(b=>b[1]<=V);if(!c.length)return null;const m=c.reduce((a,b)=>b[1]>a[1]?b:a);return ["normal",`今の銭で買える品物は${c.length}つ。いちばん値の張るのは『${m[0]}』の${m[1]}枚じゃ。`]}
   if(i===2){const c=B.filter(b=>b[1]>V);if(!c.length)return null;const m=c.reduce((a,b)=>b[1]<a[1]?b:a);return ["normal",`次に手が届くのは『${m[0]}』じゃ。あと和同開珎${m[1]-V}枚じゃな。`]}
-  if(i===3){return null;/* RV1-3（RV1-T No 198・200）：揺れておる星（予報）はなくなった（D62 の9-1） */const n=srFcN(d);return ["report",n?`揺れておる星が${n}つあるのう。明日★が下がりそうな星と、金がくすみかけた星じゃ。`:"今日は、揺れておる星はないのう。"]}
+  if(i===3){return null;/* RV1-3（RV1-T No 198・200）：ゆれておる星（予報）はなくなった（D62 の9-1） */const n=srFcN(d);return ["report",n?`ゆれておる星が${n}つあるのう。明日★が下がりそうな星と、金がくすみかけた星じゃ。`:"今日は、ゆれておる星はないのう。"]}
   if(i===4){if(!opened(d,"f:map")||typeof grCount!=="function")return null;const ch=chCur(),sk=chHas(ch,"sz"),n=grCount(d,Date.now()+DAY,grIds(ch));
     if(!n.ripe&&!n.gold)return ["report","明日実る星は、まだないのう。"];
     const a=sk?[n.ripe?`光らせられる星が${n.ripe}つ`:"",n.gold?`金にできる星が${n.gold}つ`:""]:[n.ripe?`★3にできる問題が${n.ripe}問`:"",n.gold?`金の★5にできる問題が${n.gold}問`:""];
@@ -11323,8 +11429,8 @@ const KK_SAY={
  letter:"全部の試験官に勝ったんだね。……じつは、わたし、ずっと見てたんだ。きみが、つまずいた問題を一つずつ乗りこえてくるところ。最後に、わたしとも勝負して！",
  pre:"きみがつまずいて、乗りこえてきた問題を集めたよ。今のきみなら、きっと大丈夫。",
  win:"まいった！ つまずいた問題が、ぜんぶきみの力になってるね。称号『こよみの好敵手』をおくるよ。",
- lose:"惜しかったね。まちがえた問題は、もう一度プリントで確かめよう。また待ってるよ。",
- yofu:"ほう、まだ起きておったか。夜ふかしは記憶の敵じゃ。眠っているあいだに、覚えたことが整理されるのじゃぞ。続きは明日にせい。"};
+ lose:"おしかったね。まちがえた問題は、もう一度プリントで確かめよう。また待ってるよ。",
+ yofu:"ほう、まだ起きておったか。夜ふかしは記憶の敵じゃ。ねむっているあいだに、覚えたことが整理されるのじゃぞ。続きは明日にせい。"};
 // 二十四節気（8つ）：key・名前・季節（夜空の色）。日付は CFG.kk.sk（年月日の8けた。国立天文台の暦要項）
 const KK_SK=[["risshun","立春","spr"],["shunbun","春分","spr"],["rikka","立夏","sum"],["geshi","夏至","sum"],["risshu","立秋","aut"],["shubun","秋分","aut"],["ritto","立冬","win"],["toji","冬至","win"]];
 const KK_SK_TALE={
@@ -11808,7 +11914,7 @@ function lkBand(d){const n=lkMetN(d),cl=lkCloudLv(d),low=!!d.lowFx;save(d);
 const lkWrap=(d,h)=>`<div class="lkwrap">${lkBand(d)}${h}</div>`;
 
 /* --- こよみのほのめかし（D26 の7の9。K1・K2・T9 は 2:10 に確定、言いかえ7つは 2:35 に確定＝一覧の13-7b） --- */
-const LK_K1=[["cheer","夜空に、うすい雲が出てきたね……。観測の間があくと曇ってくるみたいだから、今日の観測、いっしょにやろう。"],
+const LK_K1=[["cheer","夜空に、うすい雲が出てきたね……。観測の間があくとくもってくるみたいだから、今日の観測、いっしょにやろう。"],
  ["cheer","あれ、夜空がちょっとかすんでるね。今日の観測で、少しずつ晴らしていこうか。"],
  ["cheer","雲のむこうで、星たちが待ってるよ。今日の観測で、雲をはらいに行こう！"],
  ["sorry","雲がだんだん厚くなってきたみたい……。今日の観測、5分だけでも始めてみよう。"],
@@ -11816,7 +11922,7 @@ const LK_K1=[["cheer","夜空に、うすい雲が出てきたね……。観測
 const LK_K2=["雲が晴れたね！ こつこつ続けていると、いいことのほうから近づいてくるよ。",
  "わあ、星がもどってきた！ 今日の観測、よくがんばったね。",
  "あんなに厚かった雲が、すっかり晴れたよ！ 夜空も、なんだかうれしそう。",
- "また晴れたね。曇っても、ちゃんと晴らせるのがすごいところだよ。"];
+ "また晴れたね。くもっても、ちゃんと晴らせるのがすごいところだよ。"];
 const LK_T9="観測の間があくと、夜空に雲が出るんだって。毎日少しずつ観測すると、空はいつも晴れているよ。";
 // 雲の日の知らせ（24 の「今日の復習が○問あるよ」のかわり）。雲が下がる前の日（雲の1日目）は、初めての雲は K1、2回目からの雲は K1・K1-2・K1-3 を順に。
 //   下がっている間は K1-4・K1-5 を日ごとに回す。同じ日は同じ文（記録 lk.k1＝{d:日, t:文の番号, e:雲の1日目の回数}）
@@ -11858,12 +11964,12 @@ const SJ_TXT={
  zkHint:"金の★5にしたカードには、裏がある。",
  zkBtn:"問答の間",zkSub:n=>`読めるようになったカードの裏から${n}問`,
  inLead:n=>`カードの裏「知る人ぞ知る」を、きちんと読んだかを確かめる部屋。読めるようになったカードの裏から${n}問。`,
- inRule:["答えは、パネルの字を押して書き、「これで答える」を押す。","数は単位まで入れよう。","まちがえても答えは出ない。図鑑のカードの裏を読み直して、次の回にもう一度。","経験値やお金は付かない。正解した話のカードは、ふちが藍色になる。"],
+ inRule:["答えは、パネルの字をおして書き、「これで答える」をおす。","数は単位まで入れよう。","まちがえても答えは出ない。図鑑のカードの裏を読み直して、次の回にもう一度。","経験値やお金は付かない。正解した話のカードは、ふちが藍色になる。"],
  start:"はじめる",toZukan:"図鑑へ",toMenu:"ホームへ",
  qTag:(i,n)=>`問答の間　${i} ／ ${n}`,ph:"ここに字が入る",del1:"1字消す",delAll:"全部消す",go:"これで答える",quit:"やめる",
  ok:"正解！",okFirst:"このカードのふちが、藍色になった。",
  ng:"ちがうようだ。",where:n=>`図鑑の${n}のカードの裏を、もう一度読んでみよう。`,ngNext:"この話は、次の回にもう一度出る。",   // 相談23：答えも裏の本文も出さず、読み直すカードの名前だけ
- resWhere:n=>`図鑑の${n}のカードの裏を読み直そう`,next:"次へ",
+ resWhere:n=>`図鑑の${n}のカードの裏を読み直そう`,next:"つぎへ",
  endTag:"問答の間　おわり",endScore:(c,n)=>`${n}問中 ${c}問 正解`,endWrong:"まちがえた話は、次の回にもう一度出る。",endNone:"まちがえた話はない。",
  newTitle:"新しい称号",again:"もう一度挑戦する"
 };
@@ -12090,7 +12196,7 @@ function u10Menu(d){
 // メニューの「次に開くもの」の下：棚が届いてから水がめが届くまで（開く道筋の外の1段。品を3つ飾ると、その場で届く）
 function mgNextHtml(d){
   if(typeof treOpenN!=="function"||mgHas(d)||!(treOpenN(d)>0||treN(d)>0))return "";
-  return `<div class="nextopen mgnext">次に届くもの：<b>星の水がめ</b>　（星祭りの棚に、品を${CFG.shizuku.need}つ飾る。今 ${Math.min(treN(d),CFG.shizuku.need)}／${CFG.shizuku.need}）</div>`;
+  return `<div class="nextopen mgnext">次に届くもの：<b>星の水がめ</b>　（星祭りの棚に、品を${CFG.shizuku.need}つかざる。今 ${Math.min(treN(d),CFG.shizuku.need)}／${CFG.shizuku.need}）</div>`;
 }
 
 /* --- ③ 地方から章へ（D28。07 の mapView から）：地方をタップすると、小さな箱で「夜空を見る」「この章に挑戦する」 --- */
@@ -12127,7 +12233,7 @@ let skSi=-1,skSc=null;
 function skySrSay(d,c,i){
   const f=szFlags(c,d),N=c.ids.length;
   if(i===1)return f.rainbow?"虹のかかった星座じゃ。金の星が★4にもどると、虹もうすれる。":f.complete?"この星座は完成しておる。星がすべて金になれば、虹がかかるぞ。":`この星座は、星${N}つのうち${f.n}つが光っておる。あと${N-f.n}つで完成じゃ。`;
-  if(i===2){return null;/* RV1-3：揺れておる星（予報）はなくなった（D62 の9-1） */const n=SZ.filter(x=>x.ch===c.ch).reduce((t,x)=>t+x.ids.filter(k=>szFc(d,x.S[k].id)).length,0);return n?`この空で揺れておる星は${n}つじゃ。`:"この空に、揺れておる星はないのう。"}
+  if(i===2){return null;/* RV1-3：ゆれておる星（予報）はなくなった（D62 の9-1） */const n=SZ.filter(x=>x.ch===c.ch).reduce((t,x)=>t+x.ids.filter(k=>szFc(d,x.S[k].id)).length,0);return n?`この空でゆれておる星は${n}つじゃ。`:"この空に、ゆれておる星はないのう。"}
   if(i===3){if(typeof grCount!=="function")return null;const n=grCount(d,Date.now()+DAY,grIds(c.ch)),m=n.ripe+n.gold;return m?`この章で、明日実る星は${m}つじゃ。わしの見立てじゃ。`:null}
   if(i===4){const q=chQ(c.ch);return `${chNo(c.ch)}の星は、${q.length}のうち${q.filter(x=>effM(d,x.id)>=SZLIT).length}が光っておる。金は${q.filter(x=>effM(d,x.id)===5).length}じゃ。`}
   if(i===5)return opened(d,"f:zoom")?"線をつつくと、結ばれた2つの星のつながりが分かるぞ。":null;
@@ -12151,9 +12257,9 @@ function skySrTap(el){
 /* --- ⑦ 今夜の空模様（D30）：メニューの夜空（こよみ・吹き出し以外の所）をタップすると、しるべが小さな吹き出しで一言。運の数・「運」という言葉は出さない --- */
 const SORA={first:"これは、おぬしの空じゃ。毎日の空模様を、わしが見ておる。",
  fall:"今宵は星降る夜じゃ。しずくがよく落ちるぞ。",
- met:["今宵は、星がよく流れるのう。","ほう、流れ星じゃ。冴えた空じゃな。"],
- clear:["静かな空じゃ。流れ星は、まだ見えんのう。","澄んだ空じゃな。星がよくまたたいておる。"],
- c1:"うすい雲が出ておる。星が少し見えにくいのう。",c2:"雲が厚くなってきたのう。星がほとんど見えん。",k2:"雲が晴れたのう。空が澄んでおる。"};
+ met:["今宵は、星がよく流れるのう。","ほう、流れ星じゃ。さえた空じゃな。"],
+ clear:["静かな空じゃ。流れ星は、まだ見えんのう。","すんだ空じゃな。星がよくまたたいておる。"],
+ c1:"うすい雲が出ておる。星が少し見えにくいのう。",c2:"雲が厚くなってきたのう。星がほとんど見えん。",k2:"雲が晴れたのう。空がすんでおる。"};
 function soraLine(d,band){
   const u=u10R(d);if(!u.f.sora){u.f.sora=Date.now();save(d);return SORA.first}
   if(mgFall(d))return SORA.fall;
@@ -12173,7 +12279,7 @@ function soraTap(band){
 
 /* --- ⑥ 星祭りの棚（D29）：星やどりの品（今までの宝物。記録 wd.tre）・星のしずく・星の水がめ --- */
 const MG_NM=["","素焼きの水がめ","青磁の水がめ","瑠璃の水がめ"];
-const MG_KO="棚に飾った品に、星が宿ったよ！ 今日の観測を終えた日には、宿った星が『星のしずく』を落としてくれるんだ。";
+const MG_KO="棚にかざった品に、星が宿ったよ！ 今日の観測を終えた日には、宿った星が『星のしずく』を落としてくれるんだ。";
 function mgR(d){const w=wdR(d),m=w.mg=w.mg||{};m.lv=m.lv||1;m.n=m.n||0;m.day=m.day||"";m.add=m.add||0;m.tot=m.tot||0;m.full=m.full||0;m.fl=m.fl||{d:"",on:0,said:0};m.fn=m.fn||0;m.f=m.f||{};return m}
 const mgHas=d=>!!mgR(d).t;
 const mgCap=lv=>CFG.shizuku.cap[lv-1];
@@ -12259,14 +12365,14 @@ const mgTw=()=>`<i class="mgtw a"></i><i class="mgtw b"></i><i class="mgtw c"></
 // 星祭りの棚の画面のいちばん上（15 の treHtml）：水がめ（今の量。今日たまった分の帯つき）と説明。届くまでは「品を3つ飾ると、星の水がめが届く」
 function mgTanaHtml(d){
   const m=mgR(d),C=CFG.shizuku;
-  if(!m.t)return `<div class="mgtana wait"><svg class="mgjar" viewBox="0 -8 120 148" aria-hidden="true">${mgJar(0,0,0,1,C.cap[0])}</svg><div class="mgtx"><div class="k">星の水がめ</div><div class="s">品を${C.need}つ飾ると、星の水がめが届く（今 ${Math.min(hyN(d),C.need)}／${C.need}）</div></div></div>
-   <p class="lead">和同開珎で時代の品を棚に飾ると、品に星が宿る（星やどりの品）。その時代の星座が完成すると、その時代の棚に品が2つ届きます。</p>`;
+  if(!m.t)return `<div class="mgtana wait"><svg class="mgjar" viewBox="0 -8 120 148" aria-hidden="true">${mgJar(0,0,0,1,C.cap[0])}</svg><div class="mgtx"><div class="k">星の水がめ</div><div class="s">品を${C.need}つかざると、星の水がめが届く（今 ${Math.min(hyN(d),C.need)}／${C.need}）</div></div></div>
+   <p class="lead">和同開珎で時代の品を棚にかざると、品に星が宿る（星やどりの品）。その時代の星座が完成すると、その時代の棚に品が2つ届きます。</p>`;
   const cap=mgCap(m.lv),today=m.day===u10Day()?m.add:0,prev=Math.max(0,m.n-today),fall=mgFall(d)&&m.day!==u10Day(),g=mgGaku(d);
   const nx=m.lv===1?`あと${Math.max(0,C.up[0]-m.full)}回満たすと、上等な器に育つ`:m.lv===2?`満たした回数 ${m.full}／${C.up[1]}・虹の星座 ${Math.min(mgNiji(d),C.upNiji)}／${C.upNiji} で、さらに育つ`:"";
   return `<div class="mgtana${fall?" fall":""}"><svg class="mgjar" viewBox="0 -8 120 148" aria-hidden="true">${mgJar(prev,m.n,0,m.lv,cap)}</svg>
    <div class="mgtx"><div class="k">${MG_NM[m.lv]}${fall?"<em>星降る夜</em>":""}</div><div class="v">星のしずく <b>${m.n}</b>／${cap}</div>
    <div class="s">${today?`今日 ＋${today}　`:""}あと${cap-m.n}で満ちる（満ちると${mgPayTxt(m.lv)}）</div><div class="s2">星やどり <b>${hyN(d)}</b>${g?`　菅原道真の『天神の学問』で＋${g.pct/10}割`:""}${nx&&m.f.full1?`<br>${nx}`:""}</div></div>${fall?mgTw():""}</div>
-   <p class="lead">和同開珎で時代の品を棚に飾ると、品に星が宿る（星やどりの品）。今日の観測を終えた日は、星やどり1つにつき星のしずくが1つ、星の水がめにたまる（1日${C.max}まで）。水がめが満ちると、しずくは${mgPayTxt(m.lv)}に変わる。</p>
+   <p class="lead">和同開珎で時代の品を棚にかざると、品に星が宿る（星やどりの品）。今日の観測を終えた日は、星やどり1つにつき星のしずくが1つ、星の水がめにたまる（1日${C.max}まで）。水がめが満ちると、しずくは${mgPayTxt(m.lv)}に変わる。</p>
    <p class="lead mglead2">その時代の星座が完成すると、その時代の棚に品が2つ届きます。</p>`;
 }
 // しるべ（店の報告 S6。25 の srShopSay から。星の水がめが届いていて、星やどりが1つ以上）
@@ -12416,6 +12522,23 @@ function opMeteor(box,lv,W,H,low){
     end=Math.max(end,opMet1(box,{x:W+10,y:H*.16,ang:156,len:200,w:6,dist:Math.max(140,W*.91-200-40),dur:1200,delay:T+2400,k:"f",sp:16,burst:420},low))}
   return low?0:end}
 
+/* --- UI2（P1、UI 点検 UI1）：初めての子のこよみの一言の吹き出しの置き場所（文は変えない） ---
+   ①ふつうは今までどおりこよみの上。合言葉の下に入りきらないときは、天文台（.opobs）を下の空きの分だけ下げる（style.top。並びは変えない）
+   ②それでも入らない背の低い画面（360×640 など）は、吹き出しを幅を広げて、こよみの足もとの下（屋根の上）に出す（.low。しっぽは上向き）。［はじめる］には重ねない */
+function opBubFit(el,bub,again){try{
+  if(!again&&document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(bub.isConnected)opBubFit(el,bub,1)});   // 書体が届くと吹き出しの高さが変わるので、届いたらもう一度
+  const obs=el.querySelector(".opobs");obs.style.top="";bub.classList.remove("low");
+  const R=s=>el.querySelector(s).getBoundingClientRect(),G=6;
+  const room=()=>R(".opobs").top-R(".ophead").bottom-G-10,need=()=>bub.offsetHeight;
+  if(room()>=need())return;
+  const free=R(".opfoot").top-R(".opobs").bottom-G;
+  if(free>0){const sh=Math.min(free,need()-room());obs.style.top=sh+"px"}
+  if(room()>=need())return;
+  obs.style.top="";bub.classList.add("low");
+  const over=bub.getBoundingClientRect().bottom-(R(".opfoot").top-4),up=R(".opobs").top-R(".ophead").bottom-G;
+  if(over>0)obs.style.top=(-Math.min(over,Math.max(0,up)))+"px";   // 足もとの下でも［はじめる］の上の行にかかるときは、天文台を上へ（合言葉には重ねない所まで）
+}catch(e){}}
+
 /* --- 出す・閉じる --- */
 let opOn=null;
 function opShow(next,o){   // o.first：初めての子の形で出す（マスター版の「もう一度見る」）
@@ -12435,6 +12558,7 @@ function opShow(next,o){   // o.first：初めての子の形で出す（マス�
   const end=lv?opMeteor(el.querySelector(".opmet"),lv,W,H,low):0;
   if(first){r.first=Date.now();save(d)}   // 相談25：初めての子の日も、ふつうの日も、流れ星の日も、自動では切りかえない（［はじめる］を押したときだけ）
   const bub=el.querySelector("#opBub");
+  if(bub)opBubFit(el,bub);   // UI2（P1）：こよみの一言の吹き出しを、題字・「社会」・合言葉に重ねない
   if(first&&typeof krOpLink==="function")krOpLink(el,S);   // KR1（D35 の⑤）：記録がない端末の「前に使っていた人は：記録を戻す」（32_kiroku.js）
   el.onclick=e=>{if(e.target.closest("#opGo"))return opClose(S);
     if(bub&&bub.isConnected)bub.remove()};   // こよみの一言が出ていれば閉じる（オープニングの続きへ）。相談25：ほかの所のタップでは進まない（メニューへは［はじめる］だけ）
@@ -12515,7 +12639,7 @@ function tuSay(lines,done,o){
   o=o||{};if(tuEl){tuEl.remove();tuEl=null}
   if(typeof koPre==="function")koPre();
   const el=tuEl=document.createElement("div");el.id="tu";el.className="tu "+(o.full?"full":"sheet");
-  el.setAttribute("role","dialog");el.setAttribute("aria-label","こよみの案内");
+  el.setAttribute("role","dialog");el.setAttribute("aria-label","こよみの案内");if(o.under)el.dataset.under="1";   // UI2（T7）：帯の後ろの一言を押せる形（v39）のときは、koyomi.css が後ろの .kores を隠さない
   document.body.appendChild(el);
   let i=-1,lock=0,gone=false;
   const close=skipped=>{if(gone)return;gone=true;el.remove();if(tuEl===el)tuEl=null;if(done)done(!!skipped)};
@@ -12603,8 +12727,8 @@ function tuFold(d){try{
   if(!tuDay1(d))return;const c=app.querySelector(":scope>.card"),sc=c&&c.querySelector(":scope>.score");if(!sc)return;
   const q=s=>[...c.querySelectorAll(":scope>"+s)],ord=(a,b)=>a.compareDocumentPosition(b)&4?-1:1;
   const wl=c.querySelector(":scope>.wlist"),wb=wl&&wl.previousElementSibling&&wl.previousElementSibling.tagName==="B"?wl.previousElementSibling:null,
-    ms=q("p").find(p=>/時間内に解けなかった/.test(p.textContent))||null;
-  const fold=[...q(".kbres"),...q(".spget.sppt"),...q(".spget.spfrag"),...q(".skline").filter(x=>/手がかり/.test(x.textContent)),...q(".mkdiag")].sort(ord);
+    ms=q("p").find(p=>/時間内に解けなかった/.test((typeof furiTxt==="function"?furiTxt(p):p.textContent)))||null;
+  const fold=[...q(".kbres"),...q(".spget.sppt"),...q(".spget.spfrag"),...q(".skline").filter(x=>/手がかり/.test((typeof furiTxt==="function"?furiTxt(x):x.textContent))),...q(".mkdiag")].sort(ord);
   let at=c.querySelector(":scope>.cmp")||sc;const put=x=>{if(!x)return;at.insertAdjacentElement("afterend",x);at=x};
   [...q(".stsum"),...q(".gday")].sort(ord).forEach(put);[wb,wl,ms].forEach(put);q(".row").forEach(put);
   if(!fold.length)return;
@@ -12651,36 +12775,36 @@ const KR_TXT={
   a2hs:"ホーム画面に追加しておくと、記録が消えにくくなります。",
   a2hsIos:"ブラウザで開いたままだと、7日開かないと記録が消えることがあります。",
   // ① 読み込みの確かめの箱と、1つ前の記録
-  askTtl:"記録を読み込みますか？",
-  askNow:"今の記録",askNew:"読み込む記録",askNone:"まだ記録なし",
-  askBody:"読み込むと、今の記録はこの記録に入れかわります。今の記録は「1つ前の記録」として残るので、あとで戻せます。",
-  askBodyFresh:"読み込むと、この記録の続きから始められます。",
-  askLow:"読み込む記録のほうがLvが低いです。まちがえていないか確かめよう。",
-  askOk:"読み込む",
-  bad:"読み込めませんでした。文字が全部コピーできているか確かめてください。今の記録は変わっていません。",
-  prevBtn:(t,lv)=>`1つ前の記録に戻す（${t}の記録・Lv${lv}）`,
-  prevNote:"読み込む前の記録を1つだけ残しています。",
-  prevAsk:(t,lv,s3,lvNow)=>`1つ前の記録（${t}・Lv${lv}・★3以上 ${s3}問）に戻しますか？ 今の記録（Lv${lvNow}）は、かわりに「1つ前の記録」に残ります。`,
-  prevAskEmpty:(t,lv,s3)=>`1つ前の記録（${t}・Lv${lv}・★3以上 ${s3}問）に戻しますか？`,
-  prevOk:"戻す",
+  askTtl:"記録を読みこみますか？",
+  askNow:"今の記録",askNew:"読みこむ記録",askNone:"まだ記録なし",
+  askBody:"読みこむと、今の記録はこの記録に入れかわります。今の記録は「1つ前の記録」として残るので、あとでもどせます。",
+  askBodyFresh:"読みこむと、この記録の続きから始められます。",
+  askLow:"読みこむ記録のほうがLvが低いです。まちがえていないか確かめよう。",
+  askOk:"読みこむ",
+  bad:"読みこめませんでした。文字が全部コピーできているか確かめてください。今の記録は変わっていません。",
+  prevBtn:(t,lv)=>`1つ前の記録にもどす（${t}の記録・Lv${lv}）`,
+  prevNote:"読みこむ前の記録を1つだけ残しています。",
+  prevAsk:(t,lv,s3,lvNow)=>`1つ前の記録（${t}・Lv${lv}・★3以上 ${s3}問）にもどしますか？ 今の記録（Lv${lvNow}）は、かわりに「1つ前の記録」に残ります。`,
+  prevAskEmpty:(t,lv,s3)=>`1つ前の記録（${t}・Lv${lv}・★3以上 ${s3}問）にもどしますか？`,
+  prevOk:"もどす",
   copied:"コピーしました。LINEのKeepメモなどに、はりつけて残しておこう。",
   last:t=>`最後に控えを取った日：${t}`,lastNone:"まだ控えを取っていません。",
-  impNote:"保存しておいた文字をはりつけて「読み込む」。読み込む前の記録は「1つ前の記録」として1つだけ残ります。",
+  impNote:"保存しておいた文字をはりつけて「読みこむ」。読みこむ前の記録は「1つ前の記録」として1つだけ残ります。",
   // ⑤ 記録がない端末
-  fresh:"前に使っていた人は：記録を戻す",
-  freshLead:"前の端末やブラウザで「記録の書き出し」をした文字（BD1. で始まる）をはりつけて「読み込む」。控えがない人は、前の端末でこのアプリを開き、ホームの下の「記録の書き出し・読み込み」から文字をコピーしてこよう。",
+  fresh:"前に使っていた人は：記録をもどす",
+  freshLead:"前の端末やブラウザで「記録の書き出し」をした文字（BD1. で始まる）をはりつけて「読みこむ」。控えがない人は、前の端末でこのアプリを開き、ホームの下の「記録の書き出し・読みこみ」から文字をコピーしてこよう。",
   back:"もどる",
   // ④ こよみの控えの声かけ（ボタン［控えを取る］）
   koBtn:"控えを取る",
   k0:["normal","解いた日が3日になったね。ここで1つ、大事なこと。記録はこのスマホの中にだけあるから、ときどき控えを取っておこう。"],
   ko:[["cheer","そろそろ、記録の控えを取っておこう。書き出しの文字を、自分のLINEのKeepメモなどに残しておくと安心だよ。"],
     ["normal",n=>`最後に控えを取ってから、${n}日たったよ。今の記録を写しておこう。`],
-    ["normal","スマホを変えたり、ブラウザの記録を消したりすると、ここの記録も消えてしまうんだ。控えがあれば、すぐ戻せるよ。"],
+    ["normal","スマホを変えたり、ブラウザの記録を消したりすると、ここの記録も消えてしまうんだ。控えがあれば、すぐもどせるよ。"],
     ["joy","控えは、コピーして自分のLINEやメモにはりつけるだけ。1分で終わるよ。"],
     ["joy","星が増えてきたね。消えたらもったいないから、記録の控えを取っておこう。"],
     ["normal","記録は、このスマホのこのブラウザの中にだけあるんだ。控えを取って、外にも残しておこう。"],
     ["cheer","控えを取っておくと、もし記録が消えても、控えを取った日の続きから始められるよ。"],
-    ["cheer","今日は控えの日。『控えを取る』を押して、出てきた文字をコピーしよう。"],
+    ["cheer","今日は控えの日。『控えを取る』をおして、出てきた文字をコピーしよう。"],
     ["joy","観測の記録は、写して残しておくのが天文方のならわし。きみの記録も、控えを取っておこう。"]]
 };
 
@@ -12773,16 +12897,16 @@ function krView(o){
   o=o&&typeof o==="object"&&!(typeof Event!=="undefined"&&o instanceof Event)?o:{};
   const back=typeof o.back==="function"?o.back:menu,fresh=!!o.fresh;
   const d=load(),code="BD1."+enc(JSON.stringify(d)),k=krOf(d),p=krPrev(),ps=p?(krSum(p.d)||{lv:levelOf(p.d.exp||0).lv}):null;
-  app.innerHTML=`<div class="card krv"><div class="tag">記録の書き出し・読み込み</div>
+  app.innerHTML=`<div class="card krv"><div class="tag">記録の書き出し・読みこみ</div>
   ${fresh?`<p class="lead krfl">${KR_TXT.freshLead}</p>`:`<p class="lead">機種変更や、ブラウザを変えるときに使います。下の文字をまるごとコピーして、LINEのKeepメモなどに保存しておこう。</p>
   <b style="font-size:14px">書き出し（今の記録）</b>
   <textarea id="outT" readonly>${code}</textarea>
   <div class="row"><button class="btn" id="copy">コピーする</button></div>
   <p class="krlast" id="krLast">${k.bk?KR_TXT.last(krMD(k.bk)):KR_TXT.lastNone}</p>`}
-  <b style="font-size:14px;display:block;margin-top:16px">読み込み</b>
+  <b style="font-size:14px;display:block;margin-top:16px">読みこみ</b>
   <p style="font-size:12px;color:var(--sub)">${KR_TXT.impNote}</p>
   <textarea id="inT" placeholder="BD1. で始まる文字をはりつける"></textarea>
-  <div class="row"><button class="btn ghost" id="imp">読み込む</button></div>
+  <div class="row"><button class="btn imp" id="imp">読みこむ</button></div>
   <p id="msg" style="font-size:13px;margin-top:8px"></p>
   ${p?`<div class="krprev"><button class="btn ghost" id="krPrev">${KR_TXT.prevBtn(krMDH(p.t),ps.lv)}</button><p>${KR_TXT.prevNote}</p></div>`:""}
   <div class="row"><button class="btn ghost" id="back">${fresh?KR_TXT.back:"ホームへ"}</button></div></div>`;
@@ -12790,14 +12914,14 @@ function krView(o){
   const cp=document.getElementById("copy");
   if(cp)cp.onclick=()=>{const t=document.getElementById("outT");t.select();
     const done=()=>{msg.style.color="";msg.textContent=KR_TXT.copied;if(krOn()){const d2=load();krR(d2).bk=Date.now();save(d2);const l=document.getElementById("krLast");if(l)l.textContent=KR_TXT.last(krMD(Date.now()))}};
-    const fail=()=>{msg.textContent="長押しして、すべて選択からコピーしてください。"};
+    const fail=()=>{msg.textContent="長おしして、すべて選択からコピーしてください。"};
     if(navigator.clipboard)navigator.clipboard.writeText(code).then(done,()=>{try{document.execCommand("copy");done()}catch(e){fail()}});
     else{try{document.execCommand("copy");done()}catch(e){fail()}}};
   document.getElementById("imp").onclick=()=>{const obj=krParse(document.getElementById("inT").value);
     if(!obj){msg.textContent=KR_TXT.bad;msg.style.color="var(--ng)";return}
     msg.textContent="";krImport(obj,msg)};
   const pb=document.getElementById("krPrev");if(pb)pb.onclick=krPrevGo;
-  document.getElementById("back").onclick=()=>back();backBar("記録の書き出し・読み込み");
+  document.getElementById("back").onclick=()=>back();backBar("記録の書き出し・読みこみ");
   if(fresh){const t=document.getElementById("inT");if(t)try{t.scrollIntoView({block:"center"})}catch(e){}}
 }
 
@@ -12865,7 +12989,7 @@ function krKoAdv(d){
 const SHK={
  // 2・3（相談26）
  sz:{w:"sr",f:"report",L:["ほう、星座がひとつ完成したぞ。{era}の星が、全部★3以上になったのじゃ。",
-   "さっき浮かんだ写真は、この星座のもとになった本物の資料じゃ。完成した星座の資料は、ホームの下の『資料と出典』で、いつでも見られる。",
+   "さっきうかんだ写真は、この星座のもとになった本物の資料じゃ。完成した星座の資料は、ホームの下の『資料と出典』で、いつでも見られる。",
    "星と星を結ぶ線は、つながりのある2つの星が、両方とも光ったときに引かれる。",
    "名前は、まだ『？？？座』のままじゃ。この星座の星が全部、金の★5になると、虹がかかって名前が明らかになる。",
    "金の★5は、★4になってから{gap}日以上あけて、もう一度正解した星じゃ。"],v:(d,x)=>({era:x.c?x.c.era:"",gap:CFG.goldGap})},
@@ -12884,13 +13008,13 @@ const SHK={
    "1つの品物は、{max}個まで持てる。",
    "わしをつつけば、銭の数や、次に手が届く品物を報告する。"],v:d=>({n:wdUseN(d),max:wdMax(d)})},
  tana:{w:"sr",f:"normal",L:["ここは星祭りの棚じゃ。その時代の星座が完成すると、その時代の棚に品が2つ届く。",
-   "品は和同開珎で買って、棚に飾る。飾った品には星が宿る。『星やどりの品』じゃ。",
-   d=>typeof mgHas==="function"&&mgHas(d)?"今日の観測を終えた日は、星やどり1つにつき、星のしずくが1つ水がめにたまる。":"品を{need}つ飾ると、星の水がめが届く。",
+   "品は和同開珎で買って、棚にかざる。かざった品には星が宿る。『星やどりの品』じゃ。",
+   d=>typeof mgHas==="function"&&mgHas(d)?"今日の観測を終えた日は、星やどり1つにつき、星のしずくが1つ水がめにたまる。":"品を{need}つかざると、星の水がめが届く。",
    "{ch}の品が全部そろうと、称号『{title}』じゃ。"],v:()=>({need:CFG.shizuku.need,ch:chNo(chCur()),title:chTitle(chCur(),"tre")})},
  skill:{w:"ko",f:"normal",L:["ここはスキルの画面だよ。スキルは、歴史の人物にちなんだ力なんだ。",
    "枠に付けたスキルが、プレイの中で効くよ。今の枠は{n}つ。Lv{l2}で2つ、Lv{l3}で3つになるんだ。",
    "『いつも効く』と書いてあるスキルは、枠に付けなくても効くよ。",
-   "{ch1}のスキルは、条件を満たすと、すぐ手に入るよ。ほかの章のスキルは、条件を満たしたあと、スキルポイントを払って取得するんだ。",
+   "{ch1}のスキルは、条件を満たすと、すぐ手に入るよ。ほかの章のスキルは、条件を満たしたあと、スキルポイントをはらって取得するんだ。",
    "スキルポイントは、レベルが1上がるたびにかけらが1つ入って、かけら{per}つで1ポイント。取得は取り消せないから、効き目をよく読んでから選ぼう。"],
    v:d=>({n:slots(d),l2:CFG.road.slot2,l3:CFG.road.slot3,ch1:chNo(CFG.ch[0].id),per:CFG.sp.per})},
  zukan:{w:"fm",rec:"sr",f:"normal",L:["ここは図鑑なのです。日をあけて何回か正解し、★3になった問題のカードが、ここに加わります。",
@@ -12898,7 +13022,7 @@ const SHK={
    d=>opened(d,"f:zkdesc")?"カードをタップすると、問題と一言解説が読めるのですよ。":"★3の問題が{n}問になると、カードに問題と一言解説が付きます。"],v:()=>({n:CFG.road["f:zkdesc"]})},
  penta:{w:"sr",f:"normal",L:["これが、おぬしの成長の五角形じゃ。『覚える』『保つ』『見分ける』『並べる』『書く』の5つの軸で記録しておる。",
    "五角形は、ランクが上がったときと、新しい章が届いたときに記録する。Lv20 からは{step}レベルごとじゃ。",
-   "前の節目の形と重ねてあるから、どの軸が伸びたかが分かる。"],v:()=>({step:typeof grStep==="function"?grStep():CFG.gr.step})},
+   "前の節目の形と重ねてあるから、どの軸がのびたかが分かる。"],v:()=>({step:typeof grStep==="function"?grStep():CFG.gr.step})},
  boss:{w:"ko",f:"normal",L:["ここは試験官との勝負だよ。歴史の人物が試験官になって、範囲の問題を出してくるんだ。",
    "挑戦できるのは、範囲の問題が全部★{need}以上になってから。試験官ごとに、問題の出し方がちがうよ。",
    "品物は1つまで使えて、スキルも効くよ。",
@@ -12912,7 +13036,7 @@ const SHK={
    "決まりは関ヶ原と同じ。初めての満点なら、経験値が{clear}もらえるよ。",
    "初めて満点を取ると、虹の開基勝宝が届くんだ。"],v:()=>({clear:CFG.tenka.clear})},
  sj:{w:"fm",rec:"ko",f:"normal",L:["ここは問答の間なのです。カードの裏『知る人ぞ知る』を、きちんと読んだかを確かめる部屋ですよ。",
-   "答えは、パネルの字を押して書き、『これで答える』を押すのです。まちがえても答えは出ませんから、カードの裏を読み直して、次の回にもう一度挑みませんか。",
+   "答えは、パネルの字をおして書き、『これで答える』をおすのです。まちがえても答えは出ませんから、カードの裏を読み直して、次の回にもう一度いどみませんか。",
    "経験値やお金は付きません。そのかわり、正解した話のカードは、ふちが藍色になるのですよ。"]},
  sjb:{w:"fm",rec:"sr",f:"talk",L:["カードの裏を見つけましたね。この人物の、知る人ぞ知る話が書いてあるのです。",
    "下の札は、話の確かさなのです。『確か』『有力な説』『言い伝え（諸説あり）』の3つがありますよ。",
@@ -12925,21 +13049,21 @@ const SHK={
    v:()=>{const N=CFG.advN,s=Object.keys(N).reduce((a,k)=>a+N[k]*CFG.atime[k],0);return{n:Object.values(N).reduce((a,b)=>a+b,0),t:shkMS(s)}}},
  tile:{w:"ko",f:"normal",L:["これは文字タイル。答えの字を、下のパネルから順にタップして組み立てるんだ。",
    "入れた字をタップすると、その字だけもどるよ。『⌫ 1字もどす』『ぜんぶもどす』も使えるよ。",
-   "『こたえる』を押すまで、答え合わせはしないよ。1字でもちがうと×だから、よく見てね。",
+   "『こたえる』をおすまで、答え合わせはしないよ。1字でもちがうと×だから、よく見てね。",
    "答える時間は、字の数に合わせて、1字につき{pc}秒長くなっているよ。"],v:()=>({pc:CFG.tile.perChar})},
  tsu:{w:"ko",f:"normal",L:["通史の並べかえだよ。届いたすべての章の出来事を、章をまたいで、年代の順に並べるんだ。",
    "1回は{n}問。1問に出来事が4つで、時間は並べかえと同じ{sec}秒だよ。",
    "記紀の巻物を手に入れたから、これからずっと挑戦できるよ。"],v:()=>({n:CFG.tsu.n,sec:CFG.atime[5]})},
  jin:{w:"ko",f:"normal",L:["入試の陣だよ。届いたすべての章から、入試の形の問題が{n}問出るよ。",
-   d=>typeof jinAdvChs==="function"&&!jinAdvChs(d).length?"時間は全部で{min}分。今は、20問とも Step1 の問題だよ。":"時間は全部で{min}分。語句のほか、上級編の正誤が{adv}問、並べかえが{sort}問入るよ。",
-   "品物は使えないよ。本番のつもりで挑もう。",
+   d=>typeof jinAdvChs==="function"&&!jinAdvChs(d).length?"時間は全部で{min}分。今は、20問とも基本の問題だよ。":"時間は全部で{min}分。語句のほか、上級編の正誤が{adv}問、並べかえが{sort}問入るよ。",
+   "品物は使えないよ。本番のつもりでいどもう。",
    "時間内に満点なら、経験値が{clear}（寄り道の満点のごほうびは1日1つ）。初めての満点では、称号『全章の覇者』だよ。"],
    v:()=>({n:CFG.jin.n,min:Math.round(CFG.jin.time/60),adv:CFG.jin.adv,sort:CFG.jin.sort,clear:CFG.jin.clear})},
  r:{w:"ko",f:"normal",L:["ここが『今日の観測』。★を上げる日が来た問題と、今の章の新しい問題が出るよ。",
    "1回20問、5分くらいで終わるんだ。",
    "1回終えたら今日の分は済み。もっと進めたい日は、もう1回観測してもいいよ。"]},   // RV1-3（D60 の7-4・RV1-T No 270）
- keep:{w:"ko",f:"normal",L:["金の星も、ときどきお手入れがいるんだ。","お手入れで正解すると、金の輝きが長もちするよ。"]},   // RV1-3（D60 の4-3・6 の G）：初めて金のお手入れが出た回の、今日の観測の問題の前
- sup:{w:"ko",f:"normal",L:["超上級『理由まで見抜く』だよ。まちがいの文の、どこがなぜまちがいかを見抜くんだ。",
+ keep:{w:"ko",f:"normal",L:["金の星も、ときどきお手入れがいるんだ。","お手入れで正解すると、金のかがやきが長もちするよ。"]},   // RV1-3（D60 の4-3・6 の G）：初めて金のお手入れが出た回の、今日の観測の問題の前
+ sup:{w:"ko",f:"normal",L:["超上級『理由まで見ぬく』だよ。まちがいの文の、どこがなぜまちがいかを見ぬくんだ。",
    "1回は{n}問。1問{t}秒だよ。",
    "超上級の文は、今日の観測には入らないよ。時間内に解けなかった文は、次の超上級で先に出るんだ。"],v:()=>({n:CFG.sup.n,t:CFG.sup.time})},
  // C 演出・ごほうび・知らせ（CH5 の4-4）
@@ -12947,7 +13071,7 @@ const SHK={
    "★3の問題は、その章の夜空の星になる。小さな夜空をつつくと、その夜空が見られる。",
    "まちがえて★が2に下がると、星はまた暗くなる。"]},
  gold:{w:"sr",f:"report",L:["金の星が宿ったのう。★4になってから{gap}日以上あけて、もう一度正解した星じゃ。",
-   "金の星にも、ときどきお手入れの日が来る。お手入れで正解すれば、輝きが長もちするのじゃ。"],v:()=>({gap:CFG.goldGap})},
+   "金の星にも、ときどきお手入れの日が来る。お手入れで正解すれば、かがやきが長もちするのじゃ。"],v:()=>({gap:CFG.goldGap})},
  ring:{w:"sr",f:"report",L:["ほう、星に二重の輪がかかったぞ。上級編で、この星につながるテーマを★3にした印じゃ。",
    "輪は、星が暗いままでもかかる。",
    "夜空の見出しの右に、二重の輪の数が出ておる。"]},
@@ -12963,9 +13087,9 @@ const SHK={
    "空いている枠に、自動で付いたよ。付けたスキルは、次のプレイから効くんだ。",
    "スキルは、ホームの『スキル』でいつでも見られるよ。"],v:(d,x)=>({nm:x.nm||""})},
  sk2:{w:"ko",f:"joy",L:["新しいスキルが、取得できるようになったよ。",
-   "スキルの画面で、スキルポイントを払うと手に入るよ。今は{pt}ポイントあるよ。",
+   "スキルの画面で、スキルポイントをはらうと手に入るよ。今は{pt}ポイントあるよ。",
    "取得は取り消せないから、効き目をよく読んでから選ぼう。"],v:d=>({pt:typeof spHave==="function"?spHave(d):0})},
- bw:{w:"sr",f:"report",L:[(d,x)=>x.big?"合格じゃ。初めて勝った記念に、称号『{title}』と、地図の{panel}のパネルの朱印じゃ。":"合格じゃ。初めて勝った記念に、範囲の星座の夜空に『合格』の朱印が押されたぞ。",
+ bw:{w:"sr",f:"report",L:[(d,x)=>x.big?"合格じゃ。初めて勝った記念に、称号『{title}』と、地図の{panel}のパネルの朱印じゃ。":"合格じゃ。初めて勝った記念に、範囲の星座の夜空に『合格』の朱印がおされたぞ。",
    "勝ったときの経験値は、初めて勝ったときだけじゃ。",
    (d,x)=>x.big?"開基勝宝も1枚届いたぞ。":"大ボスに初めて勝つと、開基勝宝が1枚届く。"],v:(d,x)=>x.big?{title:chTitle(x.ch,"boss"),panel:chOf(x.ch).panel}:{}},
  item:{w:"sr",f:"normal",L:["品物を持っておるな。このプレイで使う品物を、ここで選ぶ。使わぬなら『使わない』じゃ。",
@@ -12977,7 +13101,7 @@ const SHK={
  "f:compare":{w:"sr",f:"report",L:["結果画面に、同じセットの前回の正解数を出すようになったぞ。","上がったときは『アップ！』と記しておく。"]},
  "f:zkdesc":{w:"sr",f:"report",L:["図鑑のカードに、問題と一言解説が付いたぞ。","カードをつつくと見られる。"]},
  "f:kinki":{w:"sr",f:"report",L:["★3の問題が{n}問になった記念に、地図の{panel}のパネルが完成したぞ。","日本地図で見られる。"],v:()=>({n:CFG.road["f:kinki"],panel:CFG.ch[0].panel})},
- "f:erastat":{w:"sr",f:"report",L:["結果画面に、時代ごとの正答率を出すようになったぞ。","Step1 の、最近{n}問ずつの正答率じゃ。"],v:()=>({n:30})},
+ "f:erastat":{w:"sr",f:"report",L:["結果画面に、時代ごとの正答率を出すようになったぞ。","基本の問題の、最近{n}問ずつの正答率じゃ。"],v:()=>({n:30})},
  "f:zksort":{w:"sr",f:"report",L:["図鑑を、時代の順に並べかえられるようになったぞ。","図鑑の上の『時代順』じゃ。"]},
  "f:zoom":{w:"sr",f:"report",L:["夜空の線をつつくと、結ばれた2つの星のつながりが分かるようになったぞ。","まだ光っておらぬ線は、つつけぬ。"]},
  "f:kyushu":{w:"sr",f:"report",L:["称号『見分けの達人』の記念に、地図の九州のパネルが加わったぞ。","九州をつつくと、二重の輪の数が見られる。"]}
@@ -12987,7 +13111,7 @@ const SHK_C10=["slot2","f:compare","f:zkdesc","f:kinki","f:erastat","slot3","f:z
 const SHK_NM={sz:"星座の完成",rb:"星座の虹",map:"A1 日本地図",shop:"A2 店",tana:"A3 星祭りの棚",skill:"A4 スキルの画面",zukan:"A5 図鑑",penta:"A7 成長の五角形",
   boss:"A8 試験官との勝負",seki:"A9 関ヶ原",tenka:"A10 天下人",sj:"A11 問答の間",sjb:"A12 カードの裏",adv:"B1 上級編",tile:"B2 文字タイル",tsu:"B3 通史の並べかえ",jin:"B4 入試の陣",r:"B5 今日の観測",keep:"B7 お手入れ",sup:"B6 超上級",
   c1:"C1 小さな夜空",gold:"C2 金の星",ring:"C3 二重の輪",lv:"C4 レベルアップ",ttl:"C5 称号",sk1:"C6 スキル（第1章）",sk2:"C6 スキル（取得できる）",bw:"C7 試験官に初めて勝った",item:"C9 使う品物を選ぶ箱",
-  slot2:"C10 スキル枠2","f:compare":"C10 前回との比較","f:zkdesc":"C10 図鑑の一言解説","f:kinki":"C10 近畿のパネル","f:erastat":"C10 時代別の正答率",slot3:"C10 スキル枠3","f:zksort":"C10 図鑑の並べ替え","f:zoom":"C10 星座の線の意味","f:kyushu":"C10 九州のパネル"};
+  slot2:"C10 スキル枠2","f:compare":"C10 前回との比較","f:zkdesc":"C10 図鑑の一言解説","f:kinki":"C10 近畿のパネル","f:erastat":"C10 時代別の正答率",slot3:"C10 スキル枠3","f:zksort":"C10 図鑑の並べかえ","f:zoom":"C10 星座の線の意味","f:kyushu":"C10 九州のパネル"};
 const shkMS=s=>`${Math.floor(s/60)}分${s%60?s%60+"秒":""}`;
 // 段の文を作る（値を入れる。null の段は飛ばす）
 function shkLines(key,d,x){
@@ -13120,9 +13244,9 @@ function shkFx(list){
   });
   if(R){
     const sz=app.querySelector(".szres:not(.wait)");
-    if(sz&&/新しく灯った星/.test(sz.textContent))add(2,"c1",{at:sz});
-    if(sz&&/二重の輪/.test(sz.textContent))add(3,"ring",{at:sz});
-    const tt=[...app.querySelectorAll(".get")].find(g=>/称号を授かった/.test((g.querySelector(".k")||{}).textContent||""));
+    if(sz&&/新しく灯った星/.test((typeof furiTxt==="function"?furiTxt(sz):sz.textContent)))add(2,"c1",{at:sz});
+    if(sz&&/二重の輪/.test((typeof furiTxt==="function"?furiTxt(sz):sz.textContent)))add(3,"ring",{at:sz});
+    const tt=[...app.querySelectorAll(".get")].find(g=>/称号を授かった/.test(typeof furiTxt==="function"?furiTxt(g.querySelector(".k")):((g.querySelector(".k")||{}).textContent||"")));
     if(tt)add(7,"ttl",{at:tt});
     if(!C.some(c=>SHK_C10.includes(c.key))){const k=SHK_C10.find(k=>opened(d,k)&&!shkSeen(d,k));
       if(k){const r=ROAD.find(r=>r.id===k);add(9,k,{frame:{k:"できることが増えた！",v:roadName(r)}})}}
@@ -13180,7 +13304,8 @@ function hmTabs(cur){
 [["mapView","map"],["skills","skill"],["zukan","zukan"],["shopView","shop"]].forEach(([nm,k])=>{const f=window[nm];if(typeof f!=="function")return;
   window[nm]=function(){const r=f.apply(this,arguments);try{hmTabs(k)}catch(e){}return r}});
 // 下のタブ・ホームが出ているあいだだけ body に印（hmtabs・hmhome）：画面のいちばん下の1行（shell.html の .foot）を「その他」に移したので、タブのある画面では出さない
-new MutationObserver(()=>{document.body.classList.toggle("hmtabs",!!app.querySelector(".hmtab"));document.body.classList.toggle("hmhome",!!app.querySelector(".home"))}).observe(app,{childList:true});
+new MutationObserver(()=>{document.body.classList.toggle("hmtabs",!!app.querySelector(".hmtab"));document.body.classList.toggle("hmhome",!!app.querySelector(".home"));
+  document.body.classList.toggle("qplay",!!app.querySelector(":scope>.bar"))}).observe(app,{childList:true});   // UI2（T1）：問題を解いているあいだ（いちばん上に .bar のある画面）は body に qplay。上の帯を出さず余白を詰める（base.css の UI2 の節）
 
 /* --- 新しく開いた印：中に新しく開いたものがあるタイルと［章をえらぶ］にも赤い●（中のボタンを押すと消える。記録は nw のまま） --- */
 function hmNew(d){
@@ -13234,7 +13359,7 @@ function setsView(){
   const rows=SK4.map(k=>{const P=chParts(CH,k);   // セットのパート（E1-3）
     if(!P)return mItem(d,CH,k,LAB[k],SC[k].name,`${sids(k).length}問・${mLimit(d,GEN[k](d))}以内`,g(sids(k)));
     return P.map((r,i)=>{const m=k+(i+1),ids=setQ(m,CH).map(q=>q.id);return mItem(d,CH,m,LAB[k]+(i+1),`${SC[k].name}　${r[2]}`,`${r[3]}<br>${ids.length}問・${mLimit(d,GEN[m](d))}以内`,g(ids))}).join("")}).join("");
-  hmSub("セットで覚える",`<div class="card hmsub"><div class="tag">${multi?chNo(CH)+"　":""}${CH}　Step1　覚える</div><div class="ttl">${chOf(CH).name}</div>
+  hmSub("セットで覚える",`<div class="card hmsub"><div class="tag">${multi?chNo(CH)+"　":""}セットで覚える</div><div class="ttl">${chOf(CH).name}</div>
    <p class="lead">金色のゲージは「灯った星」。そのセットで★3以上になった問題の数です。<br>制限時間内に満点を取ると、称号を授かる。HPが0になると、そこで挑戦終了。</p>
    <div class="menu">${rows}</div></div>`,mbtnBind);
 }
@@ -13271,14 +13396,14 @@ function lvView(){
 /* --- その他（ホームの右上）：v39 までのメニューの下のリンクの列（名前と出る条件は同じ）と、画面のいちばん下にあった1行 --- */
 function moreView(){
   const d=load(),late=k=>typeof lateOn!=="function"||lateOn(d,k);
-  const el=popup(`<div class="tag">その他</div><div class="links hmlinks"><button class="reset" id="toStar">記憶の灯のしくみ</button>${late("penta")?`<button class="reset" id="toPenta">成長の五角形</button>`:""}${late("tale")?koLinkHtml():""}${typeof kkTechoOn==="function"&&kkTechoOn(d)?`<button class="reset" id="toTecho">ひみつの手帳</button>`:""}<button class="reset" id="toData">記録の書き出し・読み込み</button><button class="reset" id="toSrc">資料と出典</button><button class="reset" id="a2hsHow">ホーム画面に追加のしかた</button><button class="reset" id="toFx">演出をへらす：${d.lowFx?"オン":"オフ"}</button><button class="reset" id="reset">記録を消す</button></div>
+  const el=popup(`<div class="tag">その他</div><div class="links hmlinks"><button class="reset" id="toStar">記憶の灯のしくみ</button>${late("penta")?`<button class="reset" id="toPenta">成長の五角形</button>`:""}${late("tale")?koLinkHtml():""}${typeof kkTechoOn==="function"&&kkTechoOn(d)?`<button class="reset" id="toTecho">ひみつの手帳</button>`:""}<button class="reset" id="toData">記録の書き出し・読みこみ</button><button class="reset" id="toSrc">資料と出典</button><button class="reset" id="a2hsHow">ホーム画面に追加のしかた</button><button class="reset" id="toFx">演出をへらす：${d.lowFx?"オン":"オフ"}</button><button class="reset" id="reset">記録を消す</button></div>
    <p class="hmfoot">レベルと記録はこの端末だけに残ります。</p>`);
   el.classList.add("hmdlg");
   const on=(id,f)=>{const b=el.querySelector("#"+id);if(b)b.addEventListener("click",()=>{el.remove();if(f)f()})};
   on("toStar",starHelp);   // ★のしくみ（U3、17_hint.js）
   on("toPenta",grView);on("toKo");   // こよみの小話は、24_koyomi.js が #toKo のクリックを見て開く
   on("toData",dataView);on("toSrc",()=>sourcesView(menu));on("a2hsHow",a2hsHelp);on("toFx",fxView);
-  on("reset",()=>dialog("レベル・称号・スキル・図鑑・星座をすべて消しますか？　消す前に「記録の書き出し」をしておくと、あとで戻せます。","消す",()=>{try{localStorage.removeItem(KEY)}catch(e){}menu()}));
+  on("reset",()=>dialog("レベル・称号・スキル・図鑑・星座をすべて消しますか？　消す前に「記録の書き出し」をしておくと、あとでもどせます。","消す",()=>{try{localStorage.removeItem(KEY)}catch(e){}menu()}));
   hmLateIn(el,["penta","tale"]);
   on("toTecho",()=>kkTechoView());if(typeof kkTechoDotIn==="function")kkTechoDotIn(el);   // UW1（D38 の D）：ひみつの手帳（うわさを聞いたか隠し要素を見つけてから。まだ開いていなければ赤い●。26_kakushi.js）
 }
@@ -13301,7 +13426,7 @@ const TB_LIST=[
  ["A",[["map","日本地図"],["shop","店"],["tana","星祭りの棚"],["skill","スキルの画面"],["zukan","図鑑"],["penta","成長の五角形"],["boss","試験官との勝負"],["seki","関ヶ原"],["tenka","天下人"],["sj","問答の間"],["sjb","図鑑のカードの裏"]]],
  ["B",[["adv","上級編"],["tile","文字タイル"],["tsu","通史の並べかえ"],["jin","入試の陣"],["r","今日の観測"],["keep","お手入れ"],["sup","超上級"]]],
  ["C",[["sz","星座の完成"],["rb","星座の虹"],["c1","結果画面の小さな夜空"],["gold","金の星"],["ring","二重の輪"],["lv","レベルアップ"],["ttl","称号"],["sk1","スキルが手に入った"],["sk2","スキルが取得できる"],["bw","試験官に初めて勝った"],["item","使う品物を選ぶ"],
-   ["slot2","スキルの枠が2つに"],["f:compare","前回との比較"],["f:zkdesc","図鑑の一言解説"],["f:kinki","近畿のパネル"],["f:erastat","時代別の正答率"],["slot3","スキルの枠が3つに"],["f:zksort","図鑑の並べ替え"],["f:zoom","星座の線の意味"],["f:kyushu","九州のパネル"]]]];
+   ["slot2","スキルの枠が2つに"],["f:compare","前回との比較"],["f:zkdesc","図鑑の一言解説"],["f:kinki","近畿のパネル"],["f:erastat","時代別の正答率"],["slot3","スキルの枠が3つに"],["f:zksort","図鑑の並べかえ"],["f:zoom","星座の線の意味"],["f:kyushu","九州のパネル"]]]];
 const tbTrial=()=>/TRIAL/.test(typeof KEY==="string"?KEY:"");
 // 並べる説明（[グループ,[[key,名前]…]]）。SHK にない key は出さない・超上級は出る版だけ
 function tbList(){
@@ -13361,11 +13486,14 @@ function tbShk(k){
 }
 
 /* --- ページ --- */
+const TB_FOLD_T=n=>`まだ見ていない説明　${n}こ`;   // UI2（T8）：たたんだ行の文（副塾長の確認を取る文）
 function tbView(){
   const d=load(),G=tbList();let n=0,all=0;   // tbSeen は記録を書かない
-  const rows=G.map(([g,a])=>`<h5 class="tbg">${TB_TXT.grp[g]}</h5><div class="tbrows">${a.map(([k,nm])=>{all++;
-    if(!tbSeen(d,k))return `<div class="tbrow no" data-tbk="${esc(k)}">${TB_TXT.no}</div>`;
-    n++;return `<button class="tbrow" type="button" data-tbk="${esc(k)}"><b>${nm}</b><small>${TB_TXT.who[SHK[k].w]||""}</small></button>`}).join("")}</div>`).join("");
+  // UI2（T8、画面のすっきりの決まり4。S8 と同じ形）：見た説明だけ並べ、まだ見ていない説明（？？？）は組ごとに「まだ見ていない説明　○こ ▶」の1行にたたむ（押すと今と同じ ？？？ が開く）
+  const rows=G.map(([g,a])=>{const no=[];const h=a.map(([k,nm])=>{all++;
+    if(!tbSeen(d,k)){no.push(`<div class="tbrow no" data-tbk="${esc(k)}">${TB_TXT.no}</div>`);return ""}
+    n++;return `<button class="tbrow" type="button" data-tbk="${esc(k)}"><b>${nm}</b><small>${TB_TXT.who[SHK[k].w]||""}</small></button>`}).join("");
+    return `<h5 class="tbg">${TB_TXT.grp[g]}</h5>${h?`<div class="tbrows">${h}</div>`:""}${no.length?`<details class="ssfold tbfold"><summary><span>${TB_FOLD_T(no.length)}</span><span class="ssar">▶</span></summary><div class="tbrows">${no.join("")}</div></details>`:""}`}).join("");
   hmSub(TB_TXT.nm,`<div class="card hmsub tbpage"><div class="tag">${TB_TXT.nm}</div><p class="tbapp">${TB_TXT.app}</p><p class="lead">${TB_TXT.lead}</p>
    <h4 class="tbh">${TB_TXT.tu}</h4><button class="tbrow tbbig" type="button" id="tbTu"><b>${TB_TXT.tu}</b><small>${TB_TXT.tuSub}</small></button>
    <h4 class="tbh">${TB_TXT.shk}</h4><p class="tblead">${TB_TXT.shkLead.join("<br>")}</p><p class="tbcnt">${TB_TXT.cnt} <b>${n}</b>／${all}</p>${rows}
@@ -13694,11 +13822,11 @@ function fmPre(){if(FM_PRE.length)return;FM_PRE=["normal","talk"].map(p=>{const 
 const FM_TXT={
  z0:"ここは図鑑なのです。★3になった問題のカードが、ここに並びますよ。",
  z1:n=>`金のカードの裏に、まだ読んでいない話が${n}つあるのです。`,
- z2:n=>`裏の話があと${n}つ読めるようになると、問答の間に挑めるのですよ。`,
+ z2:n=>`裏の話があと${n}つ読めるようになると、問答の間にいどめるのですよ。`,
 
  z4:(n,g)=>`カードは${n}枚になりました。そのうち${g}枚が金なのです。`,
  zt:[["f:zkdesc","カードをタップすると、問題と一言解説が読めるのですよ。"],
-     ["f:zksort","上の『時代順』を押すと、時代の順に並べかえられますよ。"]],
+     ["f:zksort","上の『時代順』をおすと、時代の順に並べかえられますよ。"]],
  f0:["はじめまして。わたくしは、ふみと申します。天文台の書庫に、百年しまわれていた星図の掛け軸なのです。",
      "昔の人の話を、たくさん覚えているのですよ。図鑑と問答の間で、お待ちしています。"],
  m1:"裏の話を、どれだけ覚えているでしょうか。わたくしが問いますよ。",
@@ -13818,8 +13946,8 @@ const amCleared=(d,c)=>advNeed(d,c)===0;   // AM3：クリア＝Step1 の全問�
 const amClr=(d,m="ALLMIX")=>amChs(m).filter(c=>amCleared(d,c));   // AM3：その分類でクリアした章（章の順）
 const amShow=(m,d)=>false&&((m,d)=>{if(!d||typeof d!=="object")d=load();const L=amClr(d,m).length;return L>=2&&(m==="ALLMIX"||L<amClr(d).length)})(m,d);   // RV1-2：いつも false（なくした）。ボタンを出すか（AM3：クリアした章の組で。AM_MODES.filter(amShow) のように2つ目に数が来ても、記録を読み直す）
 const amOpen=(d,m="ALLMIX")=>amShow(m,d);   // 挑戦できるか（AM3：その分類でクリアした章が2つ以上）
-const AM_LOCK=k=>`Step1の全問を1回以上正解した章が2つになると、挑戦できるようになる（今は${k}章）`;   // AM3：副塾長が確定した文（D55 の4。1文字も変えない）
-const AM_LEAD=n=>`Step1の全問を1回以上正解した章から${n}問。★が上がる問題と★の低い問題から、どの章からも出る。`;   // AM3：カードの説明（副塾長 2026-11-25 20:43「おすすめで」）
+const AM_LOCK=k=>`基本の問題を全部1回以上正解した章が2つになると、挑戦できるようになる（今は${k}章）`;   // AM3：副塾長が確定した文（D55 の4。1文字も変えない）
+const AM_LEAD=n=>`基本の問題を全部1回以上正解した章から${n}問。★が上がる問題と★の低い問題から、どの章からも出る。`;   // AM3：カードの説明（副塾長 2026-11-25 20:43「おすすめで」）
 const amNew=(d,m="ALLMIX")=>amOpen(d,m)&&!(d.am&&d.am[AM_G[m].sk]);   // 赤い●
 const amAnyNew=d=>AM_MODES.some(m=>amNew(d,m));
 // 出題：[{k:"s1",q}]（今のミックスと同じ形）
@@ -14016,14 +14144,14 @@ const tgFgN=d=>s1Forget(d).length+tgForget(d).length;
 function tgBtnHtml(d,ch,k){
   const g=TG_K[k],m=tgMode(ch,k),P=tgQ(ch,k),n=Math.min(tgN(),P.length),ids=P.map(q=>q.id),nw=tgNew(d,ch,k);
   if(!tgOpen(d,ch,k)){const qn=chQ(ch).length,ok=qn-advNeed(d,ch);
-    return `<div class="tglock" id="tgLock_${g.m}"><b>🔒 ${g.nm}</b><small>${k==="T"?"この章の Step1 の問題を1問正解すると、挑戦できるようになる":`この章の Step1 の${qn}問を、全部1回以上正解すると挑戦できるようになる（今 ${ok} / ${qn}問）`}</small></div>`}
+    return `<div class="tglock" id="tgLock_${g.m}"><b>🔒 ${g.nm}</b><small>${k==="T"?"この章の基本の問題を1問正解すると、挑戦できるようになる":`この章の基本の問題${qn}問を、全部1回以上正解すると挑戦できるようになる（今 ${ok} / ${qn}問）`}</small></div>`}
   const h=mItem(d,ch,m,g.no,g.nm,`${g.sub}<br>${n<P.length?`${P.length}問から${n}問`:`${n}問`}・${mLimit(d,tgSet(d,ch,k,n))}以内`,hmGauge("灯った星",hmS3(d,ids),ids.length),"tgb");
   return nw?h.replace(/<\/button>$/,NW_DOT+"</button>").replace('class="mbtn ','class="mbtn isnew '):h;
 }
 function tgCardHtml(d,ch){
   if(!tgQ(ch,"T").length&&!tgQ(ch,"X").length)return "";
-  return `<div class="card hmsub tgcard"><div class="tag">もう一歩　Step1 の外</div>
-  <p class="lead">Step1 の選択肢に出てきた語が答えになる「対の語」と、入試によく出る「入試の＋α」。まちがえた問題は、次の日からこのセットで先に出る。</p>
+  return `<div class="card hmsub tgcard"><div class="tag">もう一歩</div>
+  <p class="lead">基本の問題の選択肢に出てきた語が答えになる「対の語」と、入試によく出る「入試の＋α」。まちがえた問題は、次の日からこのセットで先に出る。</p>
   <div class="menu">${["T","X"].filter(k=>tgQ(ch,k).length).map(k=>tgBtnHtml(d,ch,k)).join("")}</div></div>`;
 }
 function tgGo(m){honGate(m,()=>wdAsk(m,()=>start(m,GEN[m](load()))))}
@@ -14052,7 +14180,7 @@ function tgResult(d,why,c,n){
     out.msg=nm+"、制限時間内に満点！";
     s=`<div class="s">${out.exp?`満点！ ＋${out.exp} EXP（寄り道の満点のごほうびは1日1つ）`:"満点！ 寄り道の満点のごほうびは、今日はもうもらったよ。明日また"}${nb?"　🎉 ベスト更新！":""}</div>`;
   }
-  out.html=`<div class="get tgres"><div class="k">${nm}</div><div class="v">${esc(chFull(o.ch))}　Step1 の外のセット</div>${s}</div>`;
+  out.html=`<div class="get tgres"><div class="k">${nm}</div><div class="v">${esc(chFull(o.ch))}　もう一歩のセット</div>${s}</div>`;
   return out;
 }
 {const _tgJin=jinResult;jinResult=function(d,why,c,n){return st&&tgOfMode(st.mode)?tgResult(d,why,c,n):_tgJin.apply(this,arguments)}}
@@ -14085,7 +14213,7 @@ const HS_T=[
  ["joy","石垣が二段目まで積み上がったよ。もう少しで、上に台がのせられるね。"],
  ["joy","石垣の天文台ができた！ 階段をのぼると、空がぐっと近いね。"],
  ["joy","天文台の下に、松の苗を植えたよ。天文台といっしょに、大きく育つといいな。"],
- ["joy","簡天儀が据わったよ。星の位置を測る道具なんだ。いよいよ観測の始まりだね。"],
+ ["joy","簡天儀がすわったよ。星の位置を測る道具なんだ。いよいよ観測の始まりだね。"],
  ["joy","測量の小屋が建ったよ。夜通し観測した記録は、ここで書きとめるんだ。"],
  ["joy","小屋の窓が明るくなったよ。今夜も、だれかが観測の記録をつけているみたい。"],
  ["surprise","渾天儀が届いた！ いくつもの輪を組み合わせて、星の位置を測る道具だよ。"],
@@ -14094,7 +14222,7 @@ const HS_T=[
  ["joy","台の両はしに、提灯をかけたよ。夜の天文台が、ぐっとにぎやかになったね。"],
  ["joy","象限儀がそろったよ。星の高さを測る道具なんだ。伊能忠敬も、全国の測量で使ったんだって。"],
  ["surprise","望遠鏡が届いた！ 遠くの星や月が、ぐっと大きく見えるよ。"],
- ["joy","石灯籠を据えたよ。あの松の苗も、こんなに大きく育ったね。"],
+ ["joy","石灯籠をすえたよ。あの松の苗も、こんなに大きく育ったね。"],
  ["cheer","提灯をずらりとつないだよ。天文台の完成まで、あと少し！"],
  ["surprise","天文台が完成したよ！ ここまで見聞を広げたなんて、本当にすごい。今夜の空は、いちばんきれいだね。"]];
 const HS_S1=["surprise","ホームの空に、金の星がひとつ光ったよ。★3になった問題の数だけ星が出るけど、まちがえて★が下がると消えてしまうから気をつけてね。"];
@@ -14115,7 +14243,7 @@ const HS_NAME=["草はらに縄張り","道具箱と行灯","土の築山","物�
 const MO_NAME=["三日月","満ちていく月","上弦の月","満ちていく月","十三夜の月","満月","十六夜（いざよい）の月","立待月（たちまちづき）","居待月（いまちづき）","寝待月（ねまちづき）","更待月（ふけまちづき）","下弦の月","有明の月"];
 const MO_M=[1,2,3,2,4,5,6,7,8,9,10,11,12];   // 名前の番号 → 一言の番号（M1〜M12。満ちていく月は2つの区切りとも M2）
 // 月の一言（D51 の3。副塾長が確定 2026-11-24 16:29。「claude/引き継ぎ/ホームの月.md」の3 のまま。U28 が入れた）：m0 は、はじめて月をタップしたとき1回（記録 d.hs.m0）、2回目からは名前ごとの一言（MO_M）
-const MO_TXT={m0:"この月は、本物の空の月と同じ形だよ。昔の日本の暦は、月の満ち欠けで日にちを数えていたんだ。明治のはじめに、今の太陽の暦に変わったんだよ。月齢は、新月から何日たったかを表す数なんだ。",m1:"昔の暦では、新月の日を一日（ついたち）にしたんだ。三日月は、三日目ごろの細い月だよ。",m2:"月は、毎日少しずつ形を変えるよ。明日は、もう少し丸くなるね。",m3:"右半分が光る半月だよ。ここから満月に向かって、満ちていくんだ。",m4:"満月の少し前の月だよ。昔の人は、十三夜の月もお月見で楽しんだんだって。",m5:"まんまるの満月だよ。昔の暦では十五日ごろが満月だったから、十五夜ともよぶんだ。",m6:"十六夜は『いざよい』と読むよ。満月より少しおそく、ためらうように出てくる月なんだって。",m7:"立って待っているうちに出てくる月だから、立待月っていうんだ。",m8:"座って待つうちに出てくる月だよ。月の出は、毎日少しずつおそくなるんだ。",m9:"寝て待つくらい、出てくるのがおそい月だよ。",m10:"夜が更けてから出てくる月だから、更待月っていうんだ。",m11:"左半分が光る半月だよ。ここから細くなって、新月に向かうんだ。",m12:"明け方の空にも残っている月を、有明の月っていうよ。"};
+const MO_TXT={m0:"この月は、本物の空の月と同じ形だよ。昔の日本の暦は、月の満ち欠けで日にちを数えていたんだ。明治のはじめに、今の太陽の暦に変わったんだよ。月齢は、新月から何日たったかを表す数なんだ。",m1:"昔の暦では、新月の日を一日（ついたち）にしたんだ。三日月は、三日目ごろの細い月だよ。",m2:"月は、毎日少しずつ形を変えるよ。明日は、もう少し丸くなるね。",m3:"右半分が光る半月だよ。ここから満月に向かって、満ちていくんだ。",m4:"満月の少し前の月だよ。昔の人は、十三夜の月もお月見で楽しんだんだって。",m5:"まんまるの満月だよ。昔の暦では十五日ごろが満月だったから、十五夜ともよぶんだ。",m6:"十六夜は『いざよい』と読むよ。満月より少しおそく、ためらうように出てくる月なんだって。",m7:"立って待っているうちに出てくる月だから、立待月っていうんだ。",m8:"座って待つうちに出てくる月だよ。月の出は、毎日少しずつおそくなるんだ。",m9:"ねて待つくらい、出てくるのがおそい月だよ。",m10:"夜がふけてから出てくる月だから、更待月っていうんだ。",m11:"左半分が光る半月だよ。ここから細くなって、新月に向かうんだ。",m12:"明け方の空にも残っている月を、有明の月っていうよ。"};
 function moAge(t){const f=HK.moonAge?HK.moonAge():null;if(f!==null&&f!==undefined&&f!==""&&!isNaN(+f))return +f;
   const M=CFG.moon;let a=((t==null?Date.now():t)-M.base)/DAY%M.syn;if(a<0)a+=M.syn;return a}
 const moShow=a=>a>=CFG.moon.lo&&a<CFG.moon.hi;
@@ -14190,7 +14318,7 @@ function hsSay(r,ci){const c=document.getElementById("koComp");if(!c||!r)return;
 //   一度そうなったら、このホームでは天文台を押すたびに羅針盤を進める（hsObRun。ホームを描き直すと hsDecor で 0 にもどる）
 function hsTap(){const d=load(),h=hsUpd(d);
   if(h.nt){const i=h.nt;h.nt=0;save(d);return hsSay(HS_T[i-1],1)}   // 次は N
-  const c=document.getElementById("koComp"),k=c&&c.querySelector(".kot"),tx=k&&k.textContent;
+  const c=document.getElementById("koComp"),k=c&&c.querySelector(".kot"),tx=k&&(typeof furiTxt==="function"?furiTxt(k):k.textContent);
   if(c&&k&&koCi>=0&&hsObRun)return koTap(c);
   const T=hsT(d),N=hsN(d);
   if(T&&tx===T[1]&&(koCi===1||koCi===-1))return hsSay(N,2);   // T のあとは N（次にこよみをタップすると、羅針盤の②から）
@@ -14842,7 +14970,7 @@ function nenCardHtml(d){
   const ta=nenTaOpen(d)?`<button class="nenx" data-nen="NEN:TA"><b>タイムアタック</b><small>${CFG.nen.taN}問・まちがいは＋${CFG.nen.pen}秒　ベスト ${d.nen&&d.nen.ta&&d.nen.ta.b?d.nen.ta.b.toFixed(1)+"秒":"－"}</small></button>`:"";
   const nj=nenNijiOpen(d)?`<button class="nenx niji" data-nen="NEN:NIJI"><b>虹の挑戦</b><small>120問を1回で・満点・${fmtT(CFG.nen.niji)}以内${d.nen.t.niji?"　✓ なしとげた":""}</small></button>`:"";
   const top=nenTop(d);
-  return `<div class="card hmsub nencard"><div class="tag">もう一歩　Step1 の外</div>
+  return `<div class="card hmsub nencard"><div class="tag">もう一歩</div>
   <div class="nenhd"><b>年号120</b><small>塾の《歴史年号》の120。年を数字で答える</small>${top?`<span class="nenmark nm_${top}"></span>`:""}</div>
   ${rows}${ta||nj?`<div class="nenxs">${ta}${nj}</div>`:""}</div>`}
 function nenGo(m){honGate(m,()=>wdAsk(m,()=>start(m,GEN[m](load()))))}
@@ -14865,6 +14993,408 @@ function nenBadge(){document.querySelectorAll("header .nenbadge").forEach(x=>x.r
 /* --- こよみの小話（ホームの下の「こよみの小話」の中に、年号120 の小話。金の称号から。虹を取ったらお祝いの小話に変わる） --- */
 if(typeof kkTalesHtml==="function"){const _kt=kkTalesHtml;kkTalesHtml=function(d){const h=_kt.apply(this,arguments),t=(d.nen&&d.nen.t)||{};
   const k=t.niji?"niji":t.kin?"kin":null;return h+(k?`<div class="kotch"><b>年号120の小話</b><ul><li>${NEN_TALE[k]}</li></ul></div>`:"")}}
+/* ===== ふりがな（UI3、P8・T11。2026-11-30） ===== */
+// 決まり：claude/部品/届け/UI3/文とふりがなの一覧_案.md の 8・9 の6・11（副塾長 2026-11-30 21:06・21:37「おすすめで」）。
+//   ・語の表 FURI_W の語に、その文（いちばん近い p・li・button・summary・td・th・h1〜h3・dt・dd・label・div）の中で最初に出る所だけ、ふりがなを付ける。
+//   ・付けない所 FURI_NO：問題文（.q）・選択肢（.choices）・答え（.ansline・.yomi）・解説（.note・.why）・文字タイル（.tl○）・年号120 の札とゴロ（.nen○）・図鑑のカード（.zgrid）・
+//     スキルの口上（kj○）・オープニングの題字と合言葉（.opttl・.opword）・上の帯の見出し（header）・ruby の中・入力欄。
+//   ・ほかの部品は直さない。画面に足された所を MutationObserver で見て、あとから付ける（記録・CFG はない）。止めるときは window.__furiOff=1（確かめの道具用）。
+//   ・星祭りの棚の品の名前（T11）は 15_shop.js の tile から furiTre(t) を呼ぶ（店の品物と同じ形。カタカナ・数字の入る名前は漢字の所だけ＝FURI_TRE）。
+// FURI_W の行：[語, 読み, すぐ後ろの字の条件（ないときは何でも）]。読みが "" の語は、その語をとばす（灯暦＝題字・D44）。長い語から先に探す。
+const FURI_W=[
+ ["安土山下町中掟書", "あづちさんげちょうちゅうおきてがき"],
+ ["螺鈿紫檀五絃琵琶", "らでんしたんのごげんびわ"],
+ ["大日本帝国憲法", "だいにっぽんていこくけんぽう"],
+ ["坂上田村麻呂", "さかのうえのたむらまろ"],
+ ["墨ぬり教科書", "すみぬりきょうかしょ"],
+ ["大阪町奉行所", "おおさかまちぶぎょうしょ"],
+ ["奈良県生駒市", "ならけんいこまし"],
+ ["御定書百箇条", "おさだめがきひゃっかじょう"],
+ ["百万塔陀羅尼", "ひゃくまんとうだらに"],
+ ["自動式電気釜", "じどうしきでんきかま"],
+ ["長崎県松浦市", "ながさきけんまつうらし"],
+ ["鳥獣人物戯画", "ちょうじゅうじんぶつぎが"],
+ ["与謝野晶子", "よさのあきこ"],
+ ["人形浄瑠璃", "にんぎょうじょうるり"],
+ ["千葉卓三郎", "ちばたくさぶろう"],
+ ["吉田茂首相", "よしだしげるしゅしょう"],
+ ["大塩平八郎", "おおしおへいはちろう"],
+ ["太閤検地尺", "たいこうけんちじゃく"],
+ ["女子英学塾", "じょしえいがくじゅく"],
+ ["小村寿太郎", "こむらじゅたろう"],
+ ["征夷大将軍", "せいいたいしょうぐん"],
+ ["後醍醐天皇", "ごだいごてんのう"],
+ ["御堂関白記", "みどうかんぱくき"],
+ ["御成敗式目", "ごせいばいしきもく"],
+ ["朱印船貿易", "しゅいんせんぼうえき"],
+ ["津田塾大学", "つだじゅくだいがく"],
+ ["漢委奴国王", "かんのわのなのこくおう"],
+ ["火焔型土器", "かえんがたどき"],
+ ["牧野富太郎", "まきのとみたろう"],
+ ["種子島時堯", "たねがしまときたか"],
+ ["稲荷山古墳", "いなりやまこふん"],
+ ["釈迦三尊像", "しゃかさんそんぞう"],
+ ["長沼智恵子", "ながぬまちえこ"],
+ ["非核三原則", "ひかくさんげんそく"],
+ ["飛鳥池遺跡", "あすかいけいせき"],
+ ["高村智恵子", "こうむらちえこ"],
+ ["高松塚古墳", "たかまつづかこふん"],
+ ["魏志倭人伝", "ぎしわじんでん"],
+ ["世界恐慌", "せかいきょうこう"],
+ ["五十四帖", "ごじゅうよじょう"],
+ ["伊能忠敬", "いのうただたか"],
+ ["伊藤博文", "いとうひろぶみ"],
+ ["佐藤栄作", "さとうえいさく"],
+ ["元寇防塁", "げんこうぼうるい"],
+ ["八艘跳び", "はっそうとび"],
+ ["円筒埴輪", "えんとうはにわ"],
+ ["前野良沢", "まえのりょうたく"],
+ ["勘合貿易", "かんごうぼうえき"],
+ ["北条泰時", "ほうじょうやすとき"],
+ ["古墳時代", "こふんじだい"],
+ ["吉田内閣", "よしだないかく"],
+ ["和同開珎", "わどうかいちん"],
+ ["唐招提寺", "とうしょうだいじ"],
+ ["国民審査", "こくみんしんさ"],
+ ["地租改正", "ちそかいせい"],
+ ["坂本龍馬", "さかもとりょうま"],
+ ["執権政治", "しっけんせいじ"],
+ ["天下泰平", "てんかたいへい"],
+ ["天智天皇", "てんじてんのう"],
+ ["太政大臣", "だいじょうだいじん"],
+ ["太閤検地", "たいこうけんち"],
+ ["小川笙船", "おがわしょうせん"],
+ ["平城宮跡", "へいじょうきゅうせき"],
+ ["平民宰相", "へいみんさいしょう"],
+ ["弥生時代", "やよいじだい"],
+ ["徳川吉宗", "とくがわよしむね"],
+ ["懐中時計", "かいちゅうとけい"],
+ ["日露戦争", "にちろせんそう"],
+ ["明智光秀", "あけちみつひで"],
+ ["明治維新", "めいじいしん"],
+ ["朝鮮半島", "ちょうせんはんとう"],
+ ["木戸孝允", "きどたかよし"],
+ ["杉田玄白", "すぎたげんぱく"],
+ ["板垣退助", "いたがきたいすけ"],
+ ["桃山文化", "ももやまぶんか"],
+ ["機種変更", "きしゅへんこう"],
+ ["武田勝頼", "たけだかつより"],
+ ["殖産興業", "しょくさんこうぎょう"],
+ ["水落遺跡", "みずおちいせき"],
+ ["江戸幕府", "えどばくふ"],
+ ["江戸時代", "えどじだい"],
+ ["沖縄返還", "おきなわへんかん"],
+ ["津田梅子", "つだうめこ"],
+ ["渋川春海", "しぶかわはるみ"],
+ ["滝廉太郎", "たきれんたろう"],
+ ["玉虫厨子", "たまむしのずし"],
+ ["琵琶法師", "びわほうし"],
+ ["田沼意次", "たぬまおきつぐ"],
+ ["百姓一揆", "ひゃくしょういっき"],
+ ["相沢忠洋", "あいざわただひろ"],
+ ["称徳天皇", "しょうとくてんのう"],
+ ["竜文切手", "りゅうもんきって"],
+ ["笹山遺跡", "ささやまいせき"],
+ ["脱脂粉乳", "だっしふんにゅう"],
+ ["腕だめし", "うでだめし"],
+ ["菅原道真", "すがわらのみちざね"],
+ ["藤原実資", "ふじわらのさねすけ"],
+ ["藤原道長", "ふじわらのみちなが"],
+ ["衣料切符", "いりょうきっぷ"],
+ ["西郷隆盛", "さいごうたかもり"],
+ ["記憶の灯", "きおくのひ"],
+ ["豊臣秀吉", "とよとみひでよし"],
+ ["邪馬台国", "やまたいこく"],
+ ["金融恐慌", "きんゆうきょうこう"],
+ ["鎌倉幕府", "かまくらばくふ"],
+ ["鎌倉時代", "かまくらじだい"],
+ ["陸奥宗光", "むつむねみつ"],
+ ["首相官邸", "しゅしょうかんてい"],
+ ["三審制", "さんしんせい"],
+ ["信濃川", "しなのがわ"],
+ ["儒学者", "じゅがくしゃ"],
+ ["内務卿", "ないむきょう"],
+ ["卑弥呼", "ひみこ"],
+ ["博多湾", "はかたわん"],
+ ["双子星", "ふたごぼし"],
+ ["吉田茂", "よしだしげる"],
+ ["吾妻鏡", "あずまかがみ"],
+ ["土佐藩", "とさはん"],
+ ["壇ノ浦", "だんのうら"],
+ ["大丈夫", "だいじょうぶ"],
+ ["大震災", "だいしんさい"],
+ ["天文方", "てんもんかた"],
+ ["太陽暦", "たいようれき"],
+ ["尼将軍", "あましょうぐん"],
+ ["島津氏", "しまづし"],
+ ["延暦寺", "えんりゃくじ"],
+ ["御定書", "おさだめがき"],
+ ["御家人", "ごけにん"],
+ ["愛宕山", "あたごやま"],
+ ["挑戦状", "ちょうせんじょう"],
+ ["掛け軸", "かけじく"],
+ ["文字盤", "もじばん"],
+ ["方鉛鉱", "ほうえんこう"],
+ ["明日香", "あすか"],
+ ["暦博士", "れきはかせ"],
+ ["更待月", "ふけまちづき"],
+ ["本拠地", "ほんきょち"],
+ ["朱印状", "しゅいんじょう"],
+ ["枕草子", "まくらのそうし"],
+ ["桶狭間", "おけはざま"],
+ ["森鷗外", "もりおうがい"],
+ ["水浅葱", "みずあさぎ"],
+ ["江戸城", "えどじょう"],
+ ["法隆寺", "ほうりゅうじ"],
+ ["渡来人", "とらいにん"],
+ ["渾天儀", "こんてんぎ"],
+ ["源頼朝", "みなもとのよりとも"],
+ ["火縄銃", "ひなわじゅう"],
+ ["犬養毅", "いぬかいたけし"],
+ ["白河藩", "しらかわはん"],
+ ["盧溝橋", "ろこうきょう"],
+ ["石灯籠", "いしどうろう"],
+ ["簡天儀", "かんてんぎ"],
+ ["米騒動", "こめそうどう"],
+ ["紀州藩", "きしゅうはん"],
+ ["紫式部", "むらさきしきぶ"],
+ ["腕時計", "うでとけい"],
+ ["薩摩藩", "さつまはん"],
+ ["藤原氏", "ふじわらし"],
+ ["見舞い", "みまい"],
+ ["象限儀", "しょうげんぎ"],
+ ["貞享暦", "じょうきょうれき"],
+ ["超上級", "ちょうじょうきゅう"],
+ ["遣唐使", "けんとうし"],
+ ["選択肢", "せんたくし"],
+ ["鉄砲隊", "てっぽうたい"],
+ ["長州藩", "ちょうしゅうはん"],
+ ["陰陽寮", "おんようりょう"],
+ ["陰陽頭", "おんようのかみ"],
+ ["電気釜", "でんきかま"],
+ ["鞍作鳥", "くらつくりのとり"],
+ ["須恵器", "すえき"],
+ ["上弦", "じょうげん"],
+ ["下弦", "かげん"],
+ ["不屈", "ふくつ"],
+ ["両替", "りょうがえ"],
+ ["五弦", "ごげん"],
+ ["交渉", "こうしょう"],
+ ["享保", "きょうほう"],
+ ["今宵", "こよい"],
+ ["伊勢", "いせ"],
+ ["伊豆", "いず"],
+ ["余裕", "よゆう"],
+ ["倭寇", "わこう"],
+ ["傾向", "けいこう"],
+ ["元寇", "げんこう"],
+ ["光秀", "みつひで"],
+ ["免除", "めんじょ"],
+ ["切符", "きっぷ"],
+ ["刑罰", "けいばつ"],
+ ["勘合", "かんごう"],
+ ["勘定", "かんじょう"],
+ ["占領", "せんりょう"],
+ ["厨子", "ずし"],
+ ["双子", "ふたご"],
+ ["古墳", "こふん"],
+ ["史跡", "しせき"],
+ ["吉宗", "よしむね"],
+ ["吉野", "よしの"],
+ ["四隻", "よんせき"],
+ ["図鑑", "ずかん"],
+ ["地雷", "じらい"],
+ ["埴輪", "はにわ"],
+ ["執権", "しっけん"],
+ ["壁画", "へきが"],
+ ["奄美", "あまみ"],
+ ["奉公", "ほうこう"],
+ ["奴国", "なこく"],
+ ["宋銭", "そうせん"],
+ ["実施", "じっし"],
+ ["尾張", "おわり"],
+ ["屋敷", "やしき"],
+ ["平塚", "ひらつか"],
+ ["年齢", "ねんれい"],
+ ["庶民", "しょみん"],
+ ["弘安", "こうあん"],
+ ["弥生", "やよい"],
+ ["彫り", "ほり"],
+ ["彰子", "しょうし"],
+ ["征夷", "せいい"],
+ ["御恩", "ごおん"],
+ ["慈悲", "じひ"],
+ ["慎重", "しんちょう"],
+ ["抹茶", "まっちゃ"],
+ ["挑戦", "ちょうせん"],
+ ["授戒", "じゅかい"],
+ ["控え", "ひかえ"],
+ ["提灯", "ちょうちん"],
+ ["援助", "えんじょ"],
+ ["摂政", "せっしょう"],
+ ["撤廃", "てっぱい"],
+ ["斜面", "しゃめん"],
+ ["日露", "にちろ"],
+ ["暦生", "れきしょう"],
+ ["更新", "こうしん"],
+ ["月齢", "げつれい"],
+ ["望月", "もちづき"],
+ ["朝廷", "ちょうてい"],
+ ["朱印", "しゅいん"],
+ ["柑子", "こうじ"],
+ ["栄華", "えいが"],
+ ["桃山", "ももやま"],
+ ["楽譜", "がくふ"],
+ ["横浜", "よこはま"],
+ ["欧米", "おうべい"],
+ ["死闘", "しとう"],
+ ["比較", "ひかく"],
+ ["水晶", "すいしょう"],
+ ["江戸", "えど"],
+ ["浦賀", "うらが"],
+ ["渡海", "とかい"],
+ ["渡航", "とこう"],
+ ["漏刻", "ろうこく"],
+ ["灯暦", ""],
+ ["炎上", "えんじょう"],
+ ["爆発", "ばくはつ"],
+ ["献上", "けんじょう"],
+ ["琵琶", "びわ"],
+ ["瑠璃", "るり"],
+ ["生涯", "しょうがい"],
+ ["発掘", "はっくつ"],
+ ["皇帝", "こうてい"],
+ ["知恵", "ちえ"],
+ ["石垣", "いしがき"],
+ ["禅宗", "ぜんしゅう"],
+ ["秀吉", "ひでよし"],
+ ["秀忠", "ひでただ"],
+ ["秩序", "ちつじょ"],
+ ["秩父", "ちちぶ"],
+ ["称号", "しょうごう"],
+ ["端末", "たんまつ"],
+ ["範囲", "はんい"],
+ ["築山", "つきやま"],
+ ["粘土", "ねんど"],
+ ["終了", "しゅうりょう"],
+ ["綱吉", "つなよし"],
+ ["織姫", "おりひめ"],
+ ["美濃", "みの"],
+ ["肖像", "しょうぞう"],
+ ["脂肪", "しぼう"],
+ ["茶筅", "ちゃせん"],
+ ["荒城", "こうじょう"],
+ ["菩薩", "ぼさつ"],
+ ["薩摩", "さつま"],
+ ["薩長", "さっちょう"],
+ ["藍色", "あいいろ"],
+ ["藩主", "はんしゅ"],
+ ["蘭学", "らんがく"],
+ ["行灯", "あんどん"],
+ ["裁縫", "さいほう"],
+ ["襲来", "しゅうらい"],
+ ["覇者", "はしゃ"],
+ ["観勒", "かんろく"],
+ ["解剖", "かいぼう"],
+ ["記憶", "きおく"],
+ ["訴え", "うったえ"],
+ ["証拠", "しょうこ"],
+ ["豪族", "ごうぞく"],
+ ["貨幣", "かへい"],
+ ["超級", "ちょうきゅう"],
+ ["軍艦", "ぐんかん"],
+ ["近江", "おうみ"],
+ ["近畿", "きんき"],
+ ["返還", "へんかん"],
+ ["連携", "れんけい"],
+ ["遠征", "えんせい"],
+ ["選択", "せんたく"],
+ ["鉄剣", "てっけん"],
+ ["鉄砲", "てっぽう"],
+ ["鎌倉", "かまくら"],
+ ["鎖国", "さこく"],
+ ["鎮護", "ちんご"],
+ ["鑑真", "がんじん"],
+ ["長篠", "ながしの"],
+ ["陶貨", "とうか"],
+ ["隠岐", "おき"],
+ ["青鞜", "せいとう"],
+ ["静粛", "せいしゅく"],
+ ["頼朝", "よりとも"],
+ ["飾り", "かざり"],
+ ["駿河", "するが"],
+ ["鬼道", "きどう"],
+ ["鷹島", "たかしま"],
+ ["僧", "そう"],
+ ["剣", "けん"],
+ ["唐", "とう"],
+ ["噂", "うわさ"],
+ ["塔", "とう"],
+ ["塾", "じゅく"],
+ ["壁", "かべ"],
+ ["娘", "むすめ"],
+ ["宋", "そう"],
+ ["嵐", "あらし"],
+ ["弦", "げん"],
+ ["択", "たく"],
+ ["暦", "こよみ"],
+ ["杭", "くい"],
+ ["枠", "わく"],
+ ["棚", "たな"],
+ ["欄", "らん"],
+ ["歳", "さい"],
+ ["溝", "みぞ"],
+ ["灯", "とも", "らりるれろっせしすそさ"],
+ ["稲", "いね"],
+ ["穂", "ほ"],
+ ["竜", "りゅう"],
+ ["苗", "なえ"],
+ ["藤", "ふじ"],
+ ["虹", "にじ"],
+ ["跡", "あと"],
+ ["軸", "じく"],
+ ["陣", "じん"],
+ ["隅", "すみ"],
+ ["隠", "かく", "し要素"],
+ ["霧", "きり"],
+ ["驕", "おご", "れ"],
+ ["魏", "ぎ"],
+ ["鷗", "おう"]
+];
+const FURI_TRE={"teppau": "てつはう", "erekiteru": "エレキテル", "fusetsu": "オランダ<ruby>風説書<rt>ふうせつがき</rt></ruby>", "senba": "<ruby>千歯<rt>せんば</rt></ruby>こき", "ichigoki": "1<ruby>号機関車<rt>ごうきかんしゃ</rt></ruby>", "myojo": "『<ruby>明星<rt>みょうじょう</rt></ruby>』1904年9月号", "seito": "『<ruby>青鞜<rt>せいとう</rt></ruby>』<ruby>創刊号<rt>そうかんごう</rt></ruby>", "koseki": "<ruby>鉱石<rt>こうせき</rt></ruby>ラジオ", "zerokei": "0<ruby>系新幹線<rt>けいしんかんせん</rt></ruby>", "iroha": "いろは<ruby>歌の手習い<rt>うたのてならい</rt></ruby>", "kojo": "『<ruby>荒城の月<rt>こうじょうのつき</rt></ruby>』の<ruby>楽譜<rt>がくふ</rt></ruby>"};
+function furiTre(t){if(FURI_TRE[t.k]!=null)return FURI_TRE[t.k];return t.yomi&&/[\u4e00-\u9fff]/.test(t.nm)?`<ruby>${t.nm}<rt>${t.yomi}</rt></ruby>`:t.nm}
+const FURI_NO=".q,.choices,.ansline,.yomi,.note,.why,[class^=\"tl\"],[class*=\" tl\"],[class^=\"nen\"],[class*=\" nen\"],.zgrid,[class^=\"kj\"],[class*=\" kj\"],.opttl,.opword,header,ruby,rt,script,style,textarea,input,select,svg,title";
+const FURI_BLK=new Set("P,LI,BUTTON,SUMMARY,TD,TH,H1,H2,H3,DT,DD,LABEL,DIV".split(","));
+let FURI_RX=null;const FURI_BY={};
+function furiRx(){if(FURI_RX)return FURI_RX;
+  FURI_RX=new RegExp(FURI_W.map(w=>{FURI_BY[w[0]]=w;return w[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(w[2]?(w[2].length>1&&!/^し/.test(w[2])?`(?=[${w[2]}])`:`(?=${w[2]})`):"")}).join("|"),"g");return FURI_RX}
+const FURI_DONE=new WeakMap();
+function furiBlk(el){while(el&&el!==document.body){if(FURI_BLK.has(el.tagName))return el;el=el.parentElement}return document.body}
+function furiText(tn){
+  const p=tn.parentElement;if(!p||p.closest(FURI_NO))return;
+  const s=tn.nodeValue;if(!s||!/[\u4e00-\u9fff]/.test(s))return;
+  const rx=furiRx();rx.lastIndex=0;let m,last=0,frag=null;const blk=furiBlk(p);let done=FURI_DONE.get(blk);
+  while((m=rx.exec(s))){const w=FURI_BY[m[0]];if(!w)continue;
+    if(!done){done=new Set();FURI_DONE.set(blk,done)}
+    if(!w[1]||done.has(w[0]))continue;   // 読みが "" の語（とばす）・この文でもう付けた語
+    done.add(w[0]);if(!frag)frag=document.createDocumentFragment();
+    if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+    const r=document.createElement("ruby");r.className="fu";r.appendChild(document.createTextNode(m[0]));const rt=document.createElement("rt");rt.textContent=w[1];r.appendChild(rt);frag.appendChild(r);
+    last=m.index+m[0].length}
+  if(!frag)return;if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(frag,tn)}
+// このふりがな（ruby.fu）の読みだけをのぞいた字＝ふりがなを付ける前の textContent と同じ（ほかの部品が画面の字を見て決める所＝33 の初見の説明・41 の天文台・06 の帯・31 のチュートリアルが使う）
+function furiTxt(el){if(!el)return "";if(!el.querySelector||!el.querySelector("ruby.fu"))return el.textContent;const c=el.cloneNode(true);c.querySelectorAll("ruby.fu rt").forEach(x=>x.remove());return c.textContent}
+function furiRun(root){if(window.__furiOff||!root)return;
+  if(root.nodeType===3){furiText(root);return}
+  if(root.nodeType!==1||root.closest&&root.closest(FURI_NO))return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while((n=tw.nextNode()))L.push(n);L.forEach(furiText)}
+let FURI_OB=null;
+function furiOn(){if(FURI_OB||typeof MutationObserver==="undefined")return;
+  FURI_OB=new MutationObserver(ms=>{if(window.__furiOff)return;FURI_OB.disconnect();
+    try{ms.forEach(m=>m.addedNodes.forEach(x=>{if(x.isConnected)furiRun(x)}))}catch(e){console.error("ふりがな",e)}
+    FURI_OB.observe(document.body,{childList:true,subtree:true})});
+  FURI_OB.observe(document.body,{childList:true,subtree:true});furiRun(document.body)}
+furiOn();
 menu();
 </script>
 </body>
