@@ -2506,9 +2506,9 @@ const CFG={
  // 章の一覧（K1、v13）：章の順。no 章の番号・id 単元ID（章のデータの部品 js/ch/<id>_○.js と、第2章からの id の頭）・name 章の名前・panel 地図のパネル（地方）・star 章の呼び名（U10、v33、D28：生徒には「第○章」と言わず「すばるの章（原始・古代）」と呼ぶ。第8章 P6 時事は「新星」）
  // U29（v54、相談39）：公民の第6章 P12（天秤）・第7章 P3（満天）は、授業で教えるまで本番・体験版では隠す＝js/ch_next/ と next.txt（マスター版だけ `build.py … --next` で入る）。解禁は部品を js/ch/ に戻し、next.txt の行をこの下の行の最後に足す（仕様_v54.md）
  ch:[{no:1,id:"H1",name:"原始・古代",panel:"近畿",star:"すばる"},{no:2,id:"H2",name:"中世",panel:"関東",star:"明月"},{no:3,id:"H3",name:"近世",panel:"中部",star:"天文方"},{no:4,id:"H4",name:"近代",panel:"北海道",star:"太陽"},{no:5,id:"H5",name:"昭和・戦争・戦後",panel:"中国",star:"ほうき星"},{no:6,id:"H7",name:"通史・年表",star:"北極星",none:["sz","boss","goji","tre","goods","skill","sj","map"],notr:1},{no:7,id:"H6",name:"文化史・学問史",panel:"沖縄・奄美",star:"織姫",none:["skill","sj"],notr:1}],
- // RV1-2（D59・D61・D62）：今日の観測と★の決まり。n 1回の問題数・nmin／nmax 1回の新しい問題（下限・上限）・nday 1日の新しい問題・iv 次の日（★1〜★4）・gold 金の次の日（18 → そのあと36日ごと）・fix ひびが直ったあとの次の日・
+ // RV1-2（D59・D61・D62）：今日の観測と★の決まり。n 1回の問題数・nmin／nmax 1回の新しい問題（下限・上限。U50〈D64〉から下限はその日の観測を終えるまで・上限20）・nday 1日の新しい問題（U50〈D64〉から9999＝上限なし）・iv 次の日（★1〜★4）・gold 金の次の日（18 → そのあと36日ごと）・fix ひびが直ったあとの次の日・
  //  exp 経験値（s／a 日が来た問題の基本の問題／上級編・rs／ra 取り戻しの正解〈仮〉・done 観測を終えた日）・coin 銭（done 観測を終えた日・keep 金のお手入れ）・lock 結果画面のボタンを押せない時間（ミリ秒。D60 の4-1。仮＝RV1-3 が使う）
- ob:{n:20,nmin:2,nmax:10,nday:20,iv:{1:1,2:2,3:4,4:7},gold:[18,36],fix:7,exp:{s:5,a:12,rs:2,ra:5,done:25},coin:{done:10,keep:1},lock:600,day4:4,y0:3,ps:14,pw:8,pd:18,wn:4,wg:3,wc:2},   // RV1-3（D60。仮）：day4 その日のプレイで「今日はここまで」・y0 章をえらぶの案内は観測を終えた日が y0 日目から・ps 状態の一言（P・W）は使い始めて ps 日から、ps 日に1回まで、最近 ps 日で見る・pw ペースの週の線・pd 次の観測に新しい問題が入る日が来た問題の数・wn 週末だけ＝観測した日が wn 日以下・wg wg 日以上あいたことが wc 回以上
+ ob:{n:20,nmin:2,nmax:20,nday:9999,iv:{1:1,2:2,3:4,4:7},gold:[18,36],fix:7,exp:{s:5,a:12,rs:2,ra:5,done:25},coin:{done:10,keep:1},lock:600,day4:4,y0:3,ps:14,pw:8,pd:18,wn:4,wg:3,wc:2},   // RV1-3（D60。仮）：day4 その日のプレイがこの回数終わった回の結果画面のこよみの一言（U50〈D64〉から「今日はここまで」〈N0〉はない）・y0 章をえらぶの案内は観測を終えた日が y0 日目から・ps 状態の一言（P・W）は使い始めて ps 日から、ps 日に1回まで、最近 ps 日で見る・pw ペースの週の線・pd 次の観測に新しい問題が入る日が来た問題の数・wn 週末だけ＝観測した日が wn 日以下・wg wg 日以上あいたことが wc 回以上
  road:{}                                      // 開く道筋の条件の数（下のROADで初期値を入れる）
 };
 const HK={};   // 差しこみ口（ふだんは空）
@@ -5541,8 +5541,9 @@ function obNewQ(d){const L=chList(),c=chCur(),i=Math.max(0,L.indexOf(c)),out=[];
   for(let k=0;k<L.length;k++)chQ(L[(i+k)%L.length]).forEach(q=>{if(!obQ(d,q.id))out.push(q)});return out}
 const obS1=()=>CFG.ch.flatMap(c=>chHas(c.id,"q")?chQ(c.id):[]);
 // 今日の観測の1回（D59 の1-2・1-3）：日が来た問題を先に、空いた所に新しい問題（1回 nmin〜nmax・1日 nday まで）
-function obSet(d,t=Date.now()){const C=CFG.ob,T=obT(d,t),due=obDueIds(d,obS1().map(q=>q.id),t),nq=obNewQ(d);
-  let nn=Math.min(nq.length,C.n,Math.max(C.nmin,C.n-due.length),C.nmax);nn=Math.min(nn,Math.max(0,C.nday-T.nn));
+//   U50（D64＝相談62 の1-2・1-3）：nmax 20・nday 9999（上限なし）。下限 nmin は、その日の観測を終えるまで（obDone のあとの回は空きだけ）
+function obSet(d,t=Date.now()){const C=CFG.ob,T=obT(d,t),due=obDueIds(d,obS1().map(q=>q.id),t),nq=obNewQ(d),lo=obDone(d,t)?0:C.nmin;
+  let nn=Math.min(nq.length,C.n,Math.max(lo,C.n-due.length),C.nmax);nn=Math.min(nn,Math.max(0,C.nday-T.nn));
   return shuffle([...due.slice(0,C.n-nn).map(id=>QBY[id]),...nq.slice(0,nn)]).map(q=>({k:"s1",q}))}
 const obSize=d=>obSet(d).length;
 const obDone=(d,t=Date.now())=>!!obT(d,t).done;   // 今日の観測を終えた日（D62 の1-3）
@@ -5551,10 +5552,9 @@ const obDueN=(d,t=Date.now())=>obDueIds(d,obS1().map(q=>q.id),t).length;
 function obBn(d){const T=obT(d);if(T.bn)return false;T.bn=1;return true}
 // 今日ごほうびを数えた問題（1問1日1回。k は種類）
 function obOnce(d,k,id){const T=obT(d),x=k+":"+id;if(T.dc.includes(x))return false;T.dc.push(x);return true}
-// 次の一手（D60 の3。RV1-3）：上から最初に当てはまる1つ。N0 その日のプレイが4回終わった（夜空か今日はここまで）→ N1 まだ観測していない → G 夜空 → Y0 章をえらぶ（1回）→ N3 寄り道（1日1つ。24 の nxCands）→ N2 日が来た問題が残っている → N4 新しい問題が残っている → N5 今日はここまで
+// 次の一手（D60 の3。RV1-3）：上から最初に当てはまる1つ。N1 まだ観測していない（U50〈D64 の1-6〉で N0「その日のプレイが4回終わった」はなくした） → G 夜空 → Y0 章をえらぶ（1回）→ N3 寄り道（1日1つ。24 の nxCands）→ N2 日が来た問題が残っている → N4 新しい問題が残っている → N5 今日はここまで
 //   返す形 {k, go, lb:ボタンの文, nw:まだ一度もしていない行き先（「はじめて」の札）, ch・key・nm:寄り道の章・記録のキー・名前}。go は 24 の obGoTo に渡す
 function obNext(d){const T=obT(d),G=typeof nxSky==="function"&&nxSky(d),sz=obSize(d);
-  if(T.pl>=CFG.ob.day4)return G?{k:"G",go:"sky",lb:"夜空を見る"}:{k:"N5"};
   if(!obDone(d)&&sz)return{k:"N1",go:"OB",lb:"今日の観測",nw:!(d.ob.nd||0)&&!d.plays};
   if(G)return{k:"G",go:"sky",lb:"夜空を見る"};
   if(typeof nxY0==="function"&&nxY0(d))return{k:"Y0",go:"chsel",lb:"章をえらぶ",nw:1};
@@ -5756,7 +5756,7 @@ function menu(){
     <span class="pinfo"><span class="hmlv1"><span class="rank">${r[1]}</span><span class="hmlvm">くわしく</span></span><span class="expbar"><i style="width:${L.rest/L.need*100}%"></i></span>
     <span class="stats">${kb||`次のレベルまで あと ${L.need-L.rest} EXP`}</span></span></button></div>
   ${koMenuHtml(d)||(typeof srMenuHtml==="function"?srMenuHtml(d):"")||guideIntroHtml(d)}
-  <button class="today ${obDone(d)?"done":""}" id="today">${!obDone(d)&&obSize(d)?`<div class="k">今日の観測</div>${obMarks(d)}<div class="s">5分くらい</div>`:`<div class="k">今日の観測　済み</div>${obMarks(d)}<div class="s">${obSize(d)&&obNext(d).k!=="N5"&&obT(d).pl<CFG.ob.day4?"もう1回できるよ":"今日の分はおしまい"}</div>`}</button>${szNew?`<button class="chsz" id="chSz" data-ch="${szNew}"><b>🌟 ${chNo(szNew)}の星座が届いた！</b><small>★3にした問題が、${chSky(szNew)}に灯る。押して見に行こう</small></button>`:""}
+  <button class="today ${obDone(d)?"done":""}" id="today">${!obDone(d)&&obSize(d)?`<div class="k">今日の観測</div>${obMarks(d)}<div class="s">5分くらい</div>`:`<div class="k">今日の観測　済み</div>${obMarks(d)}<div class="s">${obSize(d)?"もう1回できるよ":"今日の分はおしまい"}</div>`}</button>${szNew?`<button class="chsz" id="chSz" data-ch="${szNew}"><b>🌟 ${chNo(szNew)}の星座が届いた！</b><small>★3にした問題が、${chSky(szNew)}に灯る。押して見に行こう</small></button>`:""}
   ${wdUpMenuHtml(d)}
   ${grMenuHtml(d)}
   <div class="hmch"><div class="hmk">学ぶ章</div>
@@ -11030,6 +11030,7 @@ function obGoTo(go,nx){
 function nxAdvView(ch){const d=load();
   hmSub("上級編",chWith(ch,()=>advCardHtml(d,ch)),()=>app.querySelectorAll(".mbtn[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;honGate(k,()=>wdAsk(k,()=>chWith(ch,()=>start(k,GEN[k](load())))))}))}
 // 今日の観測の結果画面の一言（4-1。その日の1回目の観測・今日の新しい問題が CFG.ob.nday 問に届いた回・その日のプレイが CFG.ob.day4 回終わった回）＝たたえる1文＋行き先の1文
+//   U50（D64）：nday は上限なし（9999）になったので Y の一言は出ない（文は残す）。4回目の行き先は N0 がなくなったので、次の一手（N2・N4 など）のまま
 //   **Claude判断**：観測でない寄り道の結果画面でも、その日のプレイが CFG.ob.day4 回終わった回だけは、行き先の1文（N5 か夜空）を言う
 function nxResKo(d,why){
   if(!st||why==="quit")return null;
