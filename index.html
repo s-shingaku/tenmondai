@@ -943,6 +943,11 @@ span.wdrt{cursor:default}
 .fb .stl.down{color:var(--ng);border:1px solid var(--ng)}
 .fb .stl.gold{color:#8a6a00;border:1px solid #d4a400}
 .stq{flex:none;margin-left:auto;border:1.5px solid currentColor;background:#fff;color:inherit;border-radius:99px;font-weight:700;font-size:12px;width:22px;height:22px;padding:0;cursor:pointer;line-height:1}
+.stq.hlq{display:inline-block;vertical-align:-3px;margin:-3px 0 -3px 6px;width:18px;height:18px;font-size:11px;position:relative;color:var(--acc)}   /* HL1：上下の負の余白で行の高さを増やさない */
+.stq.hlq::after{content:"";position:absolute;left:-13px;right:-13px;top:-13px;bottom:-13px}   /* HL1：押せる所 44px */
+.hlnx .hlcl{margin-top:1px}
+.home .hmnext .nextopen.hlnx::before{content:none}.home .hmnext .nextopen.hlnx .hl1::before{content:"☆ "}   /* HL1：☆は1行目の頭に（annai.css の .nextopen::before） */
+.home .hmnext .nextopen.hlnx .hl1,.home .hmnext .nextopen.hlnx .hlcl{display:inline}.home .hmnext .nextopen.hlnx .hlcl{margin-left:1em}   /* HL1：ホームは続けて書く（短ければ1行。ホームの高さを増やさない） */
 .stq.w{width:auto;height:auto;padding:3px 10px;margin:6px auto 0;display:block;color:var(--acc)}
 /* 問題の画面の★（タップで★のしくみ） */
 .st.tap{cursor:pointer;white-space:nowrap}
@@ -5473,10 +5478,12 @@ const ROAD=[
  ["f:kyushu","title",1,"九州のパネル","上級編の称号「見分けの達人」の記念に、地図の九州のパネルが完成する。"]
 ].map(([id,t,v,nm,ds])=>{CFG.road[id]=v;return{id,t,nm,ds,
   c:x=>t==="title"?x.titles.includes(ADV_TITLE):x[t]>=CFG.road[id],
-  get cl(){const v=CFG.road[id];return {lv:`Lv${v}になる`,s3:`★3の問題を${v}問にする`,a3:`上級編の★3を${v}テーマにする`,plays:`${v}回プレイする`,advPlays:`上級編を${v}回プレイする`,title:"上級編を時間内に満点"}[t]}}});
+  get cl(){const v=CFG.road[id];return {lv:`Lv${v}になる`,s3:`★3の問題が${v}問になる`,a3:`上級編の★3が${v}テーマになる`,plays:`${v}回プレイする`,advPlays:`上級編を${v}回プレイする`,title:"上級編を時間内に満点"}[t]}}});
 ["f:short","f:forecast","f:weak"].forEach(id=>{if(!(id in CFG.road))CFG.road[id]={"f:short":10,"f:forecast":15,"f:weak":35}[id]});   // RV1-2：道筋から外した3つ（開いた印は記録に残る）
 const roadName=r=>r.nm||SK[r.id.slice(3)].name;
 const roadDesc=r=>r.ds||SK[r.id.slice(3)].ds;
+// HL1（D68 の3-4）：生徒が見る文の数え方。1〜9は「つ」、10以上は「こ」。1つの文に数がいくつかあるときは、いちばん大きい数に合わせる（tsuKo(n,m,…)）
+const tsuKo=(...n)=>Math.max(...n)<10?"つ":"こ";
 /* --- 上級編の開き方（U4、v15、時間の壁と成長.md の①）：開く道筋の順番待ちに入れない。
    その章の Step1 の全問が★1以上（1回以上正解）になったら、そのプレイの結果画面ですぐ開く（11_result.js の finish）。記録は d.open の "f:adv"（v14 までと同じid） --- */
 const ADV_OPEN={id:"f:adv",nm:"上級編「見分ける」",ds:"基本の問題を全部1回以上正解した！ 正しい文とまちがいの文を見分ける問題に挑戦できる。"};
@@ -5813,12 +5820,20 @@ function advCardHtml(d,CH){const AC=chAdv(CH);   // K2：今の章の上級編�
     <div class="menu">${mItem(d,CH,"ADV","上","見分ける",advSub(),hmGauge("★3以上",AC.filter(a=>effM(d,a.id)>=3).length,AC.length,"テーマ"),"all")}${supMenuHtml(d,CH)}</div></div>`}
 function advLockHtml(d,CH){const qn=chQ(CH).length,ok=qn-advNeed(d,CH),rd=advReady(CH);
   return `<div class="lock"><b>🔒 上級編「見分ける」</b>基本の問題${qn}問を、全部1回以上正解すると挑戦できるようになる<div class="expbar"><i style="width:${Math.min(100,ok/qn*100)}%"></i></div>今 ${ok} / ${qn}問${rd?(ok>=qn?"（次のプレイのあとで挑戦できるようになる！）":""):ok>=qn?"（条件を満たした！ 上級編は準備中。まもなく届く）":"<br>この章の上級編は、準備中（まもなく届く）"}</div>`}
-// 次に開くもの・順番待ち（U4、v15）・次に届くもの（U10、星の水がめ）。ホームのタイルの下と、34 の「くわしく」に出す。文は v39 のまま
+// 次に手に入るもの（HL1＝D68 の3-1。2026-12-01。もとは U4〈v15〉の次に開くもの・順番待ち）。34 の「くわしく」に出す（ホームは 37 の jcNextHtml が先頭の行だけ）
+// 名前は「？？？」のまま種類だけ（スキル／新しくできること。スキル枠は新しくできること）。条件に★があるときだけ［？］（★のしくみの1枚＝17 の starHelp）
+const HL_Q=`<button class="stq hlq" type="button" onclick="starHelp()" aria-label="★のしくみ">？</button>`;
+const hlQ=t=>/★/.test(t)?HL_Q:"";
+const hlSk=r=>r.id.startsWith("sk:");
+function hlHead(nx,met,cls=""){return `<div class="nextopen hlnx${cls}"><div class="hl1">次に手に入るもの：<b>${hlSk(nx)?"スキル":"？？？"}</b>${hlSk(nx)?"":"（新しくできること）"}${met?`　<span class="hlok">次のプレイのあとで手に入る！</span>`:""}</div>${met?"":`<div class="hlcl">条件：${nx.cl}${hlQ(nx.cl)}</div>`}</div>`}
+// 待っている行：内わけは0この種類を書かない。数え方は1つの文でいちばん大きい数に合わせる（04 の tsuKo）
+function hlWait(w,met){const s=w.filter(hlSk).length,o=w.length-s,u=tsuKo(w.length);
+  return `<div class="nextopen wait">このあとに、条件を満たして待っているもの：<b>${w.length}</b>${u}（${[s?`スキル${s}${u}`:"",o?`新しくできること${o}${u}`:""].filter(x=>x).join("・")}）。${met?"":"上の条件を満たすと、"}1回プレイするごとに1${u}ずつ手に入る</div>`}
 function nextOpenHtml(d){
   const nx=ROAD.find(x=>!opened(d,x.id)),cx=ctx(d);
   const nxMet=nx&&nx.c(cx);
-  const nxWait=nx?ROAD.filter(x=>x!==nx&&!opened(d,x.id)&&x.c(cx)).length:0;   // 条件を満たして順番を待っている道筋の数
-  return `${nx?`<div class="nextopen">次に届くもの：<b>${nx.id.startsWith("sk:")?"スキル":"？？？"}</b>　${nxMet?"次のプレイのあとで届く！":`（${nx.cl}）`}</div>`:""}${nxWait?`<div class="nextopen wait">条件を満たした！ 順番待ち <b>${nxWait}</b>つ（1回のプレイで1つずつ届く）</div>`:""}${typeof mgNextHtml==="function"?mgNextHtml(d):""}`;
+  const w=nx?ROAD.filter(x=>x!==nx&&!opened(d,x.id)&&x.c(cx)):[];   // 条件を満たして待っている道筋（先頭の条件がまだなら、先頭が開くまで1つも開かない＝1本道）
+  return `${nx?hlHead(nx,nxMet):""}${w.length?hlWait(w,nxMet):""}${typeof mgNextHtml==="function"?mgNextHtml(d):""}`;
 }
 function menu(){
   clearInterval(tick);clearTimeout(adv);if(st)st.done=true;
@@ -5856,7 +5871,7 @@ function menu(){
   ${grMenuHtml(d)}
   <div class="hmch"><div class="hmk">学ぶ章</div>
     ${multi?`<button class="hmchb" id="toCh"><b>${chFull(CH)}</b><span>章をえらぶ</span></button>`:`<div class="hmchb one"><b>${chFull(CH)}</b></div>`}
-    ${typeof tuN6On==="function"&&tuN6On(d)?tuN6Gauge(s3,QC.length):hmGauge("灯った星（★3以上）",s3,QC.length)}</div>
+    ${(typeof tuN6On==="function"&&tuN6On(d)?tuN6Gauge(s3,QC.length):hmGauge("灯った星（★3以上）",s3,QC.length)).replace("（★3以上）</span>","（★3以上）"+HL_Q+"</span>")}</div>
   <div class="menu hmtiles">${tiles}</div>
   ${xt?`<div class="hmx">${xt}</div>`:""}
   <div class="hmnext">${typeof jcNextHtml==="function"?jcNextHtml(d):nextOpenHtml(d)}</div>
@@ -6194,7 +6209,7 @@ function mapView(){
   const svg=`<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">`+mapSkySVG(S)+mapRegSVG(d,S)+mapWinSVG(d,wi,S)+`</svg>`;
   const H1=advCh(),multi=chList().length>1;   // 近畿＝第1章（K2）
   const lead=`★3にした問題ごとに、${multi?"その章の地方の夜空":"近畿の夜空"}に星が1つ灯ります。★5で金の星になります。地方をタップすると、その章の夜空と問題に行けます（海の上の小窓は、夜空へ）。虹になった星座が増えるほど、地図の空が昼→夕方→夜に変わります。`;
-  const skyMsg=`空：${S.name}（虹の星座 ${S.R}/${SZ.length}${S.next!=null?`。あと${S.next-S.R}つで${MP_NAME[S.st+1]}`:""}）`;
+  const skyMsg=`空：${S.name}（虹の星座 ${S.R}/${SZ.length}${S.next!=null?`。あと${S.next-S.R}${tsuKo(S.next-S.R)}で${MP_NAME[S.st+1]}`:""}）`;
   app.innerHTML=`${typeof mpKoHtml==="function"?mpKoHtml(d):""}<div class="card mpcard"><div class="sshd"><div class="tag">日本地図</div><button type="button" class="ssq" id="mpQ" aria-label="日本地図の説明">？</button><button type="button" class="mpsora mps${S.st}" id="mpSora">${mpSoraTxt(S)}</button></div>
   <div class="mapbox mp${S.st}">${svg}</div>
   <div class="row"><button class="btn" id="toSky">${multi?"夜空を見る":"近畿の夜空を見る"}</button></div>
@@ -6518,7 +6533,7 @@ function szResultHtml(d,before){
   const pops={},rpops={};all.forEach((id,i)=>pops[id]=+(.3+i*step).toFixed(2));ra.forEach((id,i)=>rpops[id]=+(.3+(all.length+i)*step).toFixed(2));
   const chs=ch.filter(x=>x.ids.length);
   if(chs.length){const last=chs[chs.length-1].c;const fl=chs.find(x=>x.ids.some(id=>(before[id]||0)<SZLIT));d.sz.last=(fl?fl.c:last).key;save(d)}
-  const v=[n?`新しく灯った星 ${n}つ`:"",g?`金の星 ${g}つ`:"",rg?`二重の輪 ${rg}つ`:""].filter(x=>x).join("・");
+  const u=tsuKo(n,g,rg),v=[n?`新しく灯った星 ${n}${u}`:"",g?`金の星 ${g}${u}`:"",rg?`二重の輪 ${rg}${u}`:""].filter(x=>x).join("・");   // HL1（D68 の3-4）
   return `<div class="szres"><div class="k">${[...new Set(ch.map(x=>chSky(x.c.ch)))].join("・")}</div><div class="v">${v}</div><div class="gres">${n?"正解した問題が星になった（★3）。"+(g?"金色になった星もある（金の★5）。":""):g?"星が金色になった（金の★5）。":"二重の輪がついた星がある。"}タップすると夜空が見られる</div>
   <div class="szmini">${ch.map(({c})=>{const f=szFlags(c,d);return `<button data-sz="${SZ.indexOf(c)}">${szSVG(c,d,{mini:true,pops,ringPops:rpops})}<span>${c.no} ${szName(c,f)}</span></button>`}).join("")}</div></div>`;
 }
@@ -8582,7 +8597,7 @@ function kitoraNote(c,d){
   if(!wdKitora(d))return "";
   const f=szFlags(c,d);if(f.complete)return "";
   const left=c.ids.filter(k=>effM(d,c.S[k].id)<SZLIT).length;
-  return `<div class="kitora">${wdIcon("kitora")}<span>天文図：あと<b>${left}</b>つで完成</span></div>`;
+  return `<div class="kitora">${wdIcon("kitora")}<span>天文図：あと<b>${left}</b>${tsuKo(left)}で完成</span></div>`;
 }
 
 /* ===== 宝物庫（C3、D4追記） ===== */
@@ -8954,8 +8969,8 @@ function starHelp(){
   const C=CFG,d=load();
   const S=n=>`<span class="st">${"★".repeat(n)}<span class="off">${"★".repeat(4-n)}</span></span>`;
   const row=(s,n,t)=>`<tr><td>${s}</td><td><b>${n}</b>${t}</td></tr>`;
-  return popup(`<div class="tag">記憶の灯のしくみ</div>
-  <p class="stone">記憶の灯（★）は、覚えた印ではなく、<b>忘れずにいる印</b>。</p>
+  return popup(`<div class="tag">★のしくみ（記憶の灯）</div>
+  <p class="stone"><b>★は、日をあけて正解するたびに1つ上がる印。</b>同じ日に何回正解しても、上がるのは1つまで。★3から、夜空に星が灯る。だから★は、覚えた印ではなく、忘れずにいる印。</p>
   <h4>上がるとき（正解したとき）</h4>
   <table class="sttbl">${row(S(2),"★2","初めて出た問題に正解（まちがえたら★1）")}${row(S(3),"★3","日をあけて正解。夜空の星が灯り、図鑑のカードが手に入る")}${row(S(4),"★4","さらに日をあけて正解")}${row(`<span class="st gold">★★★★★</span>`,"金の★5","★4 のあと、さらに日をあけて正解")}</table>
   <h4>青い灯</h4>
@@ -8984,7 +8999,7 @@ function stSumHtml(d){
   let up=0,same=0,dn=0;
   ids.forEach(id=>{const b=st.before.m[id]||0,a=effM(d,id);a>b?up++:a<b?dn++:same++});
   const bn=st.blueNew||[];   // 青い★（G3）
-  return `<div class="stsum"><div><span class="k">記憶の灯</span> 上がった <b>${up}</b>問・そのまま <b>${same}</b>問・下がった <b>${dn}</b>問</div>${same?`<small>★は、日をあけて正解すると上がる</small>`:""}${bn.length?`<div class="stsumb"><span class="st blue">★</span> 青い灯になった <b>${bn.length}</b>問<small>上級編で見分けた：${bn.slice(0,6).map(id=>QBY[id]?QBY[id].a:id).join("・")}${bn.length>6?" ほか":""}</small></div>`:""}<button class="stq w" type="button" onclick="starHelp()">記憶の灯のしくみ</button></div>`;
+  return `<div class="stsum"><div><span class="k">記憶の灯</span> 上がった <b>${up}</b>問・そのまま <b>${same}</b>問・下がった <b>${dn}</b>問</div>${same?`<small>★は、日をあけて正解すると上がる</small>`:""}${bn.length?`<div class="stsumb"><span class="st blue">★</span> 青い灯になった <b>${bn.length}</b>問<small>上級編で見分けた：${bn.slice(0,6).map(id=>QBY[id]?QBY[id].a:id).join("・")}${bn.length>6?" ほか":""}</small></div>`:""}<button class="stq w" type="button" onclick="starHelp()">★のしくみ（記憶の灯）</button></div>`;
 }
 
 // 新しく開いた印（メニューのボタン）。道筋のid → 光らせるボタン。押したら見た印を付ける（スキルはスキルの画面を開いたとき）
@@ -10021,7 +10036,7 @@ function spOpenHtml(d){
     return `<details class="ssfold skfold spfold" data-ch="${ch}"${SP_FOLD.has(ch)?" open":""}><summary><span><span style="white-space:nowrap">${chNo(ch)}</span>　<span style="white-space:nowrap">${SP_FOLD_T(G.length)}</span></span><span class="ssar">▶</span></summary><div class="sopts">${G.map(one).join("")}</div></details>`};
   return `<div class="branch spopen"><h3>取得できるスキル<small>${L.length}個・今 ${h}ポイント</small></h3><div class="sopts">${chs.map(grp).join("")}</div></div>`}
 const SP_FOLD=new Set();   // UI2（T8）：取得できるスキルのたたんだ章のうち、開いた章
-const SP_FOLD_T=n=>`取得できるスキル　${n}つ`;   // UI2（T8）：たたんだ行の文（副塾長の確認を取る文）
+const SP_FOLD_T=n=>`取得できるスキル　${n}${tsuKo(n)}`;   // UI2（T8）：たたんだ行の文（副塾長の確認を取る文）
 // 持っているカードに「徳政令で手放す」（ポイントで取得したスキルだけ・徳政令を持っているとき）
 function spBackBtn(d,k){const s=d.sp;if(!s||!s.tk||!spPaid(d,k))return "";
   return `<button class="btn ghost spback" data-spback="${k}">${spTokuIcon()}徳政令で手放す（${s.pd[k]}ポイントもどる）</button>`}
@@ -10385,7 +10400,7 @@ function skFinish(d,why,before){
   if(why!=="quit"&&L>before){const g=spEarn(L)-spEarn(before),f=L-before,lf=spPer()-spFragLeft(L);   // SP1：レベルが上がるたびに、かけら（そろえばスキルポイント＋○）
     html.push(g>0?`<div class="get spget sppt"><div class="k">スキルポイント＋${g}</div><div class="v"><span class="spdot">${spDots(g)}</span></div><div class="s">かけらが${spPer()}つそろった！ 今 ${spHave(d)}ポイント。スキルの画面で、スキルの取得に使える。</div>${spFragLeft(L)?`<div class="s">かけら ${spFragDots(L)}</div>`:""}</div>`
       :`<div class="get spget spfrag"><div class="k">スキルポイントのかけら＋${f}</div><div class="v">${spFragDots(L)}</div><div class="s">あと${lf}つで、スキルポイント＋1</div></div>`)}
-  if(L>S.lv){const g=skReveal(d,(L-S.lv)*CFG.sk.reveal);S.lv=L;if(g&&!skKaitai(d))html.push(`<div class="skline">🔓 まだ手に入れていないスキルの手がかりが${g}つ分かった（スキルの画面）</div>`)}
+  if(L>S.lv){const g=skReveal(d,(L-S.lv)*CFG.sk.reveal);S.lv=L;if(g&&!skKaitai(d))html.push(`<div class="skline">🔓 まだ手に入れていないスキルの手がかりが${g}${tsuKo(g)}分かった（スキルの画面）</div>`)}
   return{html:html.join(""),fx};
 }
 // 今日の復習を0にした日が、CFG.sk.god.days 日続いているか
@@ -10450,8 +10465,8 @@ function skNextHtml(d){
   const cx=ctx(d),k=nxs.id.slice(3),nm=skRv(d,k)>=1?SK[k].name:"？？？";
   if(!nxs.c(cx))return `<p class="hint">次のスキル（道筋）：${nm}（${nxs.cl}）</p>`;   // ①条件をまだ満たしていない
   const pend=ROAD.slice(0,ROAD.indexOf(nxs)+1).filter(r=>!opened(d,r.id)),b=pend.find(r=>!r.c(cx));
-  if(b)return `<p class="hint">次のスキル（道筋）：${nm}。条件（${nxs.cl}）は満たしている。先に「${roadName(b)}」（${b.cl}）が届いてから手に入る。</p>`;   // ②手前の道筋が止まっている
-  return `<p class="hint">次のスキル（道筋）：${nm}。条件を満たした！ ${pend.length===1?"次のプレイのあとで届く。":`あと${pend.length}回プレイすると届く（1回のプレイで1つずつ届く）。`}</p>`;   // ③順番待ち
+  if(b)return `<p class="hint">次のスキル（道筋）：${nm}。条件（${nxs.cl}）は満たしている。先に「${roadName(b)}」（${b.cl}）を手に入れてから、手に入る。</p>`;   // ②手前の道筋が止まっている
+  return `<p class="hint">次のスキル（道筋）：${nm}。条件を満たした！ ${pend.length===1?"次のプレイのあとで手に入る。":`あと${pend.length}回プレイすると手に入る（1回のプレイで1つずつ手に入る）。`}</p>`;   // ③順番待ち
 }
 function skills(){
   const d=load();skR(d);const n=slots(d);
@@ -10471,8 +10486,8 @@ function skills(){
   const cur=chCur();
   const lockH=chs.map(ch=>{const L=(ch===CFG.ch[0].id?SK1_ORDER:SK_CH[ch]).filter(k=>!owns(d,k)&&!spOpen(d,k));
     if(!L.length)return "";
-    if(ch===cur)return `<div class="skch">${chFull(ch)}<small>${L.length}つ</small></div>${L.map(lock).join("")}`;
-    return `<details class="ssfold skfold" data-ch="${ch}"${SK_FOLD.has(ch)?" open":""}><summary><span><span style="white-space:nowrap">${chNo(ch)}</span>　<span style="white-space:nowrap">手に入れていないスキル　${L.length}つ</span></span><span class="ssar">▶</span></summary><div class="sopts">${L.map(lock).join("")}</div></details>`}).join("");
+    if(ch===cur)return `<div class="skch">${chFull(ch)}<small>${L.length}${tsuKo(L.length)}</small></div>${L.map(lock).join("")}`;
+    return `<details class="ssfold skfold" data-ch="${ch}"${SK_FOLD.has(ch)?" open":""}><summary><span><span style="white-space:nowrap">${chNo(ch)}</span>　<span style="white-space:nowrap">手に入れていないスキル　${L.length}${tsuKo(L.length)}</span></span><span class="ssar">▶</span></summary><div class="sopts">${L.map(lock).join("")}</div></details>`}).join("");
   const lead="スキルは、レベルや地図の星座・★3の数で増えます。枠に付けたスキルだけが効きます（いつでも付けかえられます）。付けて使い続けると、スキルが進化します。";
   let h=`<div class="card"><div class="sshd"><div class="tag">スキル</div><button type="button" class="ssq" id="skQ" aria-label="スキルの説明">？</button></div>${skStarHtml(d)}${spBoxHtml(d)}
   <div class="slots">${Array.from({length:Math.max(3,n)},(_,i)=>i<n?`<span class="${d.eq[i]?"on":""} ${d.eq[i]&&skBake(d.eq[i])&&skStage(d,d.eq[i])===3?"sknj":""}">${d.eq[i]?skNmCard(d,d.eq[i]):"空き"}</span>`:`<span class="off">枠${i+1}<br>まだ</span>`).join("")}</div>
@@ -11239,7 +11254,8 @@ function nxWk(d){const td=obDay(),D=(d.ob.hs||[]).filter(h=>h[2]&&h[0]>td-CFG.ob
   let gaps=0;for(let i=1;i<D.length;i++)if(D[i]-D[i-1]-1>=CFG.ob.wg)gaps++;
   return gaps>=CFG.ob.wc&&td-D[D.length-2]-1>=CFG.ob.wg}
 // ペース（P）：届いた章のまだ出会っていない問題 ÷ 最近 CFG.ob.ps 日の1日あたりの新しい問題
-function nxPace(d){const td=obDay(),rem=obNewAll(d).length;   // OB1：届いた章の全部if(!rem)return null;
+function nxPace(d){const td=obDay(),rem=obNewAll(d).length;   // OB1：届いた章の全部
+  if(!rem)return null;   // HL1：v78 では注の中に入っていた（届いた章の問題に全部出会った子には P を出さない）
   const nn=(d.ob.hs||[]).filter(h=>h[0]>td-CFG.ob.ps&&h[0]<td).reduce((t,h)=>t+h[1],0)+(obT(d).nn||0);
   if(!nn)return obDueN(d)<=CFG.ob.pd?["normal","そろそろ新しい問題にも進みたいね。余裕のある日に、もう1回観測してみよう！"]:null;
   const days=rem/(nn/CFG.ob.ps),w=Math.max(1,Math.ceil(days/7));
@@ -11392,7 +11408,7 @@ function srTmr(html,d){
   if(!html||!st||st.koSaid)return html||"";
   const k=srR(d);if(k.f.tmr)return html;
   const ch=chCur(),sk=chHas(ch,"sz"),n=grCount(d,Date.now()+DAY,grIds(ch));if(!n.ripe&&!n.gold)return html;
-  const a=sk?[n.ripe?`光らせられる星が${n.ripe}つ`:"",n.gold?`金にできる星が${n.gold}つ`:""]:[n.ripe?`★3にできる問題が${n.ripe}問`:"",n.gold?`金の★5にできる問題が${n.gold}問`:""];
+  const u=tsuKo(n.ripe,n.gold),a=sk?[n.ripe?`光らせられる星が${n.ripe}${u}`:"",n.gold?`金にできる星が${n.gold}${u}`:""]:[n.ripe?`★3にできる問題が${n.ripe}問`:"",n.gold?`金の★5にできる問題が${n.gold}問`:""];
   k.f.tmr=Date.now();save(d);st.koSaid=1;
   return `<div class="srres">${srHtml("report",`明日は、${a.filter(x=>x).join("、")}実る。わしの見立てじゃ。`)}</div>`+html;
 }
@@ -11442,12 +11458,12 @@ function srShopSay(d,i){
   if(i===0){let t=`おぬしの和同開珎は${w.n}枚じゃ。`;if(WDUP_K.some(x=>w.up[x]))t=`おぬしの和同開珎は${w.n}枚。合わせて、和同開珎${V}枚ぶんじゃ。`;
     if(!w.auto&&w.drop>0)t+=`落ちたままのが${w.drop}枚あるのう。`;return ["normal",t]}
   const B=srBuyable(d);
-  if(i===1){const c=B.filter(b=>b[1]<=V);if(!c.length)return null;const m=c.reduce((a,b)=>b[1]>a[1]?b:a);return ["normal",`今の銭で買える品物は${c.length}つ。いちばん値の張るのは『${m[0]}』の${m[1]}枚じゃ。`]}
+  if(i===1){const c=B.filter(b=>b[1]<=V);if(!c.length)return null;const m=c.reduce((a,b)=>b[1]>a[1]?b:a);return ["normal",`今の銭で買える品物は${c.length}${tsuKo(c.length)}。いちばん値の張るのは『${m[0]}』の${m[1]}枚じゃ。`]}
   if(i===2){const c=B.filter(b=>b[1]>V);if(!c.length)return null;const m=c.reduce((a,b)=>b[1]<a[1]?b:a);return ["normal",`次に手が届くのは『${m[0]}』じゃ。あと和同開珎${m[1]-V}枚じゃな。`]}
   if(i===3){return null;/* RV1-3（RV1-T No 198・200）：ゆれておる星（予報）はなくなった（D62 の9-1） */const n=srFcN(d);return ["report",n?`ゆれておる星が${n}つあるのう。明日★が下がりそうな星と、金がくすみかけた星じゃ。`:"今日は、ゆれておる星はないのう。"]}
   if(i===4){if(!opened(d,"f:map")||typeof grCount!=="function")return null;const ch=chCur(),sk=chHas(ch,"sz"),n=grCount(d,Date.now()+DAY,grIds(ch));
     if(!n.ripe&&!n.gold)return ["report","明日実る星は、まだないのう。"];
-    const a=sk?[n.ripe?`光らせられる星が${n.ripe}つ`:"",n.gold?`金にできる星が${n.gold}つ`:""]:[n.ripe?`★3にできる問題が${n.ripe}問`:"",n.gold?`金の★5にできる問題が${n.gold}問`:""];
+    const u=tsuKo(n.ripe,n.gold),a=sk?[n.ripe?`光らせられる星が${n.ripe}${u}`:"",n.gold?`金にできる星が${n.gold}${u}`:""]:[n.ripe?`★3にできる問題が${n.ripe}問`:"",n.gold?`金の★5にできる問題が${n.gold}問`:""];
     return ["report",`明日は、${a.filter(x=>x).join("、")}実る。わしの見立てじゃ。`]}
   if(i===5)return typeof mgSrSay==="function"?mgSrSay(d):null;   // U10（⑥）：S6
   return null;
@@ -12282,7 +12298,7 @@ function u10Menu(d){
 // メニューの「次に開くもの」の下：棚が届いてから水がめが届くまで（開く道筋の外の1段。品を3つ飾ると、その場で届く）
 function mgNextHtml(d){
   if(typeof treOpenN!=="function"||mgHas(d)||!(treOpenN(d)>0||treN(d)>0))return "";
-  return `<div class="nextopen mgnext">次に届くもの：<b>星の水がめ</b>　（星祭りの棚に、品を${CFG.shizuku.need}つかざる。今 ${Math.min(treN(d),CFG.shizuku.need)}／${CFG.shizuku.need}）</div>`;
+  return `<div class="nextopen mgnext">次に手に入るもの：<b>星の水がめ</b>　（星祭りの棚に、品を${CFG.shizuku.need}つかざる。今 ${Math.min(treN(d),CFG.shizuku.need)}／${CFG.shizuku.need}）</div>`;
 }
 
 /* --- ③ 地方から章へ（D28。07 の mapView から）：地方をタップすると、小さな箱で「夜空を見る」「この章に挑戦する」 --- */
@@ -12304,7 +12320,7 @@ function mpKoOne(d){
   if(c1)return ["joy",`${chOf(c1).panel}の夜空に、新しく光った星があるよ。見に行こう。`,["sky:"+c1,"夜空へ"]];
   let best=null;SZ.forEach(c=>{const f=szFlags(c,d),r=c.ids.length-f.n;if(r>0&&r<=3&&(!best||r<best.r))best={r,ch:c.ch}});
   if(best)return ["cheer",`${chNo(best.ch)}の星座が、あと${best.r}つの星で1つ完成するよ。`];
-  const S=mapSkyOf(d);if(S.next!=null)return ["normal",`虹になった星座が、あと${S.next-S.R}つで、地図の空が${MP_NAME[S.st+1]}になるよ。`];
+  const S=mapSkyOf(d);if(S.next!=null)return ["normal",`虹になった星座が、あと${S.next-S.R}${tsuKo(S.next-S.R)}で、地図の空が${MP_NAME[S.st+1]}になるよ。`];
   if(!opened(d,"f:kyushu"))return ["normal","九州は、上級編で称号を取った記念の場所。まだ光っていないね。"];
   return null;
 }
@@ -12318,9 +12334,9 @@ function mpKoTap(c){const d=load();mpKi++;let r=mpKi%2===0?mpKoOne(d):null;if(!r
 let skSi=-1,skSc=null;
 function skySrSay(d,c,i){
   const f=szFlags(c,d),N=c.ids.length;
-  if(i===1)return f.rainbow?"虹のかかった星座じゃ。金の星が★4にもどると、虹もうすれる。":f.complete?"この星座は完成しておる。星がすべて金になれば、虹がかかるぞ。":`この星座は、星${N}つのうち${f.n}つが光っておる。あと${N-f.n}つで完成じゃ。`;
+  if(i===1)return f.rainbow?"虹のかかった星座じゃ。金の星が★4にもどると、虹もうすれる。":f.complete?"この星座は完成しておる。星がすべて金になれば、虹がかかるぞ。":`この星座は、星${N}${tsuKo(N)}のうち${f.n}${tsuKo(N)}が光っておる。あと${N-f.n}${tsuKo(N-f.n)}で完成じゃ。`;
   if(i===2){return null;/* RV1-3：ゆれておる星（予報）はなくなった（D62 の9-1） */const n=SZ.filter(x=>x.ch===c.ch).reduce((t,x)=>t+x.ids.filter(k=>szFc(d,x.S[k].id)).length,0);return n?`この空でゆれておる星は${n}つじゃ。`:"この空に、ゆれておる星はないのう。"}
-  if(i===3){if(typeof grCount!=="function")return null;const n=grCount(d,Date.now()+DAY,grIds(c.ch)),m=n.ripe+n.gold;return m?`この章で、明日実る星は${m}つじゃ。わしの見立てじゃ。`:null}
+  if(i===3){if(typeof grCount!=="function")return null;const n=grCount(d,Date.now()+DAY,grIds(c.ch)),m=n.ripe+n.gold;return m?`この章で、明日実る星は${m}${tsuKo(m)}じゃ。わしの見立てじゃ。`:null}
   if(i===4){const q=chQ(c.ch);return `${chNo(c.ch)}の星は、${q.length}のうち${q.filter(x=>effM(d,x.id)>=SZLIT).length}が光っておる。金は${q.filter(x=>effM(d,x.id)===5).length}じゃ。`}
   if(i===5)return opened(d,"f:zoom")?"線をつつくと、結ばれた2つの星のつながりが分かるぞ。":null;
   return null;
@@ -12424,7 +12440,7 @@ function mgFinish(d,why){
 function mgResultHtml(d){
   const R=mgLast;if(!R)return "";const m=mgR(d);let sr="";
   if(!m.f.d1&&st&&!st.koSaid){m.f.d1=Date.now();save(d);st.koSaid=1;
-    sr=srHtml("report",`星やどりが${R.hy}つ、しずくを${R.add}つ落としたぞ。水がめが満ちれば、しずくは${mgPayTxt(R.lv0)}に変わる。`,{night:1,cls:"mgsr"})}
+    sr=srHtml("report",`星やどりが${R.hy}${tsuKo(R.hy,R.add)}、しずくを${R.add}${tsuKo(R.hy,R.add)}落としたぞ。水がめが満ちれば、しずくは${mgPayTxt(R.lv0)}に変わる。`,{night:1,cls:"mgsr"})}
   const end=R.fulls.length?R.cap0:R.prev+R.add;
   return `<div class="mgres${R.fall?" fall":""}" id="mgRes" data-prev="${R.prev}" data-end="${end}" data-cap0="${R.cap0}" data-lv0="${R.lv0}" data-full="${R.fulls.length?1:0}" data-n="${R.n}" data-cap="${R.cap}" data-lv="${R.lv}">
    <svg class="mgjar" viewBox="0 -8 120 148" aria-hidden="true">${mgJar(R.prev,R.prev,0,R.lv0,R.cap0)}</svg>
@@ -13482,7 +13498,7 @@ function lvView(){
 /* --- その他（ホームの右上）：v39 までのメニューの下のリンクの列（名前と出る条件は同じ）と、画面のいちばん下にあった1行 --- */
 function moreView(){
   const d=load(),late=k=>typeof lateOn!=="function"||lateOn(d,k);
-  const el=popup(`<div class="tag">その他</div><div class="links hmlinks"><button class="reset" id="toStar">記憶の灯のしくみ</button>${late("penta")?`<button class="reset" id="toPenta">成長の五角形</button>`:""}${late("tale")?koLinkHtml():""}${typeof kkTechoOn==="function"&&kkTechoOn(d)?`<button class="reset" id="toTecho">ひみつの手帳</button>`:""}<button class="reset" id="toData">記録の書き出し・読みこみ</button><button class="reset" id="toSrc">資料と出典</button><button class="reset" id="a2hsHow">ホーム画面に追加のしかた</button><button class="reset" id="toFx">演出をへらす：${d.lowFx?"オン":"オフ"}</button><button class="reset" id="reset">記録を消す</button></div>
+  const el=popup(`<div class="tag">その他</div><div class="links hmlinks"><button class="reset" id="toStar">★のしくみ（記憶の灯）</button>${late("penta")?`<button class="reset" id="toPenta">成長の五角形</button>`:""}${late("tale")?koLinkHtml():""}${typeof kkTechoOn==="function"&&kkTechoOn(d)?`<button class="reset" id="toTecho">ひみつの手帳</button>`:""}<button class="reset" id="toData">記録の書き出し・読みこみ</button><button class="reset" id="toSrc">資料と出典</button><button class="reset" id="a2hsHow">ホーム画面に追加のしかた</button><button class="reset" id="toFx">演出をへらす：${d.lowFx?"オン":"オフ"}</button><button class="reset" id="reset">記録を消す</button></div>
    <p class="hmfoot">レベルと記録はこの端末だけに残ります。</p>`);
   el.classList.add("hmdlg");
   const on=(id,f)=>{const b=el.querySelector("#"+id);if(b)b.addEventListener("click",()=>{el.remove();if(f)f()})};
@@ -13506,7 +13522,7 @@ const TB_TXT={nm:"天文台の手引き",sub:"使い方をもう一度読める"
   tu:"はじめのチュートリアル",tuSub:"初めて開いたときの、こよみの案内",
   shk:"画面ごとの説明",shkLead:["一度見た説明を、もう一度読めます。","まだ見ていない説明は「？？？」です。"],cnt:"読める説明",
   grp:{A:"画面",B:"問題の形",C:"演出と知らせ"},who:{ko:"こよみ",sr:"しるべ",fm:"ふみ"},no:"？？？",
-  star:"記憶の灯のしくみ",close:"とじる",next:"タップで次へ"};
+  star:"★のしくみ（記憶の灯）",close:"とじる",next:"タップで次へ"};
 // 説明の名前（並べる順）。ここにない SHK の説明は「演出と知らせ」の最後に、マスター版の名前（SHK_NM）で並べる
 const TB_LIST=[
  ["A",[["map","日本地図"],["shop","店"],["tana","星祭りの棚"],["skill","スキルの画面"],["zukan","図鑑"],["penta","成長の五角形"],["boss","試験官との勝負"],["seki","関ヶ原"],["tenka","天下人"],["sj","問答の間"],["sjb","図鑑のカードの裏"]]],
@@ -13572,7 +13588,7 @@ function tbShk(k){
 }
 
 /* --- ページ --- */
-const TB_FOLD_T=n=>`まだ見ていない説明　${n}こ`;   // UI2（T8）：たたんだ行の文（副塾長の確認を取る文）
+const TB_FOLD_T=n=>`まだ見ていない説明　${n}${tsuKo(n)}`;   // HL1（D68 の3-4。確認4＝副塾長 2026-12-01「おすすめで」）   // UI2（T8）：たたんだ行の文（副塾長の確認を取る文）
 function tbView(){
   const d=load(),G=tbList();let n=0,all=0;   // tbSeen は記録を書かない
   // UI2（T8、画面のすっきりの決まり4。S8 と同じ形）：見た説明だけ並べ、まだ見ていない説明（？？？）は組ごとに「まだ見ていない説明　○こ ▶」の1行にたたむ（押すと今と同じ ？？？ が開く）
@@ -13581,9 +13597,9 @@ function tbView(){
     n++;return `<button class="tbrow" type="button" data-tbk="${esc(k)}"><b>${nm}</b><small>${TB_TXT.who[SHK[k].w]||""}</small></button>`}).join("");
     return `<h5 class="tbg">${TB_TXT.grp[g]}</h5>${h?`<div class="tbrows">${h}</div>`:""}${no.length?`<details class="ssfold tbfold"><summary><span>${TB_FOLD_T(no.length)}</span><span class="ssar">▶</span></summary><div class="tbrows">${no.join("")}</div></details>`:""}`}).join("");
   hmSub(TB_TXT.nm,`<div class="card hmsub tbpage"><div class="tag">${TB_TXT.nm}</div><p class="tbapp">${TB_TXT.app}</p><p class="lead">${TB_TXT.lead}</p>
+   <h4 class="tbh">${TB_TXT.star}</h4><button class="tbrow tbbig" type="button" id="tbStar"><b>${TB_TXT.star}</b></button>
    <h4 class="tbh">${TB_TXT.tu}</h4><button class="tbrow tbbig" type="button" id="tbTu"><b>${TB_TXT.tu}</b><small>${TB_TXT.tuSub}</small></button>
-   <h4 class="tbh">${TB_TXT.shk}</h4><p class="tblead">${TB_TXT.shkLead.join("<br>")}</p><p class="tbcnt">${TB_TXT.cnt} <b>${n}</b>／${all}</p>${rows}
-   <h4 class="tbh">${TB_TXT.star}</h4><button class="tbrow tbbig" type="button" id="tbStar"><b>${TB_TXT.star}</b></button></div>`,
+   <h4 class="tbh">${TB_TXT.shk}</h4><p class="tblead">${TB_TXT.shkLead.join("<br>")}</p><p class="tbcnt">${TB_TXT.cnt} <b>${n}</b>／${all}</p>${rows}</div>`,   // HL1（D68 の3-3 の2）：★のしくみはいちばん上へ
    ()=>{document.getElementById("tbTu").onclick=tbTu;document.getElementById("tbStar").onclick=()=>starHelp();
      app.querySelectorAll("button.tbrow[data-tbk]").forEach(b=>b.onclick=()=>tbShk(b.dataset.tbk))});
 }
@@ -13808,7 +13824,7 @@ function kjClear(){const d=load();d.kj={};save(d)}
 const JC_TXT={
  k0:"ここはスキルの画面。枠に付けたスキルが、プレイの中で効くよ。",
  k1:n=>`空いている枠が${n}つあるよ。持っているスキルを付けておこう。`,
- k2:(p,n)=>`スキルポイントが${p}あるよ。取得できるスキルが${n}つあるんだ。`,
+ k2:(p,n)=>`スキルポイントが${p}あるよ。取得できるスキルが${n}${tsuKo(n)}あるんだ。`,
  // K3（進化の途中のスキルで、次の段にいちばん近いもの）。数え方は 23 の skLeft・27 の pasLeft と同じ
  k3:(nm,n)=>`${nm}は、あと${n}回で次の段に進むよ。`,                                       // 枠のスキル Ⅰ→Ⅱ（付けて最後まで終えたプレイ。確定の文）
  k3d:(nm,n)=>`${nm}は、付けて挑戦する日があと${n}日で、次の段に進むよ。`,                     // 枠のスキル Ⅱ→Ⅲ：日数だけ残る
@@ -13871,8 +13887,8 @@ if(typeof skills==="function"){const f=skills;skills=function(){
 // 3：「次に届くもの」と「条件を満たした！順番待ち」を、枠なしの1行に（06 の menu の .hmnext。くわしく〈lvView〉の中は今までの nextOpenHtml のまま）。星の水がめの行も枠なし（文はそのまま）
 function jcNextHtml(d){
   const nx=ROAD.find(x=>!opened(d,x.id)),cx=ctx(d),met=nx&&nx.c(cx),w=nx?ROAD.filter(x=>x!==nx&&!opened(d,x.id)&&x.c(cx)).length:0;
-  const n6=typeof tuN6On==="function"&&tuN6On(d),l6=n6&&nx&&!met&&/^★3の問題を/.test(nx.cl)?tuN6Line(d):null;   // FT2（N6）：★3の問題が0のあいだは、★2（なければ★1）の行に。順番待ちも出さない（31_tutorial.js）
-  return `${nx?(l6?`<div class="nextopen jcnx tun6">${l6}</div>`:`<div class="nextopen jcnx">次に届くもの：<b>${nx.id.startsWith("sk:")?"スキル":"？？？"}</b>　${met?"次のプレイのあとで届く！":`（${nx.cl}）`}${w&&!n6?`<span class="jcwait">・順番待ち <b>${w}</b></span>`:""}</div>`):""}${typeof mgNextHtml==="function"?mgNextHtml(d):""}`}
+  const n6=typeof tuN6On==="function"&&tuN6On(d),l6=n6&&nx&&!met&&/^★3の問題が/.test(nx.cl)?tuN6Line(d):null;   // FT2（N6）：★3の問題が0のあいだは、★2（なければ★1）の行に。順番待ちも出さない（31_tutorial.js）
+  return `${nx?(l6?`<div class="nextopen jcnx tun6">${l6}${HL_Q}</div>`:hlHead(nx,met," jcnx")):""}${typeof mgNextHtml==="function"?mgNextHtml(d):""}`}   // HL1（D68 の3-1）：先頭の行だけ（06 の hlHead）。待っている数 w は「くわしく」の中だけ
 // 1：ホームのいちばん下に「天文台の手引き」と「その他」の行（右上の［その他］のボタンはやめた。id は今までの toMore）。
 //    手引きの行の .jcpic は、ふみの小さな絵を入れる所（FM1。空のあいだは出さない）
 function jcRowsHtml(d){
@@ -13907,7 +13923,7 @@ function fmPre(){if(FM_PRE.length)return;FM_PRE=["normal","talk"].map(p=>{const 
 /* --- せりふ（確定。〔　〕の所は数。文は一覧の 3〜5 と1文字も同じ） --- */
 const FM_TXT={
  z0:"ここは図鑑なのです。★3になった問題のカードが、ここに並びますよ。",
- z1:n=>`金のカードの裏に、まだ読んでいない話が${n}つあるのです。`,
+ z1:n=>`金のカードの裏に、まだ読んでいない話が${n}${tsuKo(n)}あるのです。`,
  z2:n=>`裏の話があと${n}つ読めるようになると、問答の間にいどめるのですよ。`,
 
  z4:(n,g)=>`カードは${n}枚になりました。そのうち${g}枚が金なのです。`,
