@@ -1641,6 +1641,9 @@ body:has(.bshud.kkn) header *,body:has(.card.kkchal) header *{border-color:#8fa4
 .nextopen.mgnext{margin-top:6px}
 .dlg.mpask .card{text-align:center}
 .dlg.mpask .card b{font-size:16px}
+.dlg.obask .row{flex-direction:column;gap:8px}   /* OB1（D67）：章を出し切ったときの箱。ボタンは縦に（360×640 でも章の名前が1行に入る） */
+.dlg.obask .row .btn{flex:none;width:100%}
+.dlg.obask .row .btn.obstay{font-size:14px;padding:10px 6px}   /* 3つ目のボタンは長いので小さめの字（360 でも1行） */
 /* 地図のこよみ・夜空のしるべ（羅針盤の形） */
 .ko.mpko{margin:0 0 8px;cursor:pointer}
 .ko.mpko .koimg{cursor:pointer}
@@ -5624,8 +5627,13 @@ function obSkip(d,id,t=Date.now()){const q=obQ(d,id),td=obDay(t);if(!q){obT(d,t)
 // 日が来た問題（同じ★なら次の日が古い順。★の低い順）
 function obDueIds(d,ids,t=Date.now()){const td=obDay(t);return ids.filter(id=>{const q=obQ(d,id);return q&&q.n<=td}).map(id=>[id,obQ(d,id),Math.random()]).sort((a,b)=>a[1].s-b[1].s||a[1].n-b[1].n||a[2]-b[2]).map(x=>x[0])}
 // 新しい問題の順（D59 の1-4）：今の章から問題の順に。なくなったら次の章、最後の章のあとは第1章
-function obNewQ(d){const L=chList(),c=chCur(),i=Math.max(0,L.indexOf(c)),out=[];
+//   OB1（D67＝相談65 の2-1 の1）：観測に出す新しい問題は今の章だけ（obNewQ）。全部の章の順（今の章から回る）は obNewAll（こよみの一言・ペース・行き先の〔章〕が使う）
+function obNewAll(d){const L=chList(),c=chCur(),i=Math.max(0,L.indexOf(c)),out=[];
   for(let k=0;k<L.length;k++)chQ(L[(i+k)%L.length]).forEach(q=>{if(!obQ(d,q.id))out.push(q)});return out}
+function obNewQ(d){return chQ(chCur()).filter(q=>!obQ(d,q.id))}
+// OB1（D67 の2-1 の2）：今の章の新しい問題が0で、ほかの章に残っているときの〔次の章〕（今の章のあと chList の順に回って、新しい問題が残っているいちばん近い章）。ほかは null
+function obNxCh(d){if(obNewQ(d).length)return null;const L=chList(),i=Math.max(0,L.indexOf(chCur()));
+  for(let k=1;k<L.length;k++){const c=L[(i+k)%L.length];if(chQ(c).some(q=>!obQ(d,q.id)))return c}return null}
 const obS1=()=>CFG.ch.flatMap(c=>chHas(c.id,"q")?chQ(c.id):[]);
 // 今日の観測の1回（D59 の1-2・1-3）：日が来た問題を先に、空いた所に新しい問題（1回 nmin〜nmax・1日 nday まで）
 //   U50（D64＝相談62 の1-2・1-3）：nmax 20・nday 9999（上限なし）。下限 nmin は、その日の観測を終えるまで（obDone のあとの回は空きだけ）
@@ -5641,7 +5649,7 @@ function obBn(d){const T=obT(d);if(T.bn)return false;T.bn=1;return true}
 function obOnce(d,k,id){const T=obT(d),x=k+":"+id;if(T.dc.includes(x))return false;T.dc.push(x);return true}
 // 次の一手（D60 の3。RV1-3）：上から最初に当てはまる1つ。N1 まだ観測していない（U50〈D64 の1-6〉で N0「その日のプレイが4回終わった」はなくした） → G 夜空 → Y0 章をえらぶ（1回）→ N3 寄り道（1日1つ。24 の nxCands）→ N2 日が来た問題が残っている → N4 新しい問題が残っている → N5 今日はここまで
 //   返す形 {k, go, lb:ボタンの文, nw:まだ一度もしていない行き先（「はじめて」の札）, ch・key・nm:寄り道の章・記録のキー・名前}。go は 24 の obGoTo に渡す
-function obNext(d){const T=obT(d),G=typeof nxSky==="function"&&nxSky(d),sz=obSize(d);
+function obNext(d){const T=obT(d),G=typeof nxSky==="function"&&nxSky(d),sz=obSize(d)||(obNxCh(d)?1:0);   // OB1（D67）：今の章を出し切っても、ほかの章に新しい問題があれば観測へ（押すと 10 の obGo の箱で聞く）
   if(!obDone(d)&&sz)return{k:"N1",go:"OB",lb:"今日の観測",nw:!(d.ob.nd||0)&&!d.plays};
   if(G)return{k:"G",go:"sky",lb:"夜空を見る"};
   if(typeof nxY0==="function"&&nxY0(d))return{k:"Y0",go:"chsel",lb:"章をえらぶ",nw:1};
@@ -5655,7 +5663,7 @@ const validId=id=>!!(QBY[id]||ADVBY[id]||EVBY[id]);
 // RV1-2（D59）：「今日の復習」は「今日の観測」になった。todayIds・todayCount・todayItems は前の名前のまま残す（呼んでいる所が多いため）：
 //   todayCount＝今日の観測をまだ終えていなければ次の観測の問題数（終えた日・出す問題がない日は0。v71 の「今日の復習が0」と同じ所で使える）・todayItems＝次の観測の20問
 function todayIds(d){return obDone(d)?[]:obSet(d).map(it=>it.q.id)}
-function todayCount(d){return obDone(d)?0:obSize(d)}
+function todayCount(d){return obDone(d)?0:obSize(d)||(obNxCh(d)?1:0)}   // OB1（D67）：今の章を出し切っても、ほかの章に新しい問題があれば0にしない（v77 と同じ）
 function todayItems(d){return obSet(d)}
 
 /* ===== 共通 ===== */
@@ -5843,7 +5851,7 @@ function menu(){
     <span class="pinfo"><span class="hmlv1"><span class="rank">${r[1]}</span><span class="hmlvm">くわしく</span></span><span class="expbar"><i style="width:${L.rest/L.need*100}%"></i></span>
     <span class="stats">${kb||`次のレベルまで あと ${L.need-L.rest} EXP`}</span></span></button></div>
   ${koMenuHtml(d)||(typeof srMenuHtml==="function"?srMenuHtml(d):"")||guideIntroHtml(d)}
-  <button class="today ${obDone(d)?"done":""}" id="today">${!obDone(d)&&obSize(d)?`<div class="k">今日の観測</div>${obMarks(d)}<div class="s">5分くらい</div>`:`<div class="k">今日の観測　済み</div>${obMarks(d)}<div class="s">${obBoxSub(d)}</div>`}</button>${szNew?`<button class="chsz" id="chSz" data-ch="${szNew}"><b>🌟 ${chNo(szNew)}の星座が届いた！</b><small>★3にした問題が、${chSky(szNew)}に灯る。おして見に行こう</small></button>`:""}
+  <button class="today ${obDone(d)?"done":""}" id="today">${!obDone(d)&&(obSize(d)||obNxCh(d))?`<div class="k">今日の観測</div>${obMarks(d)}<div class="s">5分くらい</div>`:`<div class="k">今日の観測　済み</div>${obMarks(d)}<div class="s">${obBoxSub(d)}</div>`}</button>${szNew?`<button class="chsz" id="chSz" data-ch="${szNew}"><b>🌟 ${chNo(szNew)}の星座が届いた！</b><small>★3にした問題が、${chSky(szNew)}に灯る。おして見に行こう</small></button>`:""}
   ${wdUpMenuHtml(d)}
   ${grMenuHtml(d)}
   <div class="hmch"><div class="hmk">学ぶ章</div>
@@ -5857,7 +5865,7 @@ function menu(){
   </div>`;
   mbtnBind();
   const by=id=>document.getElementById(id),on=(id,f)=>{const b=by(id);if(b)b.onclick=f};
-  by("today").onclick=()=>obDone(d)&&!obSize(d)?honGate("OB",()=>{},1):obGo();   // RV1-2：今日の観測（10 の obGo）。SE1（D65 の2-1）：観測を終えて出せる問題がないときは、3段階の確認から関ヶ原へ（条件がそろわなければ何も起きない）
+  by("today").onclick=()=>obDone(d)&&!obSize(d)&&!obNxCh(d)?honGate("OB",()=>{},1):obGo();   // OB1（D67 の2-1 の3）：ほかの章に新しい問題があるときは関ヶ原でなく箱（obGo）   // RV1-2：今日の観測（10 の obGo）。SE1（D65 の2-1）：観測を終えて出せる問題がないときは、3段階の確認から関ヶ原へ（条件がそろわなければ何も起きない）
   on("toLv",lvView);on("toMore",moreView);on("toCh",chView);on("toSets",setsView);on("toWeak",weakView);on("toAdv",advView);on("toBoss",bossView);
   app.querySelectorAll(".hmtiles [data-boss]").forEach(x=>x.onclick=()=>bossIntro(x.dataset.boss));   // U36：ホームの挑戦状の枠（12 の bossIntro → 26 の kkChalIntro）
   on("toAdvLock",()=>popup(advLockHtml(load(),chCur())));
@@ -5999,9 +6007,10 @@ function zukan(){
 function chGo(ch){const d=load();if(ch!==chCur()&&typeof nxR==="function")nxR(d).y0=1;d.ch.cur=ch===chNew()?null:ch;save(d);menu();window.scrollTo(0,0)}   // RV1-3（D60 の3-1 の Y0）：章を変えたら、章をえらぶの案内は済み
 // RV1-3（D60 の4-2）：「今日の観測」の枠の右の小さな印2つ（左＝観測・右＝寄り道。終えた方が金色。夜空を見る・章をえらぶは数えない。数字は出さない）
 // SE1（D65 の2-4）：観測を終えたあとの枠の小さな字。次の1回の中身（obSet。日が来た問題が先に入る）で決める
-function obBoxSub(d){const s=obSet(d);if(!s.length)return "今日の分はおしまい";
-  const nNew=s.filter(it=>!obQ(d,it.q.id)).length,curNew=chQ(chCur()).filter(q=>!obQ(d,q.id)).length;
-  if(!curNew&&obNewQ(d).length)return "この章の問題に全部出会えた";
+function obBoxSub(d){const s=obSet(d),curNew=obNewQ(d).length;
+  if(!curNew&&obNxCh(d))return "この章の問題に全部出会えた";   // OB1（D67 の2-1 の4）：字は今のまま。出す問題がなくても（新しい問題は今の章だけになった）この字
+  if(!s.length)return "今日の分はおしまい";
+  const nNew=s.filter(it=>!obQ(d,it.q.id)).length;
   if(nNew&&curNew)return `新しい問題があるよ（この章 あと${curNew}問）`;
   return "★を上げられる問題があるよ"}
 // IN1（D66 の1-1）：印の下に小さな字「観測」「寄り道」（印は押せないまま。i の on は前の版と同じ＝確かめの道具が見る）
@@ -6523,7 +6532,17 @@ function szWaitHtml(d,before){
 /* ===== プレイ ===== */
 // RV1-2：今日の観測を始める（ホームの枠・チュートリアル・結果画面から）。obMain＝観測を終えた日に数える回（星をタップして1問だけ解くときなどは数えない）
 let obMainNext=false;
-function obGo(){const d=load(),it=GEN.OB(d);if(!it||!it.length)return menu();obMainNext=true;start("OB",it)}
+function obGo(){const d=load(),nc=obNxCh(d);if(nc)return obAsk(d,nc);obGo1()}   // OB1（D67 の2-1 の2）：今の章を出し切って、ほかの章に新しい問題があるときは、始める前に箱で聞く
+function obGo1(){const d=load(),it=GEN.OB(d);if(!it||!it.length)return menu();obMainNext=true;start("OB",it)}
+// OB1（D67 の2-1 の2。文は claude/部品/届け/OB1/文の一覧_案.md の1＝副塾長 2026-12-01 確定）：小さな箱（29 の mpAsk と同じ形。ボタンは縦。外をタップで閉じる）。
+//   ［〔次の章〕へ進む］今の章を変えて（06 の chGo と同じ記録の変え方）観測を始める・［章をえらぶ］章をえらぶの画面へ・［このまま観測（★を上げる問題だけ）］日が来た問題があるときだけ。章を変えずに始める
+function obAsk(d,nc){const due=obDueN(d)>0,el=document.createElement("div");el.className="dlg mpask obask";
+  el.innerHTML=`<div class="card"><b>${koChName(chCur())}の問題に、全部出会えたね！<br>${koChName(nc)}に進む？</b><div class="row"><button class="btn" data-a="go">${chNo(nc)}へ進む</button><button class="btn ghost" data-a="ch">章をえらぶ</button>${due?`<button class="btn ghost obstay" data-a="stay">このまま観測（★を上げる問題だけ）</button>`:""}</div></div>`;
+  document.body.appendChild(el);
+  el.onclick=e=>{const a=e.target.closest("[data-a]");if(!a){if(e.target===el)el.remove();return}el.remove();const k=a.dataset.a;
+    if(k==="go"){obChTo(nc);obGo1()}else if(k==="ch")chView();else obGo1()};
+  return el}
+function obChTo(ch){const d=load();if(ch!==chCur()&&typeof nxR==="function")nxR(d).y0=1;d.ch.cur=ch===chNew()?null:ch;save(d)}
 function start(mode,items){
   if(mode==="R")mode="OB";   // RV1-2：今日の復習は今日の観測になった
   if(!items||!items.length)return;
@@ -8819,6 +8838,7 @@ function guideMixDone(d){return obNext(d).k==="N5"}
 function guideNext(d){
   const f=HK.guide?HK.guide(d):null;if(f===false)return null;
   const x=obNext(d);if(!x.go||f!==true&&!nxBadge(d))return null;
+  if(x.go==="OB"&&obDone(d))return null;   // OB1（D67 の2-2 の1）：今日の観測を終えた日は、今日の観測の枠に「次はここ」を付けない（マスター版の「いつも出す」でも）。結果画面の帯は 11 のまま
   const g=nxGoTxt(d,x),sel=x.go==="OB"?"#today":x.go==="sky"?"#toMap":x.go==="chsel"?"#toCh":null;
   return{sel,t:g?g[1]:"",x};
 }
@@ -11150,7 +11170,7 @@ function nxBadge(d){const T=obT(d);if(obDone(d)&&T.yd)return false;if((d.plays||
 function nxGoTxt(d,x,inc){
   if(x.k==="Y2"&&x.big)return [NX.Y2[0],NX_TXT(NX.Y2big,{名前:x.nm})];
   const k=x.k==="N0"?"N5":x.k,L=NX[k];if(!L)return null;
-  const c=(obNewQ(d)[0]||{}).ch||chCur();
+  const c=(obNewAll(d)[0]||{}).ch||chCur();   // OB1：〔章〕は今までどおり、次に出会える章（今の章を出し切ったら次の章。押すと箱で聞く）
   return [L[0],NX_TXT(nxPick(d,k,L[1],inc),{名前:x.nm,章:koChName(c)})]}
 // プレイを終えたら（11 の finish から。やめたときは呼ばない）：行き先ごとの最後にした日・種類・その日の寄り道
 function nxDone(d){if(!st)return;const x=nxR(d),td=obDay(),T=obT(d);let key=null,k=null;
@@ -11198,10 +11218,10 @@ function nxResKo(d,why){
   const g=nxGoTxt(d,nx.go?nx:{k:"N5"},1);
   return [a[0],a[1]+(g?g[1]:"")]}
 // 状態の一言（5。ホームの知らせ。M・R は起きたとき、P・W は使い始めて CFG.ob.ps 日から、合わせて CFG.ob.ps 日に1回まで）
-function nxState(d){const x=nxR(d),s=x.st,td=obDay(),cur=chCur(),nq=obNewQ(d);
+function nxState(d){const x=nxR(d),s=x.st,td=obDay(),cur=chCur(),nq=obNewAll(d);   // OB1：nq は全部の章（obNewQ は今の章だけになった）
   const q=chQ(cur);
   if(!nq.length&&chList().length&&!s.m.all){s.m.all=1;s.m[cur]=1;return ["joy","届いた章の問題に、全部出会えたね！ これからは★を育てたり、上級編や試験官に挑戦したりしよう。"]}
-  if(q.length&&!s.m[cur]&&q.every(z=>obQ(d,z.id))&&nq.length){s.m[cur]=1;return ["joy",`${koChName(cur)}の問題に、全部出会えたね！ ［章をえらぶ］で好きな章に変えられるし、このまま観測を続けると${koChName(nq[0].ch)}の問題が出てくるよ。`,["chsel","章をえらぶ"]]}   // SE1（D65 の2-4 の1）
+  if(q.length&&!s.m[cur]&&q.every(z=>obQ(d,z.id))&&nq.length){s.m[cur]=1;return ["joy",`${koChName(cur)}の問題に、全部出会えたね！ 次の章へは、今日の観測か［章をえらぶ］から進めるよ。`,["chsel","章をえらぶ"]]}   // SE1（D65 の2-4 の1）。OB1（D67 の2-1 の5）：「続けると次の章の問題が出てくる」と言わない文に
   if(!s.r){const r=nxRain(d)[0];if(r){s.r=1;return ["surprise",`${r.c.name}は、あと${r.n}日で虹がかかりそうだよ。その日の観測を、お楽しみに。`]}}
   const sw=d.ob&&d.ob.sw!=null?d.ob.sw:td;
   if(td-sw<CFG.ob.ps||s.pw!=null&&td-s.pw<CFG.ob.ps)return null;
@@ -11219,7 +11239,7 @@ function nxWk(d){const td=obDay(),D=(d.ob.hs||[]).filter(h=>h[2]&&h[0]>td-CFG.ob
   let gaps=0;for(let i=1;i<D.length;i++)if(D[i]-D[i-1]-1>=CFG.ob.wg)gaps++;
   return gaps>=CFG.ob.wc&&td-D[D.length-2]-1>=CFG.ob.wg}
 // ペース（P）：届いた章のまだ出会っていない問題 ÷ 最近 CFG.ob.ps 日の1日あたりの新しい問題
-function nxPace(d){const td=obDay(),rem=obNewQ(d).length;if(!rem)return null;
+function nxPace(d){const td=obDay(),rem=obNewAll(d).length;   // OB1：届いた章の全部if(!rem)return null;
   const nn=(d.ob.hs||[]).filter(h=>h[0]>td-CFG.ob.ps&&h[0]<td).reduce((t,h)=>t+h[1],0)+(obT(d).nn||0);
   if(!nn)return obDueN(d)<=CFG.ob.pd?["normal","そろそろ新しい問題にも進みたいね。余裕のある日に、もう1回観測してみよう！"]:null;
   const days=rem/(nn/CFG.ob.ps),w=Math.max(1,Math.ceil(days/7));
