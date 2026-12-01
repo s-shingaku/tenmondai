@@ -243,9 +243,13 @@ header h1 small{display:block;font-size:11px;color:var(--sub);font-weight:500}
 .btn:disabled{opacity:.55;cursor:default}
 .nxnew{position:absolute;top:-9px;right:-4px;background:#d94a4a;color:#fff;font-size:10.5px;font-style:normal;font-weight:700;line-height:1.5;padding:0 7px;border-radius:9px;border:1.5px solid #fff}
 /* RV1-3（D60 の4-2）：ホームの「今日の観測」の枠の右の小さな印2つ（左＝観測・右＝寄り道。終えた方が金色） */
-.obmk{display:inline-flex;gap:5px;align-items:center;justify-self:end;align-self:center}
-.obmk i{display:block;width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor;opacity:.55}
-.obmk i.on{background:#e8b923;border-color:#b8860b;opacity:1}
+/* IN1（D66 の1-1）：印の下に小さな字「観測」「寄り道」。金色になった方の字は太く */
+.obmk{display:inline-flex;gap:6px;align-items:flex-start;justify-self:end;align-self:center}
+.obm{display:flex;flex-direction:column;align-items:center;gap:2px}
+.obm i{display:block;width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor;opacity:.55}
+.obm i.on{background:#e8b923;border-color:#b8860b;opacity:1}
+.obm b{font-size:10px;font-weight:500;line-height:1;letter-spacing:0;white-space:nowrap;opacity:.8}
+.obm.on b{font-weight:700;opacity:1}
 /* RV1-3（D60 の3）：次の一手の行のボタン（ホームの「次はここ」で、行き先のボタンがホームにないとき） */
 .gline .nxgo{display:block;width:100%;margin-top:6px;position:relative;font-size:15px;padding:9px}
 /* RV1-3（D60 の4-3）：今日の観測の金の問題の札 */
@@ -1860,7 +1864,8 @@ body.hmhome:has(.mgear) .wrap{padding-top:24px}   /* マスター版だけ：⚙
 .home .today .k{font-size:13px}
 .home .today .n{font-size:24px;text-align:right}
 .home .today .n small{font-size:14px}
-.home .today .s{grid-column:1/-1;font-size:11px}
+.home .today .s{grid-column:1;font-size:11px}
+.home .today .obmk{grid-column:2;grid-row:1/span 2}   /* IN1：印と字は右に2段ぶん（枠の高さを変えない） */
 .home .today.done{box-shadow:none}
 .home .today.done .n{font-size:16px}
 .home .chsz{padding:8px 14px;border-radius:14px;box-shadow:0 2px 0 #0a1030}
@@ -5999,7 +6004,8 @@ function obBoxSub(d){const s=obSet(d);if(!s.length)return "今日の分はおし
   if(!curNew&&obNewQ(d).length)return "この章の問題に全部出会えた";
   if(nNew&&curNew)return `新しい問題があるよ（この章 あと${curNew}問）`;
   return "★を上げられる問題があるよ"}
-const obMarks=d=>{const T=obT(d);return `<span class="obmk" title="今日の観測・寄り道"><i class="${T.done?"on":""}"></i><i class="${T.yd?"on":""}"></i></span>`};
+// IN1（D66 の1-1）：印の下に小さな字「観測」「寄り道」（印は押せないまま。i の on は前の版と同じ＝確かめの道具が見る）
+const obMarks=d=>{const T=obT(d);return `<span class="obmk" title="今日の観測・寄り道"><span class="obm${T.done?" on":""}"><i class="${T.done?"on":""}"></i><b>観測</b></span><span class="obm${T.yd?" on":""}"><i class="${T.yd?"on":""}"></i><b>寄り道</b></span></span>`};
 // 「第○章が届いた！」：まだ見ていない届いた章があれば、メニューを開いたときに1回だけ出す（演出の箱。演出をへらすがオンなら1回目から飛ばせる）。
 // 第1章だけのときは出さない（見たことにするだけ）。出したら今の章を、いちばん新しい章にする。星座もいっしょに届いた章は、星座の知らせも見たことにする
 function chNews(d){
@@ -10754,6 +10760,7 @@ function koMenuHtml(d){
   if(!guideR(d).intro)return `<div class="gintro koin" id="gIntro"><button class="gx" id="gIntroX" aria-label="閉じる">×</button>${koHtml("normal","はじめまして。わたしは こよみ。天文方で修行中の見習いだよ。",{cls:"kocomp",id:"koComp",tap:1})}<ol><li>紙のプリントで覚えたことを、ここで確かめよう。</li><li>日をあけて、もう一度正解すると<b>★3</b>。夜空の星が光るよ。</li><li>毎日、まず「今日の観測」から。5分くらいで終わる。</li></ol></div>`;
   let n=re&&koLast?koLast.n:typeof kkMenuKo==="function"?kkMenuKo(d):null;   // KK1：年号時計（その時刻なら、ほかの知らせより先に、その1回だけ）
   if(n||(re&&koLast));else if(n=koUwNow(d)){}   // UW1（D38 の B）：今日の復習が0で、その日のうわさをまだ聞いていない日は、うわさから話す（羅針盤の①の前。年号時計のあと）
+  else if(n=imKoC(d)){}   // IN1（D66 の1-2）：初めて左が金色になった日の一言（1回だけ）。うわさのあと（観測の前の一言「今日の観測を終えたら、うわさ話をしてあげるね。」の約束を先に守る。C はうわさを聞いた次のホームで）
   else if(typeof lkK2==="function"&&(n=lkK2(d))){}   // SK1-5：雲が晴れた（K2。1回だけ）
   else if(typeof mgKo==="function"&&(n=mgKo(d))){}   // U10：星降る夜（その日の最初のメニュー。今日の復習の知らせより先）
   else if(typeof tsuHas==="function"&&tsuHas(d)&&!(d.tsu&&d.tsu.seen)&&koOnce(d,"tsu"))n=["joy","通史の並べかえに挑戦できるようになったよ。章をまたいで、出来事を年代の順に並べよう。"];
@@ -10811,7 +10818,7 @@ function koTale(d){
   const i=(k.tl||0)%a.length;k.tl=i+1;save(d);
   return ["normal",`<span class="kotl"><b>こよみの小話</b>${a[i]}</span>`];
 }
-function koSlot(d,i){return i===0?koAdvice(d):i===1||i===2?koTip(d):i===3?(koTale(d)||koTip(d)):koRumor(d)}
+function koSlot(d,i){return i===0?koAdvice(d):i===1||i===2?koUse(d,i===1):i===3?(koTale(d)||koTip(d)):koRumor(d)}
 function koTap(c){
   const d=load();let i=koCi+1;if(i>4)i=0;let r=koSlot(d,i);if(!r){i=0;r=koSlot(d,0)}koCi=i;
   const keep=c.classList.contains("komenu")?"komenu kocomp":"kocomp";
@@ -11154,7 +11161,8 @@ function nxDone(d){if(!st)return;const x=nxR(d),td=obDay(),T=obT(d);let key=null
   else if(st.mode==="JIN"){key="JIN";k="Y4b"}
   else if(typeof nenOf==="function"&&nenOf(st.mode)){key="NEN";k="Y5"}
   if(key){x.yl[key]=td;x.yk[k]=1}
-  if(st.mode!=="OB")T.yd=key||st.mode}   // その日の寄り道（ホームの右の印）：観測でないプレイを1つ終えたら
+  if(st.mode!=="OB")T.yd=key||st.mode;
+  if(typeof imChk==="function")imChk(d)}   // IN1（D66 の2-1）：2つとも金色になった日   // その日の寄り道（ホームの右の印）：観測でないプレイを1つ終えたら
 // 行き先へ行く（go は 04 の obNext の go）。ほかの章の画面は、描くあいだだけ章を渡す（今の章は変えない＝02 の chWith）
 function obGoTo(go,nx){
   if(nx&&nx.k==="Y0"){const d=load();nxR(d).y0=1;save(d)}
@@ -11221,6 +11229,27 @@ function nxPace(d){const td=obDay(),rem=obNewQ(d).length;if(!rem)return null;
 const NX_F1="見て！ 初めての星座が完成したよ！ 日をあけて思い出せた星が、全部つながったんだ。";
 function nxF1(d,F){if(nxR(d).f1||d.fxSeen&&d.fxSeen.szdone)return null;const f=(F||[]).find(f=>f.k==="szdone");if(!f)return null;
   nxR(d).f1=Date.now();const c=f.shkC?SZ.find(x=>x.key===f.shkC):null;return {ch:c?c.ch:chCur()}}
+
+/* ===== IN1：ホームの「今日の観測」の枠の2つの印の説明（D66＝相談64。claude/部品/届け/相談64/観測の枠の2つの印_決定.md。副塾長 2026-12-01 13:08「おすすめで」） =====
+   A 印の下の字は 06 の obMarks。C 初めて左が金色になった日のホームの知らせ（1回だけ）・ループの台詞（羅針盤の「使い方」の先頭。初めて2つとも金色になった日まで）。
+   寄り道にできるもの（nxCands の候補）が1つもない日は、C も台詞も出さない（C は出せる日まで持ち越す）。
+   記録 d.ko.im={c:C を言った時刻, b:初めて2つとも金色になった日〈obDay〉。前の版の記録で、もうそろった日があるとみなした子は -1}（足すだけ） */
+const IM_C="観測の印が金色になったね！ 上級編や試験官など、観測のほかにもう1つやると、右の印も金色になるよ。";
+const IM_L="『今日の観測』の右の2つの印は、左が観測、右が寄り道だよ。観測のあとに上級編や試験官などを1つすると、2つとも金色になるんだ。";
+function imR(d){const k=koR(d);if(!k.im){k.im={};
+    // 前の版（v76 まで）の記録（**Claude判断**）：前の日の寄り道は記録に残っていないので、寄り道の種類を1つでもした（d.ko.nx.yk）・観測を終えた日がある子は、もう2つそろった日があるとみなす
+    if(d.plays&&(d.ob&&d.ob.nd||0)>=1&&Object.keys((k.nx&&k.nx.yk)||{}).length)k.im.b=-1;
+    save(d)}
+  return k.im}
+// 今日2つとも金色なら、その日を記録する（このあとは台詞も C も出さない）。記録を変えたら true
+function imChk(d){const m=imR(d);if(m.b!=null)return false;const T=obT(d);if(T.done&&T.yd){m.b=obDay();return true}return false}
+const imCan=d=>nxCands(d,0).length>0;
+// C（ホームの知らせ）：今日左が金色・右はまだ・寄り道にできるものがある・まだ言っていない
+function imKoC(d){if(imChk(d))save(d);const m=imR(d);if(m.c||m.b!=null)return null;const T=obT(d);if(!T.done||T.yd||!imCan(d))return null;m.c=Date.now();return ["joy",IM_C]}
+// ループの台詞（初めて2つとも金色になった日まで・寄り道にできるものがある日だけ）
+function imLoop(d){if(imChk(d))save(d);const m=imR(d);return m.b==null&&imCan(d)?["normal",IM_L]:null}
+// 羅針盤の「使い方」（②③）。first＝その先頭（②）：台詞を出せる日はそれ、ない日は今までどおり使い方の一言
+function koUse(d,first){return first&&imLoop(d)||koTip(d)}
 /* ===== 観測と記録の係しるべ（CH3、D17 の14・16。2026-11-18）：店とお金・観測の報告・記録の節目を、数と事実で報告する ===== */
 // 決まりは「claude/引き継ぎ/案内役と関ヶ原と記憶の灯.md」の D17 の14・16、せりふは「claude/案内キャラ/しるべ_せりふ_一覧_案.md」（副塾長が確定。文を変えるときは副塾長の確認）。
 // ・しるべは数と事実の報告だけ（うながさない。未回収はこよみ＝D17 の15）。どのせりふも1回きり（五角形だけ節目ごと）。メニューで話すのは1日1回まで。
@@ -14339,7 +14368,7 @@ function hsN(d){const h=hsUpd(d),O=CFG.hs.ob;
 //   文と表情は HS_T（T1〜T20）のまま＝今の段の一言。完成のあとは T20 → N4。段が進んだ日の最初の T と光る演出は、今までどおり hsKo・hsTap の h.nt で先に言う
 function hsT(d){const h=hsUpd(d),t=HS_T[h.ob-1];if(!t)return null;if(h.nt){h.nt=0;save(d)}return [t[0],t[1]]}
 const hsSlot0=koSlot,hsTap0=koTap;
-koSlot=function(d,i){if(!hsOn())return hsSlot0(d,i);return i===0?koAdvice(d):i===1?hsT(d):i===2?hsN(d):i===3||i===4?koTip(d):i===5?(koTale(d)||koTip(d)):koRumor(d)};
+koSlot=function(d,i){if(!hsOn())return hsSlot0(d,i);return i===0?koAdvice(d):i===1?hsT(d):i===2?hsN(d):i===3||i===4?koUse(d,i===3):i===5?(koTale(d)||koTip(d)):koRumor(d)};
 koTap=function(c){if(!hsOn())return hsTap0(c);
   const d=load();let i=koCi+1;if(i>6)i=0;let r=koSlot(d,i);if(!r){i=0;r=koSlot(d,0)}koCi=i;
   const keep=c.classList.contains("komenu")?"komenu kocomp":"kocomp";
