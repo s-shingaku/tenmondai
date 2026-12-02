@@ -2597,6 +2597,77 @@ header .nenbadge.glow .nenmark{animation:nenGlow 1.6s ease-out 1}
 .nenfx .nentale{text-align:left;margin-top:10px}
 .nenres .s{font-size:12px}
 .score:has(.nentaM) .msg+.time{display:none}   /* タイムアタックの結果は、上の「タイム ○秒」だけにする */
+/* ===== NK1（相談78）：段ごとの空（問題の画面と結果画面）・虹の挑戦の4段の板の色。43_nen.js の nenSkySync が html に nensky・nsk0〜4・nskd・nsr・nsr0〜3 を付ける ===== */
+html.nensky body{background:transparent!important}
+html.nensky body::before,html.nensky body::after{display:none!important}
+.nenskyl{position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;transition:opacity .3s linear}
+.nenskyl svg{width:100%;height:100%;display:block}
+/* 暗い空（中級から）の上に出る字（板の外）を明るく */
+html.nskd .bar>span,html.nskd .quit,html.nskd .tsec,html.nskd .combo,html.nskd .wrap>p,html.nskd .wrap>div:not(#app),html.nskd header,html.nskd header *{color:#f3ead2!important}
+html.nskd .prog{background:rgba(255,255,255,.25)!important}
+html.nensky .bar{background:rgba(10,18,48,.55)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html.nensky.nsk0 .bar{background:rgba(255,255,255,.6)!important}
+html.nskd .tbar{background:rgba(255,255,255,.22)!important}
+html.nensky.nsk1 .wrap>p,html.nensky.nsk1 .wrap>div:not(#app){color:#5a3a20!important}
+/* 虹の挑戦：30問ごとの板の色（色だけ。位置と大きさは変えない） */
+html.nsr0 .card{border-color:#2f6fae;box-shadow:0 4px 0 #2f6fae}
+html.nsr0 .tkd{border-color:#1f4f86;color:#12355e;box-shadow:0 3px 0 #1f4f86}
+html.nsr0 .tlb{border-color:#1f4f86;color:#12355e}
+html.nsr0 .tlans{border-color:#8fbbe5;background:#f4f9ff}
+html.nsr1 .card{--ink:#5a2a10;background:#fff4e6;color:#5a2a10;border-color:#c46a2e;box-shadow:0 4px 0 #c46a2e}
+html.nsr1 .tkd{background:#fffaf2;border-color:#a14e1c;color:#5a2a10;box-shadow:0 3px 0 #a14e1c}
+html.nsr1 .tkd:active,html.nsr1 .tkd.hit{background:#ffe2c4}
+html.nsr1 .tlb{background:#fffaf2;border-color:#a14e1c;color:#5a2a10}
+html.nsr1 .tlans{border-color:#e0a27a;background:#fffaf2}
+html.nsr1 .lead{color:#7a4a2a}
+html.nsr2 .card{--ink:#eef1ff;background:#17204a;color:#eef1ff;border-color:#8fa3e0;box-shadow:0 4px 0 #0b1236}
+html.nsr2 .card .lead,html.nsr2 .card .ph{color:#c3cbec}
+html.nsr2 .card .q{color:#fff}
+html.nsr2 .tkd{background:#25306a;border-color:#8fa3e0;color:#fff;box-shadow:0 3px 0 #0b1236}
+html.nsr2 .tkd:active,html.nsr2 .tkd.hit{background:#3a4790}
+html.nsr2 .tlb{background:#25306a;border-color:#8fa3e0;color:#eef1ff}
+html.nsr2 .tlans{background:#10173a;border-color:#5f72b8;color:#fff}
+html.nsr2 .nn.tln{background:#eef1ff;color:#17204a}
+html.nsr2 .st .off{color:#56619a}
+html.nsr3 .card{--ink:#fff3cf;background:#140f36;color:#fff3cf;border-color:#c9a24a;box-shadow:0 0 0 1px #c9a24a,0 0 22px rgba(201,162,74,.4)}
+html.nsr3 .card .lead,html.nsr3 .card .ph{color:#d8cca0}
+html.nsr3 .card .q{color:#fff8e0}
+html.nsr3 .tkd{background:#1e1850;border-color:#c9a24a;color:#ffd34d;box-shadow:0 3px 0 #6e561c}
+html.nsr3 .tkd:active,html.nsr3 .tkd.hit{background:#30276e}
+html.nsr3 .tlb{background:#1e1850;border-color:#c9a24a;color:#ffe39a}
+html.nsr3 .tlans{background:#0e0a28;border-color:#8a7330;color:#ffe9a6}
+html.nsr3 .nn.tln{background:#ffd34d;color:#140f36}
+html.nsr3 .st .off{color:#5a4f8a}
+html.nsr1 .tlc{background:#fffaf2}
+html.nsr2 .tlc{background:#25306a;color:#fff;border-color:#8fa3e0}
+html.nsr3 .tlc{background:#1e1850;color:#ffd34d;border-color:#c9a24a}
+html.nsr2 .tlans.ok .tlc,html.nsr3 .tlans.ok .tlc{border-color:#5fd39a;color:#7ff0b8}
+html.nsr2 .card .btn{background:#eef1ff;color:#17204a;border-color:#eef1ff}
+html.nsr3 .card .btn{background:#ffd34d;color:#140f36;border-color:#ffd34d}
+html.nsr1 .wrap>p,html.nsr1 .wrap>div:not(#app){color:#5a3a20!important}
+html.nsr .nenskyl{transition:opacity .3s linear}
+/* NK1：4段とも字と地のコントラスト 4.5:1 以上（tools/nk1/contrast.js で測った）。押せないとき・正解と不正解・「ここに数字が入る」 */
+html.nsr .nenpad .tkd:disabled,html.nsr .nenpad .tlb:disabled,html.nsr .card .btn:disabled{opacity:1;box-shadow:none}
+html.nsr0 .nenpad .tkd:disabled,html.nsr0 .nenpad .tlb:disabled{color:#566a80;border-color:#b8c8da}
+html.nsr1 .nenpad .tkd:disabled,html.nsr1 .nenpad .tlb:disabled{color:#8a5a3a;border-color:#e3c4a8}
+html.nsr2 .nenpad .tkd:disabled,html.nsr2 .nenpad .tlb:disabled{color:#9aa6d6;border-color:#4a5690}
+html.nsr3 .nenpad .tkd:disabled,html.nsr3 .nenpad .tlb:disabled{color:#b8a36a;border-color:#5e4f2a}
+html.nsr0 .card .btn:disabled{background:#dfe7f0;color:#3e5266;border-color:#dfe7f0}
+html.nsr1 .card .btn:disabled{background:#f1dfcc;color:#6a3a1a;border-color:#f1dfcc}
+html.nsr2 .card .btn:disabled{background:#3a4578;color:#c9d0f0;border-color:#3a4578}
+html.nsr3 .card .btn:disabled{background:#3a3266;color:#e0cf95;border-color:#3a3266}
+html.nsr0 .tlans .ph{color:#566a80}
+html.nsr1 .tlans .ph{color:#8a5a3a}
+html.nsr0 .tlans.ok,html.nsr1 .tlans.ok{border-color:var(--ok);background:var(--okbg)}
+html.nsr0 .tlans.ng,html.nsr1 .tlans.ng{border-color:var(--ng);background:var(--ngbg)}
+html.nsr2 .tlans.ok,html.nsr3 .tlans.ok{border-color:#5fd39a;background:#0f2f26}
+html.nsr2 .tlans.ng,html.nsr3 .tlans.ng{border-color:#ff8a8a;background:#3a1420}
+html.nsr2 .tlans.ok::after,html.nsr3 .tlans.ok::after{color:#7ff0b8}
+html.nsr2 .tlans.ng .tlc,html.nsr3 .tlans.ng .tlc{border-color:#ff8a8a;color:#ffa8a8}
+html.nsr2 .tlans.ng::after,html.nsr3 .tlans.ng::after{color:#ffa8a8}
+/* NK1：暗い空ではタイムアタックの「まちがい ○（＋○秒）」も明るく。名前が長くなったので、結果の大きな字は語の途中（「ク／リア」）で折らない */
+html.nskd .nentam{color:#f3ead2!important}
+.nenres .v{word-break:keep-all;overflow-wrap:anywhere}
 /* ===== 見出しの書体（NW1。build.py が fonts/ShipporiMinchoB1-ExtraBold.ttf から、見出しに出る字だけを抜き出して作る。手で直さない） ===== */
 /* 書体 Shippori Mincho B1（The Shippori Mincho Project Authors。https://github.com/google/fonts の ofl/shipporiminchob1）から、スポットライトの見出しに出る字だけを抜き出した版。
    この書体のライセンス（SIL Open Font License 1.1）の全文：
@@ -2951,6 +3022,38 @@ ruby.nwk rt,ruby.nwh rt{opacity:0;animation:inherit}
 .nwlow .n3stg .a,.nwlow .n3stg .n2flash,.n3ev3.nwlow .n3stg .b,.nwlow .n3gp{display:none}
 .nwlow .n3pillar{animation:n3pil .01s forwards!important}
 @media (max-height:700px){.n3ring{inset:-18px}.n3ev3 .nwlbl{font-size:13px;margin-top:8px}.n3who{font-size:14px}}
+/* ===== NK1（相談78）：暦の巻物 120 を開いた日の全画面。横長の額の中で紺の巻物が開き、120の金の点が古い順に光る（45_spot.js の NK1 の節） ===== */
+.nkS .nwsk{width:min(88vw,360px);height:min(46vw,176px)}
+.nkS .nwwnd,.nkS .nwstar,.nkS .nwglow,.nkS .nwshoot{display:none}
+.nkF{position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 50% 40%,#24346a,#141f45 60%,#0a1230);
+ box-shadow:0 0 0 8px #4a3220,0 0 0 10px #c9a24a,0 0 0 14px #2a1c10,0 0 40px 18px rgba(0,0,0,.6);opacity:0;animation:nkIn .4s .1s ease-out forwards}
+@keyframes nkIn{to{opacity:1}}
+.nkP{position:absolute;left:18px;right:18px;top:16px;bottom:16px;border-radius:3px;overflow:hidden;
+ background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.12)),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),#1b2552;
+ box-shadow:inset 0 0 0 1px rgba(201,162,74,.75),inset 0 0 0 4px #1b2552,inset 0 0 0 5px rgba(201,162,74,.45),0 3px 10px rgba(0,0,0,.5);
+ clip-path:inset(0 100% 0 0);animation:nkUn .9s .35s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes nkUn{to{clip-path:inset(0 0 0 0)}}
+.nkrod{position:absolute;top:8px;bottom:8px;width:12px;border-radius:6px;background:linear-gradient(90deg,#3a2414,#8a5a2c 45%,#4a2e16);
+ box-shadow:0 0 0 1px #2a1c10;opacity:0;animation:nkIn .3s .1s forwards}
+.nkrod::before,.nkrod::after{content:"";position:absolute;left:-2px;right:-2px;height:7px;border-radius:3px;background:linear-gradient(#ffe39a,#c9a24a)}
+.nkrod::before{top:-5px}.nkrod::after{bottom:-5px}
+.nkrod.l{left:10px}
+.nkrod.r{left:10px;animation:nkIn .3s .1s forwards,nkRoll .9s .35s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes nkRoll{to{left:calc(100% - 22px)}}
+.nkrows{position:absolute;inset:12px 14px 12px 12px;display:flex;flex-direction:column;justify-content:space-around}
+.nkrow{position:relative;display:flex;align-items:center;gap:6px;height:14px}
+.nkrow b{width:14px;flex:none;font:700 11px/1 "Hiragino Mincho ProN","Yu Mincho",serif;color:#c9a24a;text-align:center}
+.nkrow b.e{visibility:hidden}
+.nkln{position:relative;flex:1;height:100%}
+.nkln::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(201,162,74,.35)}
+.nkd{position:absolute;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#3a4677;
+ animation:nkLit .45s calc(1.25s + var(--i) * 11ms) ease-out forwards}
+@keyframes nkLit{0%{background:#3a4677}40%{background:#fff6d0;box-shadow:0 0 8px 3px rgba(255,230,150,.95);transform:scale(1.8)}100%{background:#ffd34d;box-shadow:0 0 4px 1px rgba(255,211,77,.7);transform:scale(1)}}
+.nkshine{position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,236,170,.5),transparent);opacity:0;animation:nkSh 1s 2.65s ease-in-out forwards}
+@keyframes nkSh{0%{opacity:1;left:-40%}100%{opacity:0;left:110%}}
+.nwall .nkF,.nwall .nkP,.nwall .nkrod,.nwall .nkd{animation-delay:0s!important;animation-duration:.01s!important}
+.nwall .nkshine{display:none}
+@media (max-height:700px){.nkS .nwsk{height:min(40vw,150px)}.nkrow{height:11px}}
 /* ===== EQ1 スキルを自分で付ける案内（相談72）：46_soubi.js の幕・光る輪・こよみの吹き出し ===== */
 .eqg{position:fixed;inset:0;z-index:70;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .eqgring{position:fixed;border-radius:14px;border:3px solid #ffd36a;pointer-events:none;box-shadow:0 0 0 200vmax rgba(4,8,24,.66);animation:eqgpulse 1.4s ease-in-out infinite}
@@ -2960,6 +3063,22 @@ ruby.nwk rt,ruby.nwh rt{opacity:0;animation:inherit}
 .eqgko .ko{margin:0}
 .eqgnr .eqgko .ko{box-shadow:0 4px 16px rgba(0,0,0,.22)}
 .eqgko .kotap{display:table;margin:6px 0 0 auto;font-size:12px;padding:2px 10px;border-radius:10px;background:rgba(20,28,60,.82);color:#f3ead2}
+/* ===== JC2 どの画面にもキャラが常駐（CH8）：47_jochu.js のいつもの一言と、箱の中の絵だけ ===== */
+.ko.jcs,.sr.jcs,.fm.jcs{margin:0 0 8px}
+.sr.jcs .srb,.fm.jcs .fmb{margin-bottom:12px}
+/* 箱の中（くわしく・その他・ひみつの手帳・品物の箱）：絵を小さく（高さ 56px） */
+.jcs.jcsbox{margin:6px 0 8px}
+.jcs.jcsbox .koimg,.jcs.jcsbox .srimg,.jcs.jcsbox .fmimg{height:56px}
+.jcs.jcsbox .srf,.jcs.jcsbox .fmf{width:40px}
+.jcs.jcsbox .kob,.jcs.jcsbox .srb,.jcs.jcsbox .fmb{font-size:13px;margin-bottom:6px}
+.jcs.jcsbox .srn,.jcs.jcsbox .fmn{font-size:10px}
+/* 九州（夜空の上） */
+.szwrap.kyu>.sr.jcs{margin:0 0 10px}
+/* 結果画面の R1・R2 */
+.jcres{margin:10px 0 4px}
+/* 絵だけ（関ヶ原の3段階の確認・観測の箱）：文の左にこよみ（<b> の ::before。箱の子の並びは変えない） */
+.card>b[data-jcface]{display:flex;align-items:center;gap:10px;text-align:left}
+.card>b[data-jcface]::before{content:"";flex:0 0 46px;height:64px;background:var(--jcimg) center/contain no-repeat}
 /* ===== ふりがな（UI3、P8・T11）：44_furi.js が付ける ruby.fu と、星祭りの棚の品の名前 ===== */
 ruby.fu rt,.treit b rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
 ruby.fu{ruby-position:over}
@@ -11768,7 +11887,7 @@ const NX={
  Y3:["joy",["次は上級編で、まぎらわしい文を見分けてみよう！","上級編に挑戦して、★を青くしてみよう！","正しい文とまちがいの文、上級編で見分けられるかな？","上級編で、ひっかけの文を見ぬく力をためしてみよう！"]],
  Y4b:["joy",["入試の陣で、本番のつもりで腕だめししよう。","届いた章ぜんぶから出る入試の陣で、今の力を試してみよう！","入試の陣で、時間内にどこまで答えられるか挑戦しよう！","本番みたいな入試の陣、今日の仕上げにどうかな？"]],
  Y4a:["joy",["通史の並べかえで、章をまたいで年代の順に並べてみよう。","通史の並べかえで、時代をこえて出来事をつなげてみよう！","どの出来事が先だったか、通史の並べかえで確かめよう。","歴史の流れをつかむなら、通史の並べかえがぴったりだよ。"]],
- Y5:["joy",["次は『年号120』で、大事なできごとの年を確かめよう！","『年号120』で、いくつ正確に答えられるか試してみよう！","『年号120』で、できごとの年をテンポよく思い出そう。","今日は『年号120』で、年を覚える力をみがこう！"]],
+ Y5:["joy",["次は『暦の巻物 120』で、大事なできごとの年を確かめよう！","『暦の巻物 120』で、いくつ正確に答えられるか試してみよう！","『暦の巻物 120』で、できごとの年をテンポよく思い出そう。","今日は『暦の巻物 120』で、年を覚える力をみがこう！"]],
  N2:["cheer",["★を上げられる問題がまだ残っているから、続けて観測しよう。","今日★を上げられる問題が、まだほかにも待っているよ。","今日育てられる星がまだあるよ、続けて観測しよう！","まだ★を上げられる問題があるから、もう1回観測しよう！"]],
  N4:["joy",["〔章〕には新しい問題がまだあるから、もう1回観測してみよう！","〔章〕の続きが待っているよ、もう1回観測してみよう。","時間があるなら、もう1回観測して〔章〕を進めよう！","もう1回観測すると、〔章〕の新しい問題が出てくるよ。"]],
  N5:["normal",["今日はここまでにしよう、続きはまた明日ね！","今日はもう十分がんばったよ、星たちは明日も待ってるからね。","今日の分はこれでおしまい、あとはゆっくり休んでね。","今日もよくがんばったね、続きは明日の楽しみにとっておこう。","今日はばっちりやりきったよ、また明日ここに来てね！"]],
@@ -11790,7 +11909,7 @@ function nxCands(d,tdOnly){const x=nxR(d),td=obDay(),cur=chCur(),L=[];let o=0;
   chList().forEach(ch=>{if(opened(d,advId(ch))&&advReady(ch)&&chAdv(ch).some(a=>!obQ(d,a.id)||obDue(d,a.id)))add("Y3","A:"+ch,ch,"adv:"+ch,`上級編（${chOf(ch).name}）へ`)});
   if(typeof tsuHas==="function"&&tsuHas(d)&&tsuChs().length>1)add("Y4a","TSU",null,"tsu","通史の並べかえへ");
   if(typeof jinHas==="function"&&jinHas(d))add("Y4b","JIN",null,"jin","入試の陣へ");
-  if(typeof nenOn==="function"&&nenOn()&&chList().includes("H7")&&(typeof nenUnl!=="function"||nenUnl(d)))add("Y5","NEN",null,"nen","年号120へ");   // SE1（D65 の2-5 の2）：挑戦できるまでは出さない
+  if(typeof nenOn==="function"&&nenOn()&&chList().includes("H7")&&(typeof nenUnl!=="function"||nenUnl(d)))add("Y5","NEN",null,"nen","暦の巻物 120へ");   // SE1（D65 の2-5 の2）：挑戦できるまでは出さない
   const g=c=>(c.ch&&c.ch!==cur?2:0)+(c.nw?0:1);
   return L.sort((a,b)=>g(a)-g(b)||(a.nw?0:x.yl[a.key])-(b.nw?0:x.yl[b.key])||a.o-b.o)}
 // 今挑戦できる種類（K7。今日したかは見ない）
@@ -11828,7 +11947,7 @@ function obGoTo(go,nx){
   if(a==="sz"){const d=load();return chHas(b,"sz")?skyView(szFirst(d,b)):chView()}
   if(a==="tsu")return hmSub("通史の並べかえ",tsuMenuHtml(load()),mbtnBind);
   if(a==="jin")return hmSub("入試の陣",jinMenuHtml(load()),mbtnBind);
-  if(a==="nen"&&typeof nenCardHtml==="function")return hmSub("年号120",nenCardHtml(load()),()=>app.querySelectorAll(".nencard [data-nen]").forEach(x=>x.onclick=()=>{if(!x.disabled)nenGo(x.dataset.nen)}));
+  if(a==="nen"&&typeof nenCardHtml==="function")return hmSub("暦の巻物 120",nenCardHtml(load()),()=>app.querySelectorAll(".nencard [data-nen]").forEach(x=>x.onclick=()=>{if(!x.disabled)nenGo(x.dataset.nen)}));
   menu()}
 function nxAdvView(ch){const d=load();
   hmSub("上級編",chWith(ch,()=>advCardHtml(d,ch)),()=>app.querySelectorAll(".mbtn[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;honGate(k,()=>wdAsk(k,()=>chWith(ch,()=>start(k,GEN[k](load())))))}))}
@@ -15511,7 +15630,9 @@ const NEN_R=[
 ["③-19", 1973, "石油ショック", "アラブから、行く波来る波石油ショック", "中東の戦争で石油の値段が大きく上がり、高度経済成長が終わった。", ""],
 ["③-20", 1978, "日中平和友好条約", "ビッグなパンダ、日中平和", "1972年の日中共同声明をうけて結ばれた。", ""]
 ];
-if(!CFG.nen)CFG.nen={gold:4,niji:300,pen:5,taN:20,miss:[3,3,2,1],auto:1,per:25,ob:7};   // SE1（D65 の2-5）：ob＝挑戦できるようになる「今日の観測を終えた日」の数（仮）   // U47：虹の挑戦 270→300 秒（副塾長 11:40。タイムアタックの虹の線も 45→50 秒）
+if(!CFG.nen)CFG.nen={gold:4,niji:330,pen:5,taN:20,miss:[3,3,2,1],auto:1,per:25,ob:7};   // SE1（D65 の2-5）：ob＝挑戦できるようになる「今日の観測を終えた日」の数（仮）   // U47：虹の挑戦 270→300 秒（副塾長 11:40。タイムアタックの虹の線も 45→50 秒）   // NK1（相談78 の5）：300→330 秒＝5分30秒（副塾長 2026-12-02 22:49。タイムアタックの虹の線も 50→55 秒）
+const NEN_NM="暦の巻物 120";   // NK1（相談78 の1）：生徒が見る名前（称号の名前・記録のキー d.nen・モードの名前 "NEN:…"・部品の名前・CFG.nen のキーは「年号」のまま）
+const nenNmH=()=>window.__furiOff||typeof furiRun!=="function"?NEN_NM:`<ruby class="fu">暦<rt>こよみ</rt></ruby>の巻物 120`;   // NK1：44 がふりがなを付けない所（class が nen で始まる枠の中）では、ここで「暦（こよみ）」を付ける
 const NEN_ST=["初級","中級","上級","超級"];
 const NEN_TT={dou:["年号の暦生","れきしょう"],gin:["年号の暦博士","れきはかせ"],kin:["年号の天文博士","てんもんはかせ"],niji:["年号の陰陽頭","おんようのかみ"]};
 const NEN_TK=["dou","gin","kin","niji"];
@@ -15579,8 +15700,8 @@ function nenItems(m,d){const o=nenOf(m);let L;
   return L.map(q=>({k:"s1",q,tile:true,ntile:true,nen:true}))}
 const NEN_MODES=[];
 if(nenOn()){for(let s=0;s<3;s++)for(let r=0;r<5;r++)NEN_MODES.push(nenMode(s,r));NEN_MODES.push("NEN:S","NEN:TA","NEN:NIJI");
-  NEN_MODES.forEach(m=>{const o=nenOf(m);GEN[m]=d=>{if(o.sp)MNAME[m]="年号120 超級 "+(nenSpK(d||load())+1)+"回目";return nenItems(m,d)};
-    MNAME[m]=o.ta?"年号120 タイムアタック":o.niji?"年号120 虹の挑戦":o.sp?"年号120 超級":"年号120 "+NEN_ST[o.s]+" "+NEN_G[o.s][o.r][0]})}
+  NEN_MODES.forEach(m=>{const o=nenOf(m);GEN[m]=d=>{if(o.sp)MNAME[m]=NEN_NM+" 超級 "+(nenSpK(d||load())+1)+"回目";return nenItems(m,d)};
+    MNAME[m]=o.ta?NEN_NM+" タイムアタック":o.niji?NEN_NM+" 虹の挑戦":o.sp?NEN_NM+" 超級":NEN_NM+" "+NEN_ST[o.s]+" "+NEN_G[o.s][o.r][0]})}
 const nenCur=()=>st&&nenOf(st.mode);
 let nenStarting=null;   // start の中（twinSep・tilePick）で、年号120 の回かを見る
 {const _s=start;start=function(mode,items){const o=nenOf(mode);if(!o)return _s.apply(this,arguments);
@@ -15616,7 +15737,7 @@ const nenForget=d=>NEN.filter(q=>q.nenOnly&&!d.wrong.includes(q.id)&&isForget(d,
 {const _f=GEN.FORGET;GEN.FORGET=function(d){const t=nenForget(d);const a=_f.apply(this,arguments);if(!t.length)return a;return shuffle([...a,...t]).slice(0,CFG.todayMax)}}
 /* --- 問題の画面：札と数字のパネル（電卓の並び） --- */
 const NEN_PAD=[7,8,9,4,5,6,1,2,3];
-function nenHtml(it,d){const q=it.q,o=nenCur(),tag=o?MNAME[st.mode]:"年号120";
+function nenHtml(it,d){const q=it.q,o=nenCur(),tag=o?MNAME[st.mode]:NEN_NM;
   const head=`<div class="tag">${tag}<span class="nn tln">数字で答える</span></div>${o&&o.ta?"":stars(d,q.id)}<p class="lead" style="margin-bottom:4px">この出来事は何年？${o&&nenFast(o)?`（最後の数字を入れたら判定）`:""}</p><div class="q nenq">${q.q.replace(/（/,"<small>（").replace(/）$/,"）</small>")}</div>`;
   const body=`<div class="tkyrow"><div class="tlans tkyans" id="tlans"></div><span class="tkynen">年</span></div>
   <div class="nenpad">${NEN_PAD.map(n=>`<button class="tkd" data-n="${n}">${n}</button>`).join("")}<button class="tlb nenbk" id="tlBack">⌫</button><button class="tkd" data-n="0">0</button><button class="tlb nenclr" id="tlClr">C</button></div>
@@ -15657,7 +15778,7 @@ function nenJudge(it){
 {const _h=tileHtml;tileHtml=function(it,d){return it.q&&it.q.nen&&(it.nen||it.q.nenOnly)?nenHtml(it,d):_h.apply(this,arguments)}}
 {const _b=tileBind;tileBind=function(it){return it.q&&it.q.nen&&(it.nen||it.q.nenOnly)?nenBind(it):_b.apply(this,arguments)}}
 {const _sh=show;show=function(){const r=_sh.apply(this,arguments);const o=nenCur();
-  if(o&&o.ta){const h=app.querySelector(".hud .hp");if(h)h.innerHTML=`<span class="nentam">まちがい ${st.nenMiss}（＋${st.nenPen}秒）</span>`}
+  if(o&&o.ta){const h=app.querySelector(".hud .hp");if(h)h.innerHTML=`<span class="nentam">まちがい ${st.nenMiss||0}（＋${st.nenPen||0}秒）</span>`}   // NK1（相談78 の6）：1問目は start の包みが0にする前に描くので ||0
   if(o&&o.sp&&nenSpK(load())>0){const qb=document.getElementById("quit");   // 超級（U45）：答えてからとちゅうでやめると0／5（1／5 以上のときだけ確認の文を変える）
     if(qb)qb.onclick=()=>{if(!st.results.length)return menu();st.running=false;
       const el=dialog("とちゅうでやめると、超級は0／5にもどります。やめますか？","やめる",()=>finish("quit"));el.querySelector("#dno").addEventListener("click",()=>{st.running=true})}}
@@ -15673,7 +15794,7 @@ function nenTitleCheck(d){const n=nenR(d),now=Date.now(),got=[];
   NEN_TK.forEach(k=>{if(n.t[k]&&!d.titles.includes(nenTtl(k)))d.titles.push(nenTtl(k))});
   return got}
 function nenTitleFx(k){const t=k==="kin"||k==="niji"?NEN_TALE[k]:"";
-  return {k:"nentitle_"+k,cls:"tre nenfx",html:`<div class="nenfxin"><div class="k">称号を授かった！</div><div class="nenbig"><span class="nenmark nm_${k}"></span>${esc(nenTtl(k).slice(0,3))}${nenRb(k)}</div><div class="s">年号120　${k==="dou"?"中級":k==="gin"?"上級":k==="kin"?"超級":"虹の挑戦"}をなしとげた</div>${t?`<div class="nentale">${koHtml("joy",t)}</div>`:""}</div>`}}
+  return {k:"nentitle_"+k,cls:"tre nenfx",html:`<div class="nenfxin"><div class="k">称号を授かった！</div><div class="nenbig"><span class="nenmark nm_${k}"></span>${esc(nenTtl(k).slice(0,3))}${nenRb(k)}</div><div class="s">${nenNmH()}　${k==="dou"?"中級":k==="gin"?"上級":k==="kin"?"超級":"虹の挑戦"}をなしとげた</div>${t?`<div class="nentale">${koHtml("joy",t)}</div>`:""}</div>`}}
 function nenResult(d,why,c,n){
   const out={exp:0,row:"",html:"",fx:[],msg:""},o=nenOf(st.mode),nm=MNAME[st.mode],nr=nenR(d);
   if(why==="quit"){if(o.sp&&nenSpK(d)>0){nenSpReset(d);save(d)}return out}   // 超級（U45）：答えてからやめたら0／5
@@ -15700,7 +15821,7 @@ function nenResult(d,why,c,n){
     out.msg=nm+"　"+s}
   else{const kb=o.sp?nenSpK(d):0,back=kb>0;if(o.sp)nenSpReset(d);if(back)st.nenKo=["cheer",NEN_SPKO.b[kb>=4?1:0]];   // U47：1／5 以上から0／5 に戻ったときだけ応援の一言   // 超級（U45）：失敗したら0／5（済を全部消す）
     out.msg=(st.nenTime?"時間切れ。この回はクリアならず。":miss>lim?`まちがいが${lim}こをこえたので、この回はクリアならず。`:o.sp?"この回はクリアならず。":nm)+(back?"超級は0／5にもどった。":"")}
-  out.html=`<div class="get nenres"><div class="k">年号120</div><div class="v">${esc(nm)}　${clear?"クリア":"クリアならず"}</div><div class="s">まちがい ${miss}（${lim}こまで）${o.niji||o.s===3?`・タイム ${fmtT(used)}（${fmtT(st.limit)}以内）`:""}</div></div>`;
+  out.html=`<div class="get nenres"><div class="k">${nenNmH()}</div><div class="v">${esc(nm)}　${clear?"クリア":"クリアならず"}</div><div class="s">まちがい ${miss}（${lim}こまで）${o.niji||o.s===3?`・タイム ${fmtT(used)}（${fmtT(st.limit)}以内）`:""}</div></div>`;
   nenLog(d);save(d);return out}
 {const _aa=afterAnswer;afterAnswer=function(it,ok,res,fbHtml,autoOk){const r=_aa.apply(this,arguments);const o=nenCur();
   if(o&&!st.boss&&st.timed&&st.hp<=0&&!st.ren){const b=app.querySelector("#fb .fb.ng .big");if(b)b.textContent=`× まちがいが${nenLim(o)}こをこえた`}
@@ -15715,14 +15836,15 @@ function nenLog(d){if(!HK.nenLog||!st.nenT)return;const n=nenR(d);n.lg=(n.lg||[]
 // SE1（D65 の2-5）：挑戦できるのは、今日の観測を終えた日が CFG.nen.ob 日（d.ob.nd）から。もう遊んだことのある子（記録 d.nen がある・寄り道の記録に年号120 がある）は待たない。マスター版 HK.nenKey で鍵を外す
 const nenPlayed=d=>!!d.nen||!!(d.ko&&d.ko.nx&&d.ko.nx.yl&&d.ko.nx.yl.NEN!=null);
 const nenUnl=d=>!!(HK.nenKey&&HK.nenKey())||((d.ob&&d.ob.nd)||0)>=(+CFG.nen.ob||0)||nenPlayed(d);
-const NEN_OPKO="古い巻物には、大事なできごとの年が120も書いてあるんだ！ 北極星の章の［セットで覚える］から挑戦できるよ。";
+const NEN_OPKO="暦の巻物には、大事なできごとの年が120も書いてあるんだ！ 北極星の章の［セットで覚える］から挑戦できるよ。";
 // 挑戦できるようになった日の演出（11 の finish から。結果画面の演出の箱の列に足す。1回だけ＝d.fxSeen.nenop。遊んだことのある子には出さない）
 function nenOpenFx(d,fx){if(!nenOn()||!chList().includes("H7")||!nenUnl(d)||nenPlayed(d)||d.fxSeen&&d.fxSeen.nenop)return;
-  fx.push({k:"nenop",ko:1,cls:"kofx nenopfx",t:typeof koHtml==="function"?koHtml("joy",NEN_OPKO):NEN_OPKO,v:"古い巻物を見つけた！",s:"年号120",ms:3000})}
+  fx.push(nenOpFx())}
+function nenOpFx(){return {k:"nenop",ko:1,cls:"kofx nenopfx",t:typeof koHtml==="function"?koHtml("joy",NEN_OPKO):NEN_OPKO,v:"古い巻物を見つけた！",s:NEN_NM,ms:3000}}   // NK1：マスター版の見本からも使う（全画面の形は 45 の NK1 の節）
 function nenCardHtml(d){
   if(!nenUnl(d)){const k=Math.max(1,(+CFG.nen.ob||0)-((d.ob&&d.ob.nd)||0));
     return `<div class="card hmsub nencard nenlock"><div class="tag">もう一歩</div>
-  <div class="nenhd"><b>年号120</b><small>塾の《歴史年号》の120。年を数字で答える</small></div>
+  <div class="nenhd"><b>${nenNmH()}</b><small>塾の《歴史年号》の120。年を数字で答える</small></div>
   <div class="nenrow nenlk"><small>🔒 今日の観測を${CFG.nen.ob}日終えると挑戦できる（あと${k}日）</small></div></div>`}
   const rows=NEN_ST.map((nm,s)=>{const op=[0,1,2,3,4].some(r=>nenOpen(d,s,r));
     if(!op)return `<div class="nenrow nenlk"><b>${nm}</b><small>🔒 ${s===1?"初級の同じ番号の回を全部クリア":NEN_ST[s-1]+"を全部クリア"}すると挑戦できる</small></div>`;
@@ -15734,7 +15856,7 @@ function nenCardHtml(d){
   const nj=nenNijiOpen(d)?`<button class="nenx niji" data-nen="NEN:NIJI"><b>虹の挑戦</b><small>120問を1回で・満点・${fmtT(CFG.nen.niji)}以内${d.nen.t.niji?"　✓ なしとげた":""}</small></button>`:"";
   const top=nenTop(d);
   return `<div class="card hmsub nencard"><div class="tag">もう一歩</div>
-  <div class="nenhd"><b>年号120</b><small>塾の《歴史年号》の120。年を数字で答える</small>${top?`<span class="nenmark nm_${top}"></span>`:""}</div>
+  <div class="nenhd"><b>${nenNmH()}</b><small>塾の《歴史年号》の120。年を数字で答える</small>${top?`<span class="nenmark nm_${top}"></span>`:""}</div>
   ${rows}${ta||nj?`<div class="nenxs">${ta}${nj}</div>`:""}</div>`}
 function nenGo(m){honGate(m,()=>wdAsk(m,()=>start(m,GEN[m](load()))))}
 {const _sv=setsView;setsView=function(){
@@ -15751,11 +15873,53 @@ function nenBadge(){document.querySelectorAll("header .nenbadge").forEach(x=>x.r
   b.innerHTML=`<span class="nenmark nm_${k}"></span>`;
   const mo=hd.querySelector(".hsmoon");hd.insertBefore(b,mo||null);
   b.onclick=e=>{e.stopPropagation();const t=new Date(d.nen.t[k]);
-    popup(`<div class="tag">称号</div><div class="nenpop"><span class="nenmark nm_${k}"></span><div><b>${esc(nenTtl(k).slice(0,3))}${nenRb(k)}</b><small>年号120${d.nen.t[k]?`　${t.getFullYear()}年${t.getMonth()+1}月${t.getDate()}日に授かった`:""}</small></div></div>`)}}
+    popup(`<div class="tag">称号</div><div class="nenpop"><span class="nenmark nm_${k}"></span><div><b>${esc(nenTtl(k).slice(0,3))}${nenRb(k)}</b><small>${nenNmH()}${d.nen.t[k]?`　${t.getFullYear()}年${t.getMonth()+1}月${t.getDate()}日に授かった`:""}</small></div></div>`)}}
 {const _m=menu;menu=function(){const r=_m.apply(this,arguments);try{nenBadge()}catch(e){}return r}}
 /* --- こよみの小話（ホームの下の「こよみの小話」の中に、年号120 の小話。金の称号から。虹を取ったらお祝いの小話に変わる） --- */
 if(typeof kkTalesHtml==="function"){const _kt=kkTalesHtml;kkTalesHtml=function(d){const h=_kt.apply(this,arguments),t=(d.nen&&d.nen.t)||{};
-  const k=t.niji?"niji":t.kin?"kin":null;return h+(k?`<div class="kotch"><b>年号120の小話</b><ul><li>${NEN_TALE[k]}</li></ul></div>`:"")}}
+  const k=t.niji?"niji":t.kin?"kin":null;return h+(k?`<div class="kotch"><b>暦の巻物の小話</b><ul><li>${NEN_TALE[k]}</li></ul></div>`:"")}}
+/* --- NK1（相談78、2026-12-02。決定＝claude/部品/届け/相談78/暦の巻物_決定.md の4・5）：段ごとの空と、虹の挑戦の4段 ---
+   問題の画面と結果画面だけ（今日の観測・今日の復習に年号の問題が出るときは変えない）。背景は止まった絵（星もまたたかない）。
+   初級＝昼の青空（雲）・中級＝夕焼け・上級＝宵（藍の空に一番星）・超級＝星空・タイムアタック＝夕焼け（中級に合わせる）。
+   虹の挑戦は30問ごとに空と板（問題の板・数字のパネル）の色が変わる：1〜30＝昼・31〜60＝夕焼け・61〜90＝夜（星空）・91〜120＝天の川。
+   変えるのは色だけ（位置と大きさは120問とも同じ）。31問目を出すのといっしょに切りかえる（空は約0.3秒・板は一気に。入力も時間も止めない。演出をへらすでは一瞬）。
+   字の知らせ・新しい文・記録・CFG のキーはない。止める印 window.__nenSkyOff（確かめの道具用）。見た目は nen.css の NK1 の節 */
+const NEN_SKY_BG=["linear-gradient(180deg,#6fb4ee 0%,#a7d6f6 40%,#dcf0fb 75%,#f3fafe 100%)",
+  "linear-gradient(180deg,#34407e 0%,#7a5a8e 22%,#d0707a 42%,#f29a5e 62%,#fbd29a 82%,#fff0d6 100%)",
+  "linear-gradient(180deg,#0e1840 0%,#1f3272 40%,#3f5598 68%,#7a78ad 86%,#b9939f 100%)",
+  "radial-gradient(120% 70% at 70% 0%,#24346a 0%,#141f45 45%,#0a1230 100%)",
+  "radial-gradient(120% 70% at 70% 0%,#2a2a6e 0%,#16173f 45%,#090b26 100%)"];
+const NEN_SKY_RAIN=[0,1,3,4];   // 虹の挑戦の4段の空（昼・夕焼け・夜の星空・天の川）
+// 空の絵（0＝雲・2＝一番星と少しの星・3＝星空・4＝星空と天の川。いつも同じ並び）
+function nenSkySvg(k){let s=k===4?11:7;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};let o="";
+  if(k===0)o+=`<ellipse cx="22" cy="16" rx="14" ry="3.2" fill="#fff" opacity=".75"/><ellipse cx="30" cy="14" rx="8" ry="3.6" fill="#fff" opacity=".8"/><ellipse cx="80" cy="34" rx="12" ry="2.6" fill="#fff" opacity=".6"/><ellipse cx="86" cy="32" rx="6" ry="2.8" fill="#fff" opacity=".65"/>`;
+  if(k===2){o+=`<circle cx="78" cy="9" r=".55" fill="#fff6d0"/><circle cx="78" cy="9" r="2.2" fill="url(#nskg)" opacity=".7"/>`;
+    for(let i=0;i<10;i++)o+=`<circle cx="${(r()*100).toFixed(1)}" cy="${(r()*30).toFixed(1)}" r="${(.12+r()*.12).toFixed(2)}" fill="#fff" opacity="${(.25+r()*.35).toFixed(2)}"/>`}
+  if(k>=3){if(k===4)o+=`<path d="M-10 115 C 30 80, 60 45, 115 -10 L 125 5 C 70 55, 40 90, 0 130 Z" fill="url(#nskm)" opacity=".55"/>`;
+    for(let i=0,n=k===4?230:170;i<n;i++){const x=r()*100,y=r()*130,rr=.16+Math.pow(r(),3)*.6,a=.45+r()*.55;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" fill="${r()<.15?"#ffe39a":"#fff"}" opacity="${a.toFixed(2)}"/>`}}
+  return `<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="nskg"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></radialGradient><linearGradient id="nskm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b9a8ff" stop-opacity="0"/><stop offset=".5" stop-color="#e9e4ff" stop-opacity=".55"/><stop offset="1" stop-color="#b9a8ff" stop-opacity="0"/></linearGradient></defs>${o}</svg>`}
+// 今の画面に出す空：null＝出さない。{k＝空, ph＝虹の挑戦の段（問題の画面だけ。ほかは -1）, dk＝暗い空}
+function nenSkyWant(){if(window.__nenSkyOff||!st||!st.mode||typeof app==="undefined"||!app)return null;const o=nenOf(st.mode);if(!o)return null;
+  const q=!!app.querySelector(".nenpad");if(!q&&!app.querySelector(".nenres"))return null;
+  if(o.niji){const n=Math.min(st.idx,st.set.length-1),ph=Math.max(0,Math.min(3,Math.floor(n/30)));return {k:NEN_SKY_RAIN[ph],ph:q?ph:-1,dk:ph>=1}}
+  const k=o.ta?1:o.sp||o.s>=3?3:o.s;return {k,ph:-1,dk:k>=1}}
+let nenSkyNow=null;
+function nenSkySync(){const w=nenSkyWant(),H=document.documentElement,cur=nenSkyNow;
+  if(!w){if(!cur)return;nenSkyNow=null;H.classList.remove("nensky","nskd","nsr","nsr0","nsr1","nsr2","nsr3","nsk0","nsk1","nsk2","nsk3","nsk4");document.querySelectorAll(".nenskyl").forEach(x=>x.remove());return}
+  if(cur&&cur.k===w.k&&cur.ph===w.ph&&cur.dk===w.dk&&document.querySelector(".nenskyl"))return;
+  nenSkyNow=w;H.classList.remove("nsr","nsr0","nsr1","nsr2","nsr3","nsk0","nsk1","nsk2","nsk3","nsk4");
+  H.classList.add("nensky","nsk"+w.k);H.classList.toggle("nskd",!!w.dk);if(w.ph>=0)H.classList.add("nsr","nsr"+w.ph);
+  if(cur&&cur.k===w.k&&document.querySelector(".nenskyl"))return;   // 空は同じ（板の色・結果画面だけが変わる）
+  const old=[...document.querySelectorAll(".nenskyl")],el=document.createElement("div");
+  el.className="nenskyl nsl"+w.k;el.style.background=NEN_SKY_BG[w.k];el.innerHTML=w.k===1?"":nenSkySvg(w.k);
+  const low=!!(load().lowFx)||!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)||!old.length;   // 入ったときは、はじめから出す
+  if(low){document.body.appendChild(el);old.forEach(x=>x.remove());return}
+  el.style.opacity="0";document.body.appendChild(el);void el.offsetWidth;el.style.opacity="1";
+  setTimeout(()=>old.forEach(x=>{if(x.isConnected)x.remove()}),350)}
+{const _sh=show;show=function(){const r=_sh.apply(this,arguments);try{nenSkySync()}catch(e){}return r}}
+{const _f=finish;finish=function(){const r=_f.apply(this,arguments);try{nenSkySync()}catch(e){}return r}}
+{const _m=menu;menu=function(){const r=_m.apply(this,arguments);try{nenSkySync()}catch(e){}return r}}
+if(typeof MutationObserver==="function"&&typeof app!=="undefined"&&app)new MutationObserver(()=>{try{nenSkySync()}catch(e){}}).observe(app,{childList:true});   // ほかの画面へ移ったら空を外す
 /* ===== NEW の見せ方（スポットライト。NW1、2026-12-02。D69＝相談67） ===== */
 // 決まり：claude/部品/届け/相談67/NEWの見せ方_決定.md（D69）と、生徒が見る文の一覧 claude/部品/届け/NW1/文の一覧_案.md の2版（Gemini の点検のあと、副塾長 2026-12-02 00:52「おすすめで」）。
 //   ・結果画面の演出の列（11 の finish の fx）だけを置きかえる。地図・夜空・ホームの演出は今のまま。
@@ -16180,6 +16344,20 @@ function spDemo3(kind,back){
   L.forEach((f,i)=>{f.spDemo=1;f.spMain=1;f.spIdx=i});
   const fx=L.map(f=>({run:done=>spShow(f,done,fx,L.length),spMain:1,k:f.k}));
   const go=()=>{const x=fx.shift();if(!x)return back&&back();x.run(go)};go()}
+/* ===== NK1（相談78、2026-12-02。決定＝claude/部品/届け/相談78/暦の巻物_決定.md の2）：暦の巻物 120 を開いた日の全画面（S13 を、この演出だけの形に） =====
+   見出しは今のまま「古い巻物を見つけた！」。丸窓のかわりに横長の額（章の金と同じ大きさ）の中で、紺の巻物が左から右へ開き（右の軸が転がる。約0.9秒）、
+   ①②③の120の金の点（①50＝25×2行・②50＝25×2行・③20＝1行。塾の《歴史年号①〜③》と同じ数）が古い順に1つずつ光り（1こ 11ms）、金の光が1回流れる。年の数字は書かない。
+   見出しの始まり 2.9秒。名前の札は「暦の巻物 120」（43 の NEN_NM）・こよみの台詞は 43 の NEN_OPKO。タップ・まとめて飛ばす・✦・演出をへらすは spShow のまま（1回目のタップで全部＝点も全部光った形）。見た目は spot.css の NK1 の節 */
+{const _p2=spParts2;spParts2=function(f,d,P){P=_p2.apply(this,arguments);
+  if(f&&f.k==="nenop"){P.h0=2900;P.dawn="#c9a24a";P.core=["#fff3c4","#c9a24a"];P.vHtml=null}
+  return P}}
+const NK_ROWS=[["①",25],["",25],["②",25],["",25],["③",20]];   // ①50・②50・③20
+{const _dc=spDeco;spDeco=function(f,el,low){const r=_dc.apply(this,arguments);
+  if(!f||f.k!=="nenop")return r;const sk=el.querySelector(".nwsk");if(!sk)return r;
+  let i=0;const rows=NK_ROWS.map(([lb,n])=>`<div class="nkrow"><b class="${lb?"":"e"}">${lb||"・"}</b><div class="nkln">${Array.from({length:n},(_,j)=>`<i class="nkd" style="left:${((j+.5)/25*100).toFixed(2)}%;--i:${i++}"></i>`).join("")}</div></div>`).join("");
+  el.classList.add("nkS");
+  sk.insertAdjacentHTML("afterbegin",`<div class="nkF"><div class="nkP"><div class="nkrows">${rows}</div><i class="nkshine"></i></div><i class="nkrod l"></i><i class="nkrod r"></i></div>`);
+  return r}}
 /* ===== EQ1 スキルを自分で付ける案内（相談72、2026-12-02） ===== */
 // 決まり：claude/部品/届け/相談72/スキルを自分で付ける案内_決定.md（副塾長 2026-12-02 15:53「おすすめで」。文 K1〜K3 は2 のまま）。
 //   ・枠のスキルは、どれも自動では付けない（04 の openRoad・23 の skGet の1行に eqAutoOn() を足した。付けるのはいつも子ども自身）。
@@ -16291,6 +16469,143 @@ if(typeof skills==="function"){const f=skills;skills=function(){const r=f.apply(
   try{if(EQG&&EQG.st===2)eqgShow2();else if(EQG&&EQG.st===3)eqgShow3()}catch(e){eqgQuit()}return r}}
 // 案内のあいだ（②③）は、スキルの画面の初見の説明を出さない（K3 のあとで出す）
 if(typeof shkNeed==="function"){const f=shkNeed;shkNeed=function(key){if(key==="skill"&&EQG&&EQG.st>=2)return false;return f.apply(this,arguments)}}
+/* ===== JC2 どの画面にもキャラが常駐（CH8、2026-12-02） ===== */
+// 決まり：claude/部品/届け/CH8/キャラの常駐_決定.md（副塾長 2026-12-02 21:14「おすすめで」）。文は「claude/部品/届け/CH8/文の一覧_案.md」の1（確定）と1文字も同じ。
+//   ・置く19か所（こよみ11・しるべ5・ふみ3）：画面のいちばん上（もどるの帯のすぐ下・カードの前）、箱は題（.tag）のすぐ下に、小さな絵と一言（koHtml・srHtml・fmHtml の形）。
+//   ・絵だけ2か所：関ヶ原の3段階の確認の箱（13 の HON_DLG。顔は1・2段目 normal、3段目 sorry）・観測の箱（10 の obAsk＝今の章を出し切ったとき）。文は今のまま。
+//   ・本文から一言に移した6つ（J1・S1 の2文目・A1・B1・D1・KY1）は本文から外す（中身は一言と同じ。セットで覚えるのゲージの説明〈「灯った星」〉は本文に残す）。
+//   ・いつもの一言：×なし・記録を書かない・「1画面1回」に数えない（st.koSaid は見るだけ）。その画面の初見の説明（33 の shkScreen）があれば、初見の説明が先（地図・店と同じ形）。
+//   ・結果画面の R1・R2 は、こよみ（koResultHtml・お祝い koCel）もしるべ・ふみもほかに話さない回だけ、ページを開いているあいだの数で順に1つ。
+//     画面の上に出る演出（11 の playFx の列・こよみの知らせの箱 .fx・全画面 .nwsp）がある回も出さない（Claude判断：全画面の台詞と重ねない）。
+// ほかの部品は直さず、画面を描く関数を包む（34 の hmSub・lvView・moreView、13 の honIntro、06 の dialog、10 の obAsk、15 の wdAsk、26 の kkTechoView、32 の krView、09 の sourcesView・kyushuView、24 の koResultHtml、11 の finish）。
+// 新しい CFG・記録の項目・記録のキーはない。止める印：window.__jcOff（1 で v83 のまま。確かめの道具用）。
+
+/* --- 一言（確定の文。〔　〕の数はアプリの値） --- */
+const JC2_TXT={
+ J1:"えらんだ章が『今の章』になるよ。新しい問題は、今の章から今日の観測に出てくるんだ。",
+ S1:"制限時間のうちに満点を取ると、称号を授かるよ。HPが0になると、そこで挑戦終了なんだ。",
+ A1:"上級編は、見分ける力をためす問題だよ。まちがい2つ・○×・1つ選ぶ・2つ選ぶ・並べかえ。全部合って正解なんだ。",
+ B1:n=>`試験官は、歴史の人物なんだ。その範囲の問題が全部★${n}以上になると、勝負を受けてくれるよ。`,
+ H1:"霧が深いね。あわてずに、1問ずつ確かめよう。",
+ H2:"霧が晴れたね。今日は天下人モードだよ。",
+ JN1:"ここまで覚えたことを、入試の形で確かめる場所だよ。",
+ NE1:"年は、ゴロといっしょに思い出すと、出てきやすいよ。",
+ TE1:"うわさで聞いたことや、見つけたひみつが、ここに書きとめてあるよ。",
+ R1:"おつかれさま。日をあけて、また思い出そうね。",
+ R2:"今日も来てくれて、うれしいな。",
+ K1:"これが今のおぬしじゃ。レベルと見聞と、授かった称号が、ここに並んでおる。",
+ I1:"品物は、この1回だけ効くのじゃ。使わずに始めてもよいぞ。",
+ D1:"機種やブラウザを変えるときに使うのじゃ。下の文字をまるごと写して、LINEのKeepメモなどにしまっておくがよい。",
+ D2:"控えの文字があれば、記録はもどせるぞ。あわてずに、下の説明のとおりにやるがよい。",
+ KY1:"上級編で★3にしたテーマや出来事は、近畿の夜空で、その星が二重の輪で囲まれるのじゃ。星が暗いままでも、輪は出るぞ。",
+ M1:"使い方を読み直したいときは、いちばん上の『天文台の手引き』をどうぞ。",
+ SR1:"星座の絵のもとになった、本物の資料なのです。出典も、ここに書いてありますよ。",
+ TS1:"出来事を、起きた順に並べるのです。時代の流れが、つながって見えてきますよ。"};
+// だれが話すか・顔（Claude判断。こよみ normal・cheer・joy／しるべ normal・report／ふみ normal）
+const JC2_WHO={J1:["ko","normal"],S1:["ko","cheer"],A1:["ko","normal"],B1:["ko","normal"],H1:["ko","normal"],H2:["ko","joy"],JN1:["ko","cheer"],NE1:["ko","normal"],
+ TE1:["ko","normal"],R1:["ko","normal"],R2:["ko","joy"],K1:["sr","report"],I1:["sr","normal"],D1:["sr","normal"],D2:["sr","normal"],KY1:["sr","report"],
+ M1:["fm","normal"],SR1:["fm","normal"],TS1:["fm","normal"]};
+// 本文から外す説明（今の本文と1文字も同じ所だけ外す。見つからなければ何もしない）
+const JC2_CUT={
+ J1:()=>`<p class="lead">えらんだ章が『今の章』。新しい問題は、今の章から「今日の観測」に出ます。</p>`,
+ S1:()=>`<br>制限時間内に満点を取ると、称号を授かる。HPが0になると、そこで挑戦終了。`,
+ A1:()=>`<p class="lead">まちがい2つ・○×・1つ選ぶ・2つ選ぶ・並べかえ。全部合って正解。</p>`,
+ B1:()=>`<p class="lead">歴史の人物が、試験官として立ちはだかる。その範囲の問題が全部★${CFG.boss.need}以上になると挑戦できる。</p>`};
+const JC2_CUTT={
+ D1:"機種変更や、ブラウザを変えるときに使います。下の文字をまるごとコピーして、LINEのKeepメモなどに保存しておこう。",
+ KY1:"上級編で★3にしたテーマや出来事は、近畿の夜空で、対応する星を二重の輪で囲みます。星が暗いままでも、輪は出ます。"};
+const jc2On=()=>!window.__jcOff;
+const jc2Txt=id=>id==="B1"?JC2_TXT.B1(CFG.boss.need):JC2_TXT[id];
+// 一言の形。o.box：箱の中（絵を小さく）・o.night：夜空の上
+function jc2Html(id,o={}){const w=JC2_WHO[id],t=jc2Txt(id),c="jcs"+(o.box?" jcsbox":""),a={cls:c,id:"jc_"+id,night:!!o.night};
+  return w[0]==="sr"?srHtml(w[1],t,a):w[0]==="fm"&&typeof fmHtml==="function"?fmHtml(w[1],t,a):koHtml(w[1],t,a)}
+// el の pos（beforebegin・afterend・afterbegin）に一言を入れて、入れた要素を返す（同じ id が残っていれば外してから）
+function jc2Put(id,el,pos,o){if(!el)return null;const old=document.getElementById("jc_"+id);if(old)old.remove();
+  el.insertAdjacentHTML(pos,jc2Html(id,o));return document.getElementById("jc_"+id)}
+// 初見の説明（33 の shkScreen）を、包んだ関数の中では止め、一言を置いてから一言の場所に出す（37 の skills の包みと同じ形）
+function jc2Shk(keys,run){const sv=window.shkScreen;let want=null;
+  if(typeof sv==="function")window.shkScreen=function(k){if(keys.includes(k)){want=k;return false}return sv.apply(this,arguments)};
+  let r;try{r=run()}finally{if(typeof sv==="function")window.shkScreen=sv}
+  return {r,want,sv}}
+function jc2ShkGo(x,el){if(x.want&&typeof x.sv==="function"){if(el)x.sv(x.want,el,{hide:el});else x.sv(x.want,typeof shkTop==="function"?shkTop():null)}}
+// 画面のいちばん上（もどるの帯のすぐ下）
+const jc2Top=()=>typeof shkTop==="function"?shkTop():app.firstElementChild;
+// 箱（.dlg）のうち、sel を持ついちばん新しいもの
+const jc2Dlg=sel=>[...document.querySelectorAll(".dlg")].filter(x=>x.querySelector(sel)).pop()||null;
+// 絵だけ（文は今のまま）：箱の中の最初の <b> の左にこよみの絵。箱の作り（.card の子の並び）は変えない＝絵は <b> の ::before に出す（jochu.css の b[data-jcface]。class も足さない）
+function jc2Pic(el,face){try{const c=el&&el.querySelector(".card"),b=c&&c.querySelector(":scope>b");if(!b||b.dataset.jcface)return;
+  b.dataset.jcface=face;b.style.setProperty("--jcimg",`url("${koSrc(face)}")`)}catch(e){}}
+
+/* --- 一覧の画面（34 の hmSub）：章をえらぶ J1・セットで覚える S1・上級編 A1・試験官との勝負 B1・通史の並べかえ TS1・入試の陣 JN1・年号120 NE1 --- */
+function jc2SubId(name,html){
+  if(name==="章をえらぶ")return "J1";if(name==="セットで覚える")return "S1";if(name==="上級編")return "A1";if(name==="試験官との勝負")return "B1";
+  if(name==="通史の並べかえ")return "TS1";if(name==="入試の陣")return "JN1";
+  if(/class="card hmsub nencard/.test(String(html)))return "NE1";   // 年号120 の入口（名前は相談78 で変わるかもしれないので、カードで見分ける）
+  return null}
+if(typeof hmSub==="function"){const f=hmSub;hmSub=function(name,html,bind){
+  if(!jc2On())return f.apply(this,arguments);
+  let id=null;try{id=jc2SubId(name,html);if(id&&JC2_CUT[id])html=String(html).replace(JC2_CUT[id](),"")}catch(e){}
+  const r=f.call(this,name,html,bind);
+  if(id)try{jc2Put(id,jc2Top(),"beforebegin")}catch(e){}
+  return r}}
+
+/* --- 関ヶ原モード・天下人モードの前の画面（13 の honIntro）：H1・H2。初見の説明（seki・tenka）が先 --- */
+if(typeof honIntro==="function"){const f=honIntro;honIntro=function(){
+  if(!jc2On())return f.apply(this,arguments);
+  const a=arguments,x=jc2Shk(["seki","tenka"],()=>f.apply(this,a));
+  try{const c=app.querySelector(".honintro");if(c){const el=jc2Put(c.classList.contains("tk")?"H2":"H1",c,"beforebegin");jc2ShkGo(x,el)}else jc2ShkGo(x,null)}catch(e){}
+  return x.r}}
+
+/* --- 関ヶ原の3段階の確認の箱（06 の dialog を 13 の honGate が呼ぶ）：絵だけ。顔は1・2段目 normal、3段目 sorry --- */
+if(typeof dialog==="function"){const f=dialog;dialog=function(msg){
+  const el=f.apply(this,arguments);
+  try{if(jc2On()&&typeof HON_DLG!=="undefined"){let s=-1;HON_DLG.forEach(g=>g.forEach((x,i)=>{if(x[0]===msg)s=i}));if(s>=0)jc2Pic(el,s<2?"normal":"sorry")}}catch(e){}
+  return el}}
+
+/* --- 観測の箱（10 の obAsk。今の章を出し切ったとき）：絵だけ --- */
+if(typeof obAsk==="function"){const f=obAsk;obAsk=function(){const el=f.apply(this,arguments);try{if(jc2On())jc2Pic(el,"joy")}catch(e){}return el}}
+
+/* --- 使う品物を選ぶ箱（15 の wdAsk）：I1（箱の題のすぐ下）。初見の説明（item）が先 --- */
+if(typeof wdAsk==="function"){const f=wdAsk;wdAsk=function(){
+  if(!jc2On())return f.apply(this,arguments);
+  const a=arguments,n0=document.querySelectorAll(".dlg .wdask").length,x=jc2Shk(["item"],()=>f.apply(this,a));
+  try{const p=document.querySelectorAll(".dlg .wdask").length>n0?jc2Dlg(".wdask"):null,b=p&&p.querySelector(".card>b");
+    if(b){const el=jc2Put("I1",b,"afterend",{box:1});jc2ShkGo(x,el)}else jc2ShkGo(x,null)}catch(e){}
+  return x.r}}
+
+/* --- くわしく（34 の lvView）：K1・その他（34 の moreView。35 が手引きをいちばん上に置いたあと）：M1・ひみつの手帳（26 の kkTechoView）：TE1 --- */
+if(typeof lvView==="function"){const f=lvView;lvView=function(){const r=f.apply(this,arguments);
+  try{if(jc2On()){const p=jc2Dlg(".hmlvp"),t=p&&p.querySelector(".card>.tag");if(t)jc2Put("K1",t,"afterend",{box:1})}}catch(e){}return r}}
+if(typeof moreView==="function"){const f=moreView;moreView=function(){const r=f.apply(this,arguments);
+  try{if(jc2On()){const p=jc2Dlg(".hmlinks"),L=p&&p.querySelector(".hmlinks"),t=p&&p.querySelector(".card>.tag");
+    if(t&&L&&L.firstElementChild&&L.firstElementChild.id==="toTebiki")jc2Put("M1",t,"afterend",{box:1})}}catch(e){}return r}}   // M1 は［その他］のいちばん上が「天文台の手引き」のときだけ
+if(typeof kkTechoView==="function"){const f=kkTechoView;kkTechoView=function(){const r=f.apply(this,arguments);
+  try{if(jc2On()){const p=r&&r.querySelector?r:jc2Dlg(".tag"),t=p&&p.querySelector(".card>.tag");if(t)jc2Put("TE1",t,"afterend",{box:1})}}catch(e){}return r}}
+
+/* --- 記録の書き出し・読みこみ（32 の krView）：D1（本文の説明を外す）・記録をもどす（記録がない端末から。fresh）：D2（説明は手順なので残す） --- */
+if(typeof krView==="function"){const f=krView;krView=function(o){const r=f.apply(this,arguments);
+  try{if(jc2On()){const c=app.querySelector(".card.krv");if(c){const fr=!!c.querySelector(".krfl");
+    if(!fr){const p=[...c.querySelectorAll(":scope>p.lead")].find(x=>x.textContent===JC2_CUTT.D1);if(p)p.remove()}
+    jc2Put(fr?"D2":"D1",c,"beforebegin")}}}catch(e){}return r}}
+
+/* --- 資料と出典（09 の sourcesView）：SR1・九州（09 の kyushuView）：KY1（本文の説明を外す。夜空の上の形） --- */
+if(typeof sourcesView==="function"){const f=sourcesView;sourcesView=function(){const r=f.apply(this,arguments);
+  try{if(jc2On()){const c=[...app.children].find(x=>x.classList&&x.classList.contains("card"));if(c)jc2Put("SR1",c,"beforebegin")}}catch(e){}return r}}
+if(typeof kyushuView==="function"){const f=kyushuView;kyushuView=function(){const r=f.apply(this,arguments);
+  try{if(jc2On()){const w=app.querySelector(".szwrap.kyu");if(w){const p=w.querySelector(":scope>p.kyp");if(p&&p.textContent===JC2_CUTT.KY1)p.remove();
+    jc2Put("KY1",w,"afterbegin",{night:1})}}}catch(e){}return r}}
+
+/* --- 結果画面（11 の finish）：こよみもしるべ・ふみもほかに話さない回だけ R1・R2 を順に。出す所は 24 の koResultHtml の場所 --- */
+let jc2Rn=0,jc2Fx=0;
+// 演出の列（11 の playFx。こよみ・しるべの全画面や知らせの箱が出る）を数える。演出があった回は R1・R2 を出さない（Claude判断：全画面の台詞と重ねない）
+if(typeof playFx==="function"){const f=playFx;playFx=function(list){try{if(Array.isArray(list))jc2Fx+=list.length}catch(e){}return f.apply(this,arguments)}}
+if(typeof koResultHtml==="function"){const f=koResultHtml;koResultHtml=function(){const h=f.apply(this,arguments);return h||(jc2On()?`<i class="jcrmk"></i>`:h)}}
+if(typeof finish==="function"){const f=finish;finish=function(){const x0=jc2Fx,r=f.apply(this,arguments);
+  try{const m=app.querySelector("i.jcrmk");if(m){
+    const talk=app.querySelector(".ko:not(.jcs),.sr:not(.jcs),.fm:not(.jcs),.shk,.kores")||(st&&st.tuEnd)||jc2Fx>x0||document.querySelector("body>.fx,body>.nwsp,body>.eqg");
+    if(!talk&&jc2On()){const id=jc2Rn%2===0?"R1":"R2";jc2Rn++;m.insertAdjacentHTML("afterend",`<div class="jcres">${jc2Html(id)}</div>`)}
+    m.remove()}}catch(e){}
+  return r}}
 /* ===== ふりがな（UI3、P8・T11。2026-11-30） ===== */
 // 決まり：claude/部品/届け/UI3/文とふりがなの一覧_案.md の 8・9 の6・11（副塾長 2026-11-30 21:06・21:37「おすすめで」）。
 //   ・語の表 FURI_W の語に、その文（いちばん近い p・li・button・summary・td・th・h1〜h3・dt・dd・label・div）の中で最初に出る所だけ、ふりがなを付ける。
