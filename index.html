@@ -1174,6 +1174,8 @@ span.wdrt{cursor:default}
 .kbseal{margin-left:auto;font-size:11.5px;font-weight:700;color:#fff;background:#2f8a62;border-radius:99px;padding:1px 9px}
 .grkb{font-size:13px;margin-top:6px;text-align:left;color:#1f6b4a}
 .grkb small{display:block;font-size:11.5px;color:var(--sub)}
+.grsr{margin:6px 0 2px}.grsr .sr{margin:0}.grsr .srb p{margin:0}.grsr .srb p+p{margin-top:3px}
+.grkb .kbq{margin:0 4px}
 /* ===== 見聞の段と章の背景の色（G3、D19） ===== */
 /* 背景はカードの外側だけ（body の後ろに固定の層）。関ヶ原・本能寺・天下人の背景（hon-mode・tenka-mode）が優先 */
 html.kbg:not(.hon-mode):not(.tenka-mode) body{background:transparent}
@@ -1339,6 +1341,10 @@ html.kbg8:not(.hon-mode):not(.tenka-mode) .links,html.kbg8:not(.hon-mode):not(.t
 .sklk .ef{display:block;font-weight:700;color:#8a5a00;margin-top:2px}
 .sklk .awk{display:inline-block;margin:3px 6px 0 0;font-weight:700;color:#6a3fb5}
 .sklk.now{margin:8px 0}
+/* LK1（D77）：連携の金の帯・答え合わせの「連携！」・図鑑の専用の効き目 */
+.lkrband{margin:4px 0 0;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#f7dc82,#e5b53e);color:#4a3400;font-weight:700;font-size:13px;text-align:center;letter-spacing:.04em;box-shadow:0 1px 3px rgba(120,80,0,.25)}
+.crit.lkx{color:#8a5a00;background:#fff1c2;border-radius:6px;padding:0 4px}
+.sklkc .lksp{display:block;color:#8a5a00;font-weight:700}
 .skaw{font-size:12.5px;line-height:1.5;margin-top:5px;padding:4px 8px;border-radius:8px;background:#f3eefc;color:#4a2f86}
 .skaw small{display:block;color:#7a6aa0;font-size:11.5px}
 .skaw.on{background:#efe6ff;border:1.5px solid #8b6ad8;font-weight:700}
@@ -3034,7 +3040,7 @@ const CFG={
  sup:{on:0,n:8,time:25},                     // 超上級（S1・S2、D13）：on＝本番で見せるか（1月下旬の S4 で 1 に。0 のあいだは入り口・知らせ・見聞・入試の陣に出さない）・1回の問題数・1問の秒数
  tsu:{n:6},                                   // 通史の並べかえ（N1、v21）：1回の問題数（1問は並べかえと同じ秒数）
  sk:{reveal:1,ev2:10,perDay:3,ev3:5,bake:{ev2:30,ev3:20},shop:60,kaitai:500,disc:20,ogori:[10,12,15],ev2rest:5,god:{days:20,gold:5,chs:3},star:{half:0.5,fx:4000,tri:3500},bakeFx:4500,
-  lk:{kb2:100,kb3:250,st2:3,st3:5,hp:1,exp:5},tk:{hp:1},kg:{sec:1,hp:1},aw:{tsuda:5,sei:3,mitsu:10}},   // スキル（SK1、D15）：1レベルで分かる項目・Ⅱまでのプレイ回数・1日に数える回数・Ⅲまでの日数・化ける地雷の回数と日数・店のスキルの値段・解体新書の値段・楽市楽座の値引き（％）・平清盛の驕りⅠⅡⅢの％・神スキルの隠しミッション（続ける日数・金の★5の数・章の数）・化ける演出（ミリ秒）
+  lk:{kb2:100,kb3:250,st2:3,st3:5,hp:1,exp:15,exp2:5,mul:1.5,cb:2.5,cap:5},tk:{hp:1},kg:{sec:1,hp:1},aw:{tsuda:5,sei:3,mitsu:10}},   // スキル（SK1、D15）：1レベルで分かる項目・Ⅱまでのプレイ回数・1日に数える回数・Ⅲまでの日数・化ける地雷の回数と日数・店のスキルの値段・解体新書の値段・楽市楽座の値引き（％）・平清盛の驕りⅠⅡⅢの％・神スキルの隠しミッション（続ける日数・金の★5の数・章の数）・化ける演出（ミリ秒）
   // ↑ lk・tk・kg・aw（Y1、D18。U6 で 23 から移した。どれも仮＝T3）：連携＝見聞の数（G3 の段がないとき）・G3 の段（どれかの章）・最大HP・3人の経験値％／ボスの特効の最大HP／関ヶ原の東軍（家康）の1問の秒・西軍（三成）の最大HP／目覚め＝津田梅子のコンボ・清少納言の回数・三成の1プレイの枚数
  jin:{n:20,time:300,adv:4,sort:3,sup:1,clear:100,fx:2800},   // 入試の陣（N2・N3、v23）：1回の問題数・制限時間（秒）・上級編（型1〜4から）・並べかえ・超上級（見えるときだけ。上級編の分と入れかえ）の問題数・満点のボーナス（EXP、1日1回）・初めての満点の演出（ミリ秒、3000まで）
  allmix:{n:20},   // 全章ミックス（AM1、D46、v44）：1回の問題数（届いたすべての章の Step1 から。20 をこえない＝副塾長の決定。20 をこえる値は 39_allmix.js の amN が 20 にする）
@@ -7057,7 +7063,8 @@ function drawTimer(){
   document.getElementById("tsec").textContent=fmtT(L);
 }
 const hearts=()=>Array.from({length:st.hpMax},(_,i)=>i<st.hp?"♥":`<span class="lost">♥</span>`).join("");
-const comboMul=c=>st.mochi?CFG.m2:c>=CFG.c2?CFG.m2:c>=CFG.c1?CFG.m1:1;
+const comboMul0=c=>st.mochi?CFG.m2:c>=CFG.c2?CFG.m2:c>=CFG.c1?CFG.m1:1;
+const comboMul=c=>{const m=comboMul0(c);return c>=CFG.c2&&typeof lkCb==="function"&&lkCb()?Math.max(m,CFG.sk.lk.cb):m};   // LK1（D77 の2-3）：〈天下統一への道〉は10コンボから ×2.5（望月の栄華の発動中も）
 // CB1（相談74 の2-1）：「○コンボ」・5から「○コンボ　経験値×1.5」・10から（望月の栄華の発動中も）「○コンボ　経験値×2」。「経験値×…」は小さな字（base.css の .combo .cbx）。HTML なので #combo には innerHTML で入れる
 const comboTxt=()=>{if(st.combo<2)return "";const m=comboMul(st.combo);return `${st.combo}コンボ${m>1?`<span class="cbx">　経験値×${m}</span>`:""}`};
 
@@ -7084,6 +7091,7 @@ function show(){
     else body=`<div class="choices">${it.o.map((o,i)=>`<button class="ch txt" data-i="${i}"><b>${KANA[i]}</b><span>${o.t}</span></button>`).join("")}</div>${it.ty!==3?`<div class="decide"><button class="btn" id="decide" disabled>決定（2つ選ぶ）</button></div>`:""}`;
   }
   app.innerHTML=`<div class="bar"><span>${st.idx+1} / ${st.set.length}</span><div class="prog"><i style="width:${st.idx/st.set.length*100}%"></i></div><button class="quit" id="quit">やめる</button></div>
+  ${typeof lkBandHtml==="function"?lkBandHtml():""}
   <div class="hud">${st.timed?`<span class="hp">${hearts()}</span>`:st.ob?`<span></span>`:`<span style="font-size:12px;color:var(--sub)">今日の観測（HPなし）</span>`}<span class="combo ${st.combo>=5?"big":""}" id="combo">${comboTxt()}</span></div>
   ${st.timed||st.ob?`<div class="timer"><div class="tbar" id="tbar"><i></i></div><span class="tsec" id="tsec"></span></div>`:""}
   <div class="card">${head}${body}
@@ -7137,7 +7145,7 @@ function expPct(d,it,reviewed){let p=0;
   return Math.min(CFG.expCap,p)/100}
 // 正解・不正解の共通の処理
 function settle(d,it,ok,ids,dt,opt={}){
-  const now=Date.now(),notes=[];let gain=0,crit=false,goldNew=false,hint4=false,gFirst=false;
+  const now=Date.now(),notes=[];let gain=0,crit=false,goldNew=false,hint4=false,gFirst=false,res0lk="";
   const effs=ids.map(id=>effM(d,id,now)),eff=Math.round(effs.reduce((a,b)=>a+b,0)/effs.length);
   const reviewed=ids.some(id=>st.wrongBefore.includes(id)||d.wrong.includes(id));
   // RV1-2（D61 の2）：答える前のようす。nw＝初めて出た・due＝★を上げる日が来た・rec＝取り戻し（いちばん上の★より下から）・no＝日が来ていない
@@ -7163,13 +7171,16 @@ function settle(d,it,ok,ids,dt,opt={}){
     const fc=HK.crit?HK.crit():null;
     if(v>0&&(fc===null?Math.random()<critRate:fc)){crit=true;v*=2}
     if(!st.kiki)maskKokufuku(d,ids,st.wrongBefore,now);
-    ids.forEach(id=>{const r=mUp(d,id,now,st.kiki);if(r.gold){goldNew=true;st.golds.push(id)}if(r.gfirst)gFirst=true;if(r.hint4)hint4=true;if(r.up&&r.first&&!r.nw)st.fUps.push(id)});   // fUps：その★に初めて届いた問題（お金のスキル。D62 の4）
+    let lkUp=false,lkT="";
+    ids.forEach(id=>{const r=mUp(d,id,now,st.kiki);if(r.up&&r.first)lkUp=true;if(r.gold){goldNew=true;st.golds.push(id)}if(r.gfirst)gFirst=true;if(r.hint4)hint4=true;if(r.up&&r.first&&!r.nw)st.fUps.push(id)});   // fUps：その★に初めて届いた問題（お金のスキル。D62 の4）
     sc=ids.map(id=>stInfo(d,id,pv[id][0],pv[id][1],true,st.kiki,now));
+    if(typeof lkSettle==="function"){const X=lkSettle(d,{base:base+rev,before,cm,cm0:comboMul0(st.combo),crit,pct,reviewed,up:lkUp});if(X){v=X.v;lkT=X.t}}   // LK1（D77 の2-3）：連携の専用の倍（上限 CFG.sk.lk.cap）
+    res0lk=lkT;
     let gb=gFirst?CFG.goldBonus:0;   // D61 の2-6：金の＋10 は、その問題で初めて金になったときだけ
     gain=Math.round(v)+gb;
     st.exp.base+=Math.round(base)-(kRec&&!st.kiki?Math.round(base):0);st.exp.review+=Math.round(rev);st.exp.gold+=gb;
-    const cmx=Math.round(before*cm)-Math.round(before);st.exp.combo+=cmx;if(crit)st.exp.crit+=Math.round(v/2);   // RV1-2：端数の丸めで「スキル」の行が負にならないように
-    st.exp.skill+=gain-gb-Math.round(base)-Math.round(rev)-cmx-(crit?Math.round(v/2):0);
+    const cm0=comboMul0(st.combo),cmx=Math.round(before*cm0)-Math.round(before);st.exp.combo+=cmx;if(crit)st.exp.crit+=Math.round(before*cm0);   // LK1：連携で増えた分（〈天下統一への道〉の×2.5・専用の倍）は「スキル」の行に入れる   // RV1-2：端数の丸めで「スキル」の行が負にならないように
+    st.exp.skill+=gain-gb-Math.round(base)-Math.round(rev)-cmx-(crit?Math.round(before*cm0):0);
     ids.forEach(id=>{if(QBY[id]&&CARDQ.includes(QBY[id])&&effM(d,id,now)>=3&&!d.cards.includes(id)){d.cards.push(id);st.newCards.push(QBY[id].a)}
       if(st.mode==="R"||effM(d,id,now)>=1)d.wrong=d.wrong.filter(x=>x!==id)});
   }else{
@@ -7185,7 +7196,7 @@ function settle(d,it,ok,ids,dt,opt={}){
   wdSettle(d,ok,wdB,notes);   // 和同開珎（15_shop.js）
   save(d);
   st.gain=(st.gain||0)+gain;
-  return{gain,crit,notes,goldNew,hint4,sc,ok,gFirst};
+  return{gain,crit,notes,goldNew,hint4,sc,ok,gFirst,lk:res0lk};
 }
 function afterAnswer(it,ok,res,fbHtml,autoOk){
   if(st.boss)return bossPost(it,ok,res,fbHtml,autoOk);   // ボス戦（B5、12_boss.js）：文字タイル・上級編の文・並べかえの答え合わせのあと
@@ -7199,12 +7210,12 @@ function afterAnswer(it,ok,res,fbHtml,autoOk){
     document.getElementById("next").onclick=()=>{if(!cur.done)finish("over")};fbPlace();return}
   const sl=stLine(res,ok&&autoOk?"auto":"");   // ★の一行（U3、17_hint.js）
   const extra=`${res.notes.map(n=>`<div class="sk">${n}</div>`).join("")}${sl}${res.goldNew?`<div class="gold">金の星が宿った！ ★5${res.gFirst?`（＋${CFG.goldBonus} EXP）`:""}</div>`:""}${res.hint4?`<div class="gold">★4！ 「${GOLD_HINT}」</div>`:""}`;
-  fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}</div>${extra}${fbHtml}</div>`
+  fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}${res.lk?`　<span class="crit lkx">${res.lk}</span>`:""}</div>${extra}${fbHtml}</div>`
     :`<div class="fb ng"><div class="big">× ざんねん</div>${extra}${fbHtml}</div>`;
   fbPlace();   // D47（v48）：答え合わせの枠は画面の下に固定（下に空きを足し、選んだ答えが枠に隠れたら少しスクロール）
   // D47（v48）：正解で自動で次へ進む待ち時間は一言の字数で（fbWait）。待つあいだに画面をタップすると一時停止（fbAuto。v51 から残り時間の線は出さない）。チュートリアルの③は今までどおり go(600)
   if(ok&&autoOk){const go=w=>{adv=setTimeout(next,w)};
-    if(!(typeof tuAnswer==="function"&&tuAnswer(it,ok,res,()=>go(600))))fbAuto(fbWait(fbLen(extra+fbHtml)+(res.crit?fbLen("クリティカル！"):0)),next,0,last);return}   // TU1（D34）：こよみの③が出ているあいだは、自動で次へ進まない（閉じたら 0.6秒で次へ。31_tutorial.js）
+    if(!(typeof tuAnswer==="function"&&tuAnswer(it,ok,res,()=>go(600))))fbAuto(fbWait(fbLen(extra+fbHtml)+(res.crit?fbLen("クリティカル！"):0)+(res.lk?fbLen(res.lk):0)),next,0,last);return}   // TU1（D34）：こよみの③が出ているあいだは、自動で次へ進まない（閉じたら 0.6秒で次へ。31_tutorial.js）
   fbEl.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"つぎへ"}</button></div>`);
   document.getElementById("next").onclick=()=>{clearTimeout(adv);next()};
   fbPlace();   // D47（v48）
@@ -7783,6 +7794,7 @@ function bossShow(){
   const total=BOSSBY[st.boss.id].ty==="streak"?"":` / ${st.set.length}`;
   app.innerHTML=`<div class="bar"><span>${st.idx+1}${total}</span><div class="prog"><i style="width:${BOSSBY[st.boss.id].ty==="streak"?st.boss.streak/CFG.boss.streak*100:st.idx/st.set.length*100}%"></i></div><button class="quit" id="quit">やめる</button></div>
   ${bossHud()}${b5LnHtml()}
+  ${typeof lkBandHtml==="function"?lkBandHtml():""}
   <div class="hud"><span class="hp">${hearts()}</span><span class="combo ${st.combo>=5?"big":""}" id="combo">${comboTxt()}</span></div>
   <div class="timer"><div class="tbar" id="tbar"><i></i></div><span class="tsec" id="tsec"></span></div>
   <div class="card">${head}${body}
@@ -7882,7 +7894,7 @@ function bossAfter(ok,res,fbHtml,autoOk){
     document.getElementById("next").onclick=()=>{if(!cur.done)finish("over")};fbPlace();return}
   const sl=stLine(res,ok&&autoOk&&!last?"auto":"");   // ★の一行（U3、17_hint.js）
   const extra=`${res.notes.map(n=>`<div class="sk">${n}</div>`).join("")}${sl}${res.goldNew?`<div class="gold">金の星が宿った！ ★5（＋${CFG.goldBonus} EXP）</div>`:""}${res.hint4?`<div class="gold">★4！ 「${GOLD_HINT}」</div>`:""}`;
-  fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}</div>${extra}${fbHtml}</div>`
+  fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}${res.lk?`　<span class="crit lkx">${res.lk}</span>`:""}</div>${extra}${fbHtml}</div>`
     :`<div class="fb ng"><div class="big">× ざんねん</div>${extra}${fbHtml}</div>`;
   // D47（v48）：待ち時間は一言の字数で（ボスの途中のひと言も数える）・残り時間の線・タップですぐ次へ
   if(ok&&autoOk&&!last){fbPlace();fbAuto(fbWait(fbLen(extra+fbHtml)+(res.crit?fbLen("クリティカル！"):0)+(st.boss&&st.boss.ln&&st.boss.ln.until>=st.idx?fbLen(st.boss.ln.t):0)),next);return}
@@ -8138,6 +8150,7 @@ function honShow(){
   const d=load(),it=st.set[st.idx],q=it.q,sec=qSec(q),opts=honOpts(it),lim=honSec(d,it);
   st.qLeft=lim;st.qLim=lim;
   app.innerHTML=`<div class="bar"><span>${st.idx+1} / ${st.set.length}</span><div class="prog"><i style="width:${st.idx/st.set.length*100}%"></i></div><button class="quit" id="quit">やめる</button></div>
+  ${typeof lkBandHtml==="function"?lkBandHtml():""}
   <div class="hud"><span class="hp">${hearts()}</span><span class="honlab">${st.tenka?"天下人":"関ヶ原"}</span><span class="combo ${st.combo>=5?"big":""}" id="combo">${comboTxt()}</span></div>
   <div class="timer"><div class="tbar" id="tbar"><i></i></div><span class="tsec" id="tsec"></span></div>
   <div class="card honcard"><div class="tag">${LAB[q.s]}　${sec.name}<span class="nn">${opts.length}択</span></div>${stars(d,q.id)}<p class="lead" style="margin-bottom:4px">${sec.lead}</p><div class="q">${q.q}</div>
@@ -8202,7 +8215,7 @@ function honJudge(b){
   const extra=res.notes.map(n=>`<div class="sk">${n}</div>`).join("")+stLine(res,"hon")+(res.goldNew?`<div class="gold">金の星が宿った！ ★5（＋${CFG.goldBonus} EXP）</div>`:"");
   if(st.hp<=0){fbEl.innerHTML=`<div class="fb ng"><div class="big">× 総くずれ…</div>${extra}${fb}</div><div class="row"><button class="btn" id="next">結果を見る</button></div>`;
     document.getElementById("next").onclick=()=>{if(!cur.done)finish("over")};fbPlace();return}
-  fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}</div>${extra}${fb}</div>`
+  fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}${res.lk?`　<span class="crit lkx">${res.lk}</span>`:""}</div>${extra}${fb}</div>`
     :`<div class="fb ng"><div class="big">× ${b?(gj?"字がちがう":"ざんねん"):"時間切れ"}</div>${extra}${fb}</div>`;
   // 正解は自動で次へ（関ヶ原は速さの勝負）。まちがいは解説を読んでから
   // D47（v48）：枠の置き場所とタップですぐ次へだけ、ほかとそろえる（待ち時間は今のまま。残り時間の線は出さない）
@@ -9643,6 +9656,12 @@ const tileKen=(d,ch)=>{const Qs=Q.filter(q=>tileOk(q)&&(!ch||q.ch===ch));return{
 // マスター版の「文字タイルを必ず出す」：HK.tile が true を返すと、★3・地図の条件を外す（1回の問題数は CFG.tile.max のまま）
 const tileForce=()=>!!(HK.tile&&HK.tile());
 const tileOn=d=>tileForce()||opened(d,"f:map");
+// TL1（D77 の6＝相談77。D59 の1-6 の例外）：今日の観測（"OB"。今日の復習 "R"〈つぼみの回・星の1問のボタン〉も start で "OB" になる）は、日が来た問題（観測の記録 d.ob.q があり次の日が今日まで＝新しい問題でない）のうち、文字タイルに向き（tileOk）★3以上（CFG.tile.s3）の問題を、
+//   1回（1プレイ）CFG.tile.max 問まで文字タイルにする（v72 までのミックスと同じ出し方。日本地図が開いてから＝tileOn）。秒は tileSec のまま。★・経験値・見聞はミックスのタイルと同じ（10 の settle）。
+//   マスター版の「文字タイルを必ず出す」（tileForce）は、★3・日本地図・新しい問題の条件を外す（1回の数は CFG.tile.max のまま）。北極星の章の年の問題は 42_tk.js が tileObOk を包んで数字タイル（2つ合わせて CFG.tile.max 問まで）
+const tileObDue=(d,id,t)=>{const o=obQ(d,id);return !!o&&o.n<=obDay(t)};   // 日が来た（観測の記録があり、次の日が今日まで）。新しい問題・日が来ていない問題（つぼみの回・星の1問のボタンで出る）は入らない
+function tileObOk(d,it,t){return !!it&&it.k==="s1"&&!!it.q&&tileOk(it.q)&&!it.q.noTile&&(tileForce()||tileOn(d)&&tileObDue(d,it.q.id,t)&&effM(d,it.q.id,t)>=CFG.tile.s3)}
+function tileObPick(d,items){const t=Date.now(),pick=sample(items.filter(it=>tileObOk(d,it,t)),CFG.tile.max);return items.map(it=>pick.includes(it)?{...it,tile:true}:it)}
 // start() の頭で呼ぶ：ミックス・ショートは条件に合う問題を CFG.tile.max 問まで、今日の復習・苦手だけはタイルでまちがえた問題を文字タイルにする
 function tilePick(d,mode,items){
   if(mode==="ALL"||mode==="SHORT"){
@@ -9651,12 +9670,14 @@ function tilePick(d,mode,items){
     const pick=sample(cand,CFG.tile.max);
     return items.map(it=>pick.includes(it)?{...it,tile:true}:it);
   }
-  if(mode==="OB")return items;   // RV1-2（D59 の1-6）：今日の観測は Step1 の選ぶ問題だけ
+  if(mode==="OB")return tileObPick(d,items);   // TL1（D77 の6）：今日の観測は、日が来た★3以上の問題を1回 CFG.tile.max 問まで（RV1-2〈D59 の1-6〉では Step1 の選ぶ問題だけだった）
   if(mode==="R"||mode==="WEAK")return items.map(it=>it.k==="s1"&&tileOk(it.q)&&d.tw.includes(it.q.id)?{...it,tile:true}:it);
   return items;
 }
 // 制限時間：ふつうの秒（CFG.sec）に、字数×CFG.tile.perChar を足す（05_quiz.js の secOf から呼ぶ）
 const tileSec=q=>CFG.sec[q.s]+CFG.tile.perChar*[...q.a].length;
+// TL1：今日の観測の時間切れ（10 の obTimeUp）で、文字タイル・数字タイルのボタンも押せない見た目にする（押しても st.running で受けつけないのは前から）
+{const _t=obTimeUp;obTimeUp=function(){const on=!!(st&&st.ob&&st.running);const r=_t.apply(this,arguments);if(on)app.querySelectorAll(".tlp,.tlb,.tlc,.tkd,#tlGo").forEach(x=>x.disabled=true);return r}}
 
 // パネルを作る（文字タイル.md の1〜6と「似た字の表（確定）」のパネルの作り方の細かい所）
 function tilePanel(q){
@@ -9912,7 +9933,7 @@ function grBody(g,anim){
   return `<div class="grpw">${grPentaSvg(L.v,P&&P.v,anim)}</div>
 <div class="grleg">${P?`<span><i class="c"></i>今回（Lv${L.lv}・${grDate(L.t)}）</span><span><i class="p"></i>前回（Lv${P.lv}・${grDate(P.t)}）</span>`:`<span><i class="c"></i>Lv${L.lv}・${grDate(L.t)}</span>`}</div>
 <table class="grtbl">${GR_AX.map(([nm,ds],i)=>{const v=L.v[i],pv=P&&P.v[i],up=v!=null&&pv!=null&&v>pv;return `<tr${up?' class="up"':""}><td><b>${nm}</b></td><td>${v==null?"？":v}${up?` <span class="grup">⤴${v-pv}</span>`:""}</td><td>${ds}</td></tr>`}).join("")}</table>
-${L.kb?`<p class="grkb">見聞 <b>${L.kb[0]}</b>／${L.kb[1]}${P&&P.kb&&L.kb[0]>P.kb[0]?` <span class="grup">⤴${L.kb[0]-P.kb[0]}</span>`:""}<small>初めて正解した中身の数（軸には入れない。同じ日でも広がる）</small></p>`:""}
+${L.kb?`<p class="grkb">見聞 <b>${L.kb[0]}</b>／${L.kb[1]}${P&&P.kb&&L.kb[0]>P.kb[0]?` <span class="grup">⤴${L.kb[0]-P.kb[0]}</span>`:""}${typeof KB_Q!=="undefined"?KB_Q:""}<small>初めて正解した中身の数（軸には入れない。同じ日でも広がる）</small></p>`:""}
 ${L.why==="ch"?`<p class="grnote">新しい章の問題が加わったので、割合はいったん小さくなる（のびしろが広がった）。前回の形は重ねていない。</p>`:""}
 <p class="grnote">どの軸も★で決まる（日をあけて思い出すほどのびる）。次の五角形は、Lv${nx}${nr?`「${nr[1]}」`:""}になったとき${CFG.ch.length>1||grChN()>1?"か、新しい章が届いたとき":""}。</p>`;
 }
@@ -9934,10 +9955,21 @@ function grResultHtml(d,before,after){
 // メニューの下のリンク「成長の五角形」：最後に出た五角形（中身は次の節目まで変わらない）
 function grView(){
   const d=load();grR(d);
-  if(!d.gr.last)return popup(`<div class="tag">成長の五角形</div><div class="grpw">${grPentaSvg([null,null,null,null,null],null,false)}</div>
-<p class="grnote">まだ五角形はありません。${opened(d,"f:map")?"次のプレイの結果画面に":"日本地図が使えるようになったら、結果画面に"}最初の五角形が出ます（覚える・保つ・見分ける・並べる・書くの5つ。どれも★で決まる）。そのあとは、ランクが上がるたびに出ます。</p>`);
-  return popup(`<div class="tag">成長の五角形</div>${grBody(d.gr,false)}`);
+  if(!d.gr.last)return popup(`<div class="tag">成長の五角形</div>${grSrHtml(null,`<p>まだ五角形はありません。${opened(d,"f:map")?"次のプレイの結果画面に":"日本地図が使えるようになったら、結果画面に"}最初の五角形が出ます（覚える・保つ・見分ける・並べる・書くの5つ。どれも★で決まる）。そのあとは、ランクが上がるたびに出ます。</p>`)}<div class="grpw">${grPentaSvg([null,null,null,null,null],null,false)}</div>`);   // LK1（D77 の3）：まだないときも、しるべの絵と今の説明の文
+  return popup(`<div class="tag">成長の五角形</div>${grSrHtml(d.gr)}${grBody(d.gr,false)}`);
 }
+// LK1（D77 の3）：五角形の箱のいちばん上に、しるべが常駐（初見の説明のあとも毎回）。文は決定の3 と LK1 の文の一覧の6（副塾長 2026-12-02 18:47「おすすめで」）
+const GR_SR={new:"これが今の、おぬしの形じゃ。",ch:"新しい章が届いて、のびしろが広がったのう。",same:"前の五角形と、同じ形じゃのう。",up:(a,n)=>`前の五角形より、『${a}』が${n}のびたのう。`,
+ all:"どの軸も、いちばん上まで届いておる。",low:["『覚える』は、今日の観測で日をあけて思い出すとのびる。","『保つ』は、★4の星を日をあけて思い出し、金の★5にするとのびる。",
+ "『見分ける』は、上級編のテーマに挑戦するとのびる。","『並べる』は、上級編の並べかえに挑戦するとのびる。","『書く』は、今日の観測に出る文字タイルで書くとのびる。"]};
+function grSrLines(g){if(!g||!g.last)return [];const L=g.last,P=L.why==="ch"?null:g.prev,a=[];
+  if(L.why==="ch")a.push(GR_SR.ch);else if(!P)a.push(GR_SR.new);
+  else{let bi=-1,bn=0;L.v.forEach((v,i)=>{const pv=P.v&&P.v[i];if(v!=null&&pv!=null&&v-pv>bn){bn=v-pv;bi=i}});a.push(bi<0?GR_SR.same:GR_SR.up(GR_AX[bi][0],bn))}
+  const ok=L.v.map((v,i)=>[v,i]).filter(x=>x[0]!=null);
+  if(ok.length){if(ok.every(x=>x[0]>=100))a.push(GR_SR.all);else{const lo=ok.reduce((m,x)=>x[0]<m[0]?x:m);a.push(GR_SR.low[lo[1]])}}
+  return a}
+function grSrHtml(g,txt){if(typeof srHtml!=="function")return txt?`<p class="grnote">${txt.replace(/<[/]?p>/g,"")}</p>`:"";const a=grSrLines(g);
+  return `<div class="grsr">${srHtml("normal",txt||a.map(t=>`<p>${t}</p>`).join(""),{cls:"grsrb"})}</div>`}
 
 /* --- マスター版の操作から呼ぶもの（本番では呼ばない） --- */
 function grForce(){const d=load();grR(d);d.gr.force=1;save(d)}       // 次の結果画面で必ず五角形を出す
@@ -10064,7 +10096,9 @@ function kbStageCheck(d){const ev=[];
      st：段の番号（KB_STAGE の番号）／scope："ch"＝その章の段（小話・もう一歩）、"max"＝どれかの章の段（連携など章によらないもの）
    使えるかは kbUnlocked(d,key,章)。段に届いた結果画面の知らせに「○○が使えるようになった」の行が自動で並ぶ（vb を付けると「使える」の代わりにその言い方。こよみの小話は vb:"聞ける"＝相談26）。
    KB_HOOK.push((d,ev)=>"…html…")：段が進んだとき（ev={ch,from,to}）に呼ばれ、返した html を知らせの中に足す（CH2 の案内キャラの一言など）。 */
-const KB_UNLOCK=[],KB_HOOK=[],KB_RESHOOK=[];   // KB_RESHOOK.push((d,{gain,ev})=>"…html…")：見聞が広がった結果画面（帯のすぐ下）に足す
+const KB_UNLOCK=[],KB_HOOK=[],KB_RESHOOK=[];
+// LK1（D77 の4）：見聞の［？］（★の［？］＝06 の HL_Q と同じ形）。押すと見聞の段の箱
+const KB_Q=`<button class="stq hlq kbq" type="button" onclick="kbStHelp()" aria-label="見聞のしくみ">？</button>`;   // KB_RESHOOK.push((d,{gain,ev})=>"…html…")：見聞が広がった結果画面（帯のすぐ下）に足す
 function kbUnlocked(d,key,ch){const u=KB_UNLOCK.find(x=>x.key===key);if(!u)return false;
   return (u.scope==="ch"?kbStage(d,ch||chCur()):kbStageMax(d))>=u.st}
 // その段で使えるようになったもの（知らせ・段の一覧で使う）。before は前の記録 kb.st の写し
@@ -10093,7 +10127,8 @@ function kbStHelp(ch){
     return `<tr class="${i===s?"on":i<s?"got":""}"><td><i class="kbsw" style="background:${KB_STAGE[i][4]}"></i></td><td><b>${KB_STAGE[i][0]}</b>　${i?`<ruby>${KB_STAGE[i][1]}<rt>${KB_STAGE[i][2]}</rt></ruby>`:"生成り"}${un(i).map(u=>`<br><small>${u.nm}が${u.vb||"使える"}ようになる</small>`).join("")}</td><td>${need}</td></tr>`};
   return popup(`<div class="tag">見聞の段</div>
   <p class="stone">${chFull(ch)}：見聞 <b>${n}</b>／${t}（${t?Math.floor(n/t*100):0}%）</p>
-  <p class="stsub">見聞は、初めて正解した中身の数（基本の問題・上級編の文・並べかえの出来事・文字タイル）。同じ問題のくり返しでは増えず、忘れても減らない。章ごとに見聞が増えると段が進み、ホームの背景の色が変わる。段は下がらない。</p>
+  <p class="stsub">見聞は、初めて正解した中身の数（基本の問題・上級編の文・並べかえの出来事・文字タイル）。忘れても減らない。章ごとに見聞が増えると段が進み、ホームの背景の色が変わる。段は下がらない。</p>
+  <p class="stsub kbhow">見聞を広げるには：まだ正解したことのない問題に正解する（今日の観測の新しい問題・上級編・並べかえ・文字タイル）。同じ問題をくり返しても広がらない。</p>
   <table class="kbsttbl">${KB_STAGE.map((_,i)=>i===KB_NIJI&&chNone(ch,"sz")?"":row(i)).join("")}</table>
   ${s===KB_NIJI&&dull?`<p class="stsub">今は★が下がって星座の虹がうすれているので、虹が少しくすんでいる（段はそのまま）。</p>`:""}`);
 }
@@ -11053,7 +11088,7 @@ function skills(){
   skStarBind();
   spBind();   // SP1：取得する・徳政令で手放す
   app.querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>{const k=b.dataset.eq,d2=load();
-    if(eqd(d2,k))d2.eq=d2.eq.filter(x=>x!==k);else if(d2.eq.length<slots(d2))d2.eq.push(k);save(d2);skills()});
+    if(eqd(d2,k))d2.eq=d2.eq.filter(x=>x!==k);else if(d2.eq.length<slots(d2))d2.eq.push(k);const lkN=skLkEqNew(d2);save(d2);skills();if(lkN)skLkEqFx(lkN)});   // LK1（D77 の2-1）：付けてそろったその場で見つける
   document.getElementById("back").onclick=menu;backBar("スキル");
   document.getElementById("skQ").onclick=()=>popup(`<div class="tag">スキル</div><p style="font-size:14px;margin-top:10px">${lead}</p><p style="font-size:13px;color:var(--sub);margin-top:8px">${spBoxTxt(d)}</p><div class="cbsk"><p>コンボ：続けて正解した数。5コンボで経験値1.5倍、10コンボで2倍。まちがえると0にもどる。</p><p>クリティカル：正解したとき、ときどき経験値が2倍になること。あわてずに答えると出やすい。</p><p>くわしくは、［その他］の「天文台の手引き」。</p></div>`);   // SS1（S7）。CB1（相談74 の2-4）：コンボとクリティカルの3行（.cbsk。css は tebiki.css）
   app.querySelectorAll(".skfold").forEach(x=>x.ontoggle=()=>{const F=x.classList.contains("spfold")?SP_FOLD:SK_FOLD;x.open?F.add(x.dataset.ch):F.delete(x.dataset.ch)});   // UI2（T8）：取得できるスキルのたたんだ行（.spfold）は SP_FOLD
@@ -11116,14 +11151,15 @@ const SK_LK=[
  {no:"L06",nm:"源平の戦い",ks:["yoritomo","yoshitsune"],t:"兄の頼朝と弟の義経は、力を合わせて平氏をほろぼした（のちに対立した）。"},
  {no:"L07",nm:"鎌倉幕府をたおす",ks:["takauji","godaigo"],t:"尊氏は後醍醐天皇に味方して鎌倉幕府をたおした（のちに対立した）。"},
  {no:"L08",nm:"長篠の戦い",ks:["nobunaga","ieyasu"],t:"長篠の戦いで、信長は家康の軍とともに武田勝頼の軍を破った。"},
- {no:"L09",nm:"天下統一",ks:["nobunaga","hideyoshi","ieyasu"],t:"信長が天下統一への道を切り開き、秀吉が全国の統一をなしとげ、家康が江戸幕府を開いて天下を固めた。"},
+ {no:"L09",nm:"天下統一への道",ks:["nobunaga","hideyoshi","ieyasu"],t:"信長が天下統一への道を切り開き、秀吉が全国の統一をなしとげ、家康が江戸幕府を開いて天下を固めた。"},
  {no:"L10",nm:"秀吉の家臣",ks:["hideyoshi","mitsunari"],t:"三成は若いころから秀吉に仕え、秀吉の政治を支えた。"},
- {no:"L11",nm:"岩倉使節団",ks:["iwakura","okubo"],t:"1871年、岩倉具視が率いた使節団に、大久保利通も副使として加わった。"},
- {no:"L12",nm:"岩倉使節団",ks:["iwakura","tsuda"],t:"1871年、岩倉具視が率いた使節団といっしょに、津田梅子は6才で留学生としてアメリカへわたった。"},
- {no:"L13",nm:"岩倉使節団",ks:["okubo","tsuda"],t:"1871年、同じ岩倉使節団で、大久保利通は副使として、津田梅子は留学生として出発した。"},
+ {no:"L11",nm:"大使と副使",ks:["iwakura","okubo"],t:"1871年、岩倉具視が率いた使節団に、大久保利通も副使として加わった。"},
+ {no:"L12",nm:"大使と留学生",ks:["iwakura","tsuda"],t:"1871年、岩倉具視が率いた使節団といっしょに、津田梅子は6才で留学生としてアメリカへわたった。"},
+ {no:"L13",nm:"副使と留学生",ks:["okubo","tsuda"],t:"1871年、同じ岩倉使節団で、大久保利通は副使として、津田梅子は留学生として出発した。"},
  {no:"L14",nm:"岩倉使節団",ks:["iwakura","okubo","tsuda"],t:"1871年、3人とも岩倉使節団で欧米へわたった（岩倉は大使、大久保は副使、津田梅子は留学生）。"},
  {no:"L15",nm:"占領と改革",ks:["yoshida","macarthur"],t:"マッカーサーが日本の占領と改革を指揮したころ、吉田茂は首相として日本の立て直しにあたった。"},
- {no:"L16",nm:"吉田内閣",ks:["yoshida","sato"],t:"佐藤栄作は、首相の吉田茂の内閣で大臣などをつとめた。"}
+ {no:"L16",nm:"吉田内閣",ks:["yoshida","sato"],t:"佐藤栄作は、首相の吉田茂の内閣で大臣などをつとめた。"},
+ {no:"L17",nm:"祖父と孫の改革",ks:["yoshimune","kakoimai"],t:"松平定信は徳川吉宗の孫で、祖父の享保の改革を手本に寛政の改革を行った。"}   // LK1（D77 の2-2。副塾長 18:34「おすすめで」）
 ];
 /* 連携で目覚めるスキル（副塾長の提案 2026-11-18 16:56、「すべておすすめで」17:30）。単発の効き目はそのまま。ゆかりのある人物とそろうと、目覚めた効き目が足される */
 const SK_AW={
@@ -11165,8 +11201,8 @@ const SK_HONIN={himiko:"himiko",taishi:"kikiwake",ganjin:"fukutsu",michinaga:"mo
 const skOn=(d,k)=>!!SK[k]&&(SK[k].ty==="slot"?eqd(d,k):owns(d,k));
 // 見聞の段（G3）で使えるようになる。G3 がないときは見聞の数で
 if(typeof KB_UNLOCK!=="undefined")KB_UNLOCK.push(
- {key:"renkei2",nm:"2人の連携ボーナス",get st(){return CFG.sk.lk.st2},scope:"max",ds:"ゆかりのある2人のスキルをいっしょに付けると、最大HP＋1"},
- {key:"renkei3",nm:"3人の連携ボーナス",get st(){return CFG.sk.lk.st3},scope:"max",ds:"ゆかりのある3人のスキルをいっしょに付けると、最大HP＋1・経験値＋5％"});
+ {key:"renkei2",nm:"2人の連携ボーナス",get st(){return CFG.sk.lk.st2},scope:"max",get ds(){return `ゆかりのある2人のスキルをいっしょに付けると、経験値＋${CFG.sk.lk.exp2}％（♥の勝負では最大HP＋${CFG.sk.lk.hp}も）`}},   // LK1
+ {key:"renkei3",nm:"3人の連携ボーナス",get st(){return CFG.sk.lk.st3},scope:"max",get ds(){return `ゆかりのある3人のスキルをいっしょに付けると、経験値＋${CFG.sk.lk.exp}％と、その組だけの効き目（♥の勝負では最大HP＋${CFG.sk.lk.hp}も）`}});   // LK1
 function skLkOpen(d,n){if(HK.lkOpen)return HK.lkOpen(d,n);
   if(typeof kbUnlocked==="function"&&typeof KB_UNLOCK!=="undefined")return kbUnlocked(d,n>=3?"renkei3":"renkei2");
   return !!d.kb&&skKbN(d)>=(n>=3?CFG.sk.lk.kb3:CFG.sk.lk.kb2)}
@@ -11183,8 +11219,12 @@ function skLk(d){if(!skLkOpen(d,2))return null;const o3=skLkOpen(d,3);let best=n
     if(!best||L.ks.length>best.ks.length)best=L});
   return best}
 const skLkHP=d=>skLk(d)?CFG.sk.lk.hp:0;
-const skLkExp=d=>{const L=skLk(d);return L&&L.ks.length>=3?CFG.sk.lk.exp:0};
-const skLkEf=L=>st&&st.ob?(L.ks.length>=3?`経験値＋${CFG.sk.lk.exp}％`:""):`最大HP＋${CFG.sk.lk.hp}${L.ks.length>=3?`・経験値＋${CFG.sk.lk.exp}％`:""}`;   // RV1-2（D62 の2-4）：観測では最大HP＋1 を出さない
+const skLkExp=d=>{const L=skLk(d);return L?(L.ks.length>=3?CFG.sk.lk.exp:CFG.sk.lk.exp2):0};   // LK1（D77 の2-3）：2人の組も経験値＋（観測でも）
+// LK1（D77 の2-3）：3人の組だけの効き目（文は LK1 の文の一覧の2-1。副塾長 2026-12-02 18:47「おすすめで」）
+const SK_LKSP={L03:()=>`まえにまちがえた問題に正解すると、その問題の経験値×${CFG.sk.lk.mul}`,L09:()=>`${CFG.c2}コンボからは、コンボの経験値×${CFG.sk.lk.cb}`,L14:()=>`★が初めて上がった問題（初めて正解した問題も）の経験値×${CFG.sk.lk.mul}`};
+const skLkSp=L=>L&&SK_LKSP[L.no]?SK_LKSP[L.no]():"";
+// 効き目の行。ob＝true：今日の観測の形（♥なし）・false：♥の勝負の形・なし：今のプレイ（st.ob）で決める
+const skLkEf=(L,ob)=>{if(ob===undefined)ob=!!(st&&st.ob);const t=`経験値＋${L.ks.length>=3?CFG.sk.lk.exp:CFG.sk.lk.exp2}％${skLkSp(L)?`・${skLkSp(L)}`:""}`;return ob?t:`最大HP＋${CFG.sk.lk.hp}・${t}`};   // RV1-2（D62 の2-4）：観測では最大HP＋1 を出さない
 const skLkWho=L=>L.ks.map(k=>skWho(k)).join("・");
 // 連携で目覚めているか（付けていて、ゆかりのある人物がそろい、2人の連携が使えるとき）。発動している連携の組とは別に見る
 const skAwL=(d,k)=>SK_LK.find(L=>L.ks.includes(k)&&L.ks.every(x=>skOn(d,x)))||null;
@@ -11196,6 +11236,22 @@ function skAwHtml(d,k){if(!SK_AW[k])return "";const S=d.sk||{},seen=S.aw&&S.aw[k
 // プレイの1問目に出す一行（10 の show の skBtns から）
 function skLkLine(d){const L=skLk(d),aw=Object.keys(SK_AW).filter(k=>skAw(d,k));if(!L&&!aw.length)return "";
   return `<div class="sklk">${L?`<b>連携〈${L.nm}〉</b>${skLkWho(L)}：${L.t}<span class="ef">${skLkEf(L)}</span>`:""}${aw.map(k=>`<span class="awk">${SK[k].name}が目覚めている</span>`).join("")}</div>`}
+
+// LK1（D77 の2-3）：プレイの間の連携（付け方はプレイの途中で変わらないので、最初に1回だけ見る）
+function lkNow(){if(!st)return null;if(!("lkL" in st)){try{st.lkL=skLk(load())}catch(e){st.lkL=null}}return st.lkL}
+const lkCb=()=>{const L=lkNow();return !!L&&L.no==="L09"};   // 〈天下統一への道〉：10コンボからコンボの倍を ×2.5（10 の comboMul）
+// 問題の画面の上の金の帯（連携が発動しているプレイの全部の問題）
+function lkBandHtml(){const L=lkNow();return L?`<div class="lkrband">連携〈${L.nm}〉</div>`:""}
+// 1問の経験値（10 の settle から。正解・経験値のあるときだけ）。専用の倍はコンボ・クリティカルと重ねて ×cap まで。連携の分を st.lkX に足す
+function lkSettle(d,o){const L=lkNow();if(!L||!(o.base>0))return null;
+  const C=CFG.sk.lk,cf=o.crit?2:1;let m=o.cm*cf,t="";
+  if(L.no==="L03"&&o.reviewed){m*=C.mul;t=`連携！　経験値×${C.mul}`}
+  if(L.no==="L14"&&o.up){m*=C.mul;t=`連携！　経験値×${C.mul}`}
+  if(L.no==="L09"&&st.combo===CFG.c2)t=`連携！　ここから、コンボの経験値×${C.cb}`;
+  m=Math.min(m,Math.max(C.cap,o.cm*cf));
+  const v=o.before*m,lp=skLkExp(d)/100,vNo=o.base*(1+Math.max(0,o.pct-lp))*o.cm0*cf;
+  st.lkX=(st.lkX||0)+Math.max(0,Math.round(v)-Math.round(vNo));
+  return {v,t}}
 
 /* --- ボス戦（B5 が 12_boss.js から呼ぶ） --- */
 // 特効：{ks:[効いているスキル], lines:[一行の html], hp:足す最大HP}。なければ null
@@ -11240,15 +11296,24 @@ function skLkFinish(d,why,html,fx){
   Object.keys(SK_AW).forEach(k=>{if(skAw(d,k)&&!S.aw[k]){S.aw[k]=Date.now();
     html.push(`<div class="get sklkget"><div class="k">スキルが目覚めた！</div><div class="v">${SK[k].name}</div><div class="s">${SK_AW[k].ds}</div></div>`);
     fx.push({k:"skaw",cls:"",t:"スキルが目覚めた！",v:SK[k].name,s:SK_AW[k].ds})}});
+  if(why!=="over"&&st&&st.lkX>0)html.push(`<div class="skline">連携のおかげ：経験値＋${Math.round(st.lkX)}</div>`);   // LK1（D77 の2-3）
   if(skAw(d,"mitsunari")&&st&&st.before){const nU=new Set(st.fUps||[]).size,g=Math.min(nU,CFG.sk.aw.mitsu);
     if(g){const w=wdR(d);w.n+=g;w.got+=g;html.push(`<div class="skline">${SK.mitsunari.name}（目覚め）：★が初めて上がった問題が${nU}問あったので、和同開珎＋${g}</div>`)}}
 }
+// LK1（D77 の2-1）：スキルの画面で付けて、初めてそろったその場で見つける（d.sk.lk に記録）。2回目からは何もしない
+function skLkEqNew(d){if(!skLkOpen(d,2))return null;const L=skLk(d);if(!L)return null;skR(d);const S=d.sk;S.lk=S.lk||{};if(S.lk[L.no])return null;S.lk[L.no]=Date.now();return L}
+// 全画面（スポットライト。止めている版では今の演出の箱）。ほかの重なり（EQ1 の案内・初見の説明・演出）が閉じてから。出せなかったら記録を戻す（結果画面で見つける）
+function skLkEqFx(L){const f={k:"sklk",cls:"",t:"新しい連携を見つけた！",v:`〈${L.nm}〉${skLkWho(L)}`,s:L.t,lkEf:`効き目：${skLkEf(L,true)}`};
+  const busy=()=>(typeof EQG!=="undefined"&&EQG)||!!document.querySelector(".nwsp,.fx,.dlg,.tu,.shk.shkin,.kjnw");
+  let n=0;const go=()=>{if(busy()){if(++n<200)return setTimeout(go,300);const d=load();if(d.sk&&d.sk.lk){delete d.sk.lk[L.no];save(d)}return}
+    if(typeof spotOn==="function"&&spotOn()&&typeof spRun==="function")spRun([f]);else if(typeof playFx==="function")playFx([{k:"sklk",cls:"",t:f.t,v:f.v,s:`${f.s}（${f.lkEf}）`}])};
+  setTimeout(go,120)}
 // スキルの画面の「連携ボーナス」の枠
 function skLkBox(d){const S=d.sk||{},f=S.lk||{},n=Object.keys(f).length,L=skLk(d);
-  if(!skLkOpen(d,2))return `<div class="branch sklkbox"><h3>連携ボーナス<small>まだ使えない</small></h3><p class="hint">ゆかりのある人物のスキルをいっしょに付けると、連携ボーナスが使える。${skLkNeed(d,2)}。</p></div>`;
-  const list=SK_LK.map(x=>f[x.no]?`<div class="sklkc"><b>〈${x.nm}〉</b>${skLkWho(x)}<small>${x.t}</small></div>`:`<div class="sklkc lock"><b>？？？</b><small>${x.ks.length}人の組</small></div>`).join("");
+  if(!skLkOpen(d,2))return `<div class="branch sklkbox"><h3>連携ボーナス<small>まだ使えない</small></h3><p class="hint">ゆかりのある人物のスキルをいっしょに付けると、連携ボーナスが使える。${skLkNeed(d,2)}${typeof KB_Q!=="undefined"?KB_Q:""}。</p></div>`;
+  const list=SK_LK.map(x=>f[x.no]?`<div class="sklkc"><b>〈${x.nm}〉</b>${skLkWho(x)}<small>${x.t}</small>${skLkSp(x)?`<small class="lksp">この組だけの効き目：${skLkSp(x)}</small>`:""}</div>`:`<div class="sklkc lock"><b>？？？</b><small>${x.ks.length}人の組</small></div>`).join("");
   return `<div class="branch sklkbox"><h3>連携ボーナス<small>見つけた連携 ${n}／${SK_LK.length}</small></h3>
-   ${L?`<div class="sklk now"><b>今の付け方で発動：連携〈${L.nm}〉</b>${skLkWho(L)}：${L.t}<span class="ef">${skLkEf(L)}</span></div>`:`<p class="hint">ゆかりのある人物のスキルを、いっしょに付けてみよう（1つは枠に付けるスキル）。2人の組は${skLkEf({ks:[1,2]})}、3人の組は${skLkEf({ks:[1,2,3]})}${skLkOpen(d,3)?"":`（3人の組は、${skLkNeed(d,3)}）`}。</p>`}
+   ${L?`<div class="sklk now"><b>今の付け方で発動：連携〈${L.nm}〉</b>${skLkWho(L)}：${L.t}<span class="ef">${skLkEf(L,false)}</span></div>`:`<p class="hint">ゆかりのある人物のスキルを、いっしょに付けてみよう（1つは枠に付けるスキル）。2人の組は経験値＋${CFG.sk.lk.exp2}％、3人の組は経験値＋${CFG.sk.lk.exp}％と、その組だけの効き目。♥の勝負では、どちらも最大HP＋${CFG.sk.lk.hp}${skLkOpen(d,3)?"":`（3人の組は、${skLkNeed(d,3)}${typeof KB_Q!=="undefined"?KB_Q:""}）`}。</p>`}
    <details class="sklkall"><summary>連携の図鑑（${n}／${SK_LK.length}）</summary>${list}</details></div>`}
 // マスター版から：三成をわたす・連携と目覚めの記録を消す
 function skMitsuGive(){const d=load();skR(d);skGet(d,"mitsunari");save(d)}
@@ -11633,7 +11698,7 @@ function koTales(){
     return ok?`<li>${KO_TALE[ch][i]}</li>`:`<li class="kolock">？？？　${chNo(ch)}の見聞が${KB_STAGE[s][0]}に届くと聞ける</li>`};
   const chs=chList().filter(ch=>KO_TALE[ch]);
   const once=["blue","hi","tana1","tana2"].filter(x=>KO_ONCE[x]&&(k.f[x]||k.tk.includes(x))).map(x=>`<li>${KO_ONCE[x]}</li>`).join("");
-  return popup(`<div class="tag">こよみの小話</div>${koHtml("normal","見聞が広がると、小話がひとつずつ増えるよ。")}${typeof kkTalesHtml==="function"?kkTalesHtml(d):""}
+  return popup(`<div class="tag">こよみの小話</div>${koHtml("normal","見聞が広がると、小話がひとつずつ増えるよ。"+(typeof KB_Q!=="undefined"?KB_Q:""))}${typeof kkTalesHtml==="function"?kkTalesHtml(d):""}
   ${chs.map(ch=>`<div class="kotch"><b>${chFull(ch)}</b><ul>${KO_TALE[ch].map((_,i)=>row(ch,i)).join("")}</ul></div>`).join("")}
   ${once?`<div class="kotch"><b>星と字の小話</b><ul>${once}</ul></div>`:""}`);
 }
@@ -13998,6 +14063,9 @@ function hmMoreDotSync(){try{const b=document.getElementById("toMore");if(!b||!b
   b.classList.remove("isnew");const x=b.querySelector(":scope>.nwdot");if(x)x.remove()}catch(e){}}
 if(typeof koTales==="function"){const f=koTales;koTales=function(){const r=f.apply(this,arguments);hmMoreDotSync();return r}}
 if(typeof kkTechoView==="function"){const f=kkTechoView;kkTechoView=function(){const r=f.apply(this,arguments);hmMoreDotSync();return r}}
+// 相談77（MD2）：［その他］から開いたどの箱（成長の五角形・小話・手帳・これから足す箱）も、閉じたときにホームの［その他］の印を見直す。
+// 箱ごとに包まず、箱（body の直下の .dlg）がページから外れたら1回見る（理由が残っていれば hmMoreDotSync は外さない。ホームでないときは何もしない）
+new MutationObserver(rs=>{for(const r of rs)for(const n of r.removedNodes)if(n.nodeType===1&&n.classList.contains("dlg")){hmMoreDotSync();return}}).observe(document.body,{childList:true});
 
 /* --- 一覧の画面の外側：カード＋下の「もどる」＋上の「← もどる」の帯（06 の backBar） --- */
 function hmSub(name,html,bind){
@@ -14088,7 +14156,7 @@ const TB_TXT={nm:"天文台の手引き",sub:"使い方をもう一度読める"
   tu:"はじめのチュートリアル",tuSub:"初めて開いたときの、こよみの案内",
   shk:"画面ごとの説明",shkLead:["一度見た説明を、もう一度読めます。","まだ見ていない説明は「？？？」です。"],cnt:"読める説明",
   grp:{A:"画面",B:"問題の形",C:"演出と知らせ"},who:{ko:"こよみ",sr:"しるべ",fm:"ふみ"},no:"？？？",
-  star:"★のしくみ（記憶の灯）",close:"とじる",next:"タップで次へ"};
+  star:"★のしくみ（記憶の灯）",kb:"見聞と見聞の段",close:"とじる",next:"タップで次へ"};
 // 説明の名前（並べる順）。ここにない SHK の説明は「演出と知らせ」の最後に、マスター版の名前（SHK_NM）で並べる
 const TB_LIST=[
  ["A",[["map","日本地図"],["shop","店"],["tana","星祭りの棚"],["skill","スキルの画面"],["zukan","図鑑"],["penta","成長の五角形"],["boss","試験官との勝負"],["seki","関ヶ原"],["tenka","天下人"],["sj","問答の間"],["sjb","図鑑のカードの裏"]]],
@@ -14156,10 +14224,11 @@ function tbShk(k){
 // CB1（相談74 の2-3）：天文台の手引きの「コンボとクリティカル」の1枚（文は決定の文書の2-3。1文字も変えない）。popup で出すだけで、記録は書かない
 const CB_TXT={nm:"コンボとクリティカル",cb:"コンボ",cr:"クリティカル",
  cbL:["続けて正解した数。問題の画面の右上に出る。","5コンボから、その問題の経験値が1.5倍。10コンボからは2倍。","まちがえたり、時間切れになったりすると、0にもどる。コンボを守るスキルもある。"],
+ cbL2:()=>`連携〈天下統一への道〉が発動していると、${CFG.c2}コンボからは${CFG.sk.lk.cb}倍。`,   // LK1（D77。LK1 の文の一覧の5）
  crL:["正解したとき、ときどき、その問題の経験値が2倍になる。「クリティカル！」と出る。","コンボの倍と重なる（10コンボのときなら4倍）。","あわてずに答えると、出やすくなる。"],
  end:"どちらも、増えるのは経験値だけ。★の上がり方は変わらない。"};
 function cbHelp(){const L=a=>`<ul class="stdn cbl">${a.map(t=>`<li>${t}</li>`).join("")}</ul>`;
-  return popup(`<div class="tag">${CB_TXT.nm}</div><div class="cbhelp"><h4>${CB_TXT.cb}</h4>${L(CB_TXT.cbL)}<h4>${CB_TXT.cr}</h4>${L(CB_TXT.crL)}<p class="stsub cbend">${CB_TXT.end}</p></div>`)}
+  return popup(`<div class="tag">${CB_TXT.nm}</div><div class="cbhelp"><h4>${CB_TXT.cb}</h4>${L(CB_TXT.cbL.concat(CB_TXT.cbL2?[CB_TXT.cbL2()]:[]))}<h4>${CB_TXT.cr}</h4>${L(CB_TXT.crL)}<p class="stsub cbend">${CB_TXT.end}</p></div>`)}
 
 /* --- ページ --- */
 const TB_FOLD_T=n=>`まだ見ていない説明　${n}${tsuKo(n)}`;   // HL1（D68 の3-4。確認4＝副塾長 2026-12-01「おすすめで」）   // UI2（T8）：たたんだ行の文（副塾長の確認を取る文）
@@ -14173,9 +14242,10 @@ function tbView(){
   hmSub(TB_TXT.nm,`<div class="card hmsub tbpage"><div class="tag">${TB_TXT.nm}</div><p class="tbapp">${TB_TXT.app}</p><p class="lead">${TB_TXT.lead}</p>
    <h4 class="tbh">${TB_TXT.star}</h4><button class="tbrow tbbig" type="button" id="tbStar"><b>${TB_TXT.star}</b></button>
    <h4 class="tbh">${CB_TXT.nm}</h4><button class="tbrow tbbig" type="button" id="tbCb"><b>${CB_TXT.nm}</b></button>
+   <h4 class="tbh">${TB_TXT.kb}</h4><button class="tbrow tbbig" type="button" id="tbKb"><b>${TB_TXT.kb}</b></button>
    <h4 class="tbh">${TB_TXT.tu}</h4><button class="tbrow tbbig" type="button" id="tbTu"><b>${TB_TXT.tu}</b><small>${TB_TXT.tuSub}</small></button>
    <h4 class="tbh">${TB_TXT.shk}</h4><p class="tblead">${TB_TXT.shkLead.join("<br>")}</p><p class="tbcnt">${TB_TXT.cnt} <b>${n}</b>／${all}</p>${rows}</div>`,   // HL1（D68 の3-3 の2）：★のしくみはいちばん上へ
-   ()=>{document.getElementById("tbTu").onclick=tbTu;document.getElementById("tbStar").onclick=()=>starHelp();document.getElementById("tbCb").onclick=()=>cbHelp();
+   ()=>{document.getElementById("tbTu").onclick=tbTu;document.getElementById("tbStar").onclick=()=>starHelp();document.getElementById("tbCb").onclick=()=>cbHelp();document.getElementById("tbKb").onclick=()=>kbStHelp();
      app.querySelectorAll("button.tbrow[data-tbk]").forEach(b=>b.onclick=()=>tbShk(b.dataset.tbk))});
 }
 
@@ -15205,10 +15275,12 @@ CFG.ch.forEach(c=>{const p=chHas(c.id,"q")&&CHD[c.id].q;if(!p)return;const pre=c
 
 /* --- 年の問題：★3 から数字タイル（0〜9 のボタンで年を組み立てる） --- */
 // 年の問題は漢字の文字タイルには出さない。★3 以上（マスター版の「文字タイルを必ず出す」のときも）・今日の復習と苦手だけでタイルでまちがえた問題は、数字タイル
-{const _p=tilePick;tilePick=function(d,mode,items){items=_p(d,mode,items);if(mode==="OB")return items;const t=Date.now();   // RV1-4：今日の観測は Step1 の選ぶ問題だけ（D59 の1-6。18 の tilePick と同じ）。年の問題も数字タイルにしない
+{const _p=tilePick;tilePick=function(d,mode,items){items=_p(d,mode,items);if(mode==="OB")return items.map(it=>it&&it.tile&&it.k==="s1"&&it.q&&it.q.yr?{...it,ntile:true}:it);const t=Date.now();   // TL1（D77 の6）：今日の観測は 18 の tileObPick が選んだ問題だけ。選ばれた年の問題は数字タイル（下の tileObOk の包み）。RV1-4 では観測は何もしなかった
   return items.map(it=>{if(!(it&&it.k==="s1"&&it.q&&it.q.yr))return it;
     if(tileForce()||effM(d,it.q.id,t)>=CFG.tk.yearS3||((mode==="R"||mode==="WEAK")&&d.tw.includes(it.q.id)))return {...it,tile:true,ntile:true};
     if(it.tile){const x={...it};delete x.tile;delete x.panel;return x}return it})}}
+// TL1（D77 の6）：今日の観測で選んでよい問題（18 の tileObOk）のうち、年の問題は数字タイルの決まりで見る（日が来た・★ CFG.tk.yearS3 から。日本地図の条件はミックスと同じくなし。必ず出すは条件なし）
+{const _o=tileObOk;tileObOk=function(d,it,t){if(it&&it.k==="s1"&&it.q&&it.q.yr)return tileForce()||tileObDue(d,it.q.id,t)&&effM(d,it.q.id,t)>=CFG.tk.yearS3;return _o(d,it,t)}}
 const tkYear=q=>tkYearRe.exec(q.a)[1];
 function tkNumHtml(it,d){const q=it.q,sec=qSec(q);
   const head=`<div class="tag">${LAB[q.s]}　${sec.name}<span class="nn tln">数字タイル</span></div>${stars(d,q.id)}<p class="lead" style="margin-bottom:4px">答えの年を、下の数字から順にタップして組み立てなさい。</p><div class="q">${q.q}</div>`;
@@ -15990,6 +16062,7 @@ function spParts2(f,d,P){const k=f.k||"";
   if(k==="wdbig"){const it=WDBIG[f.big],n=f.big==="shoso"?1:f.big==="kiki"?2:3;P.head=`${it.nm}を手に入れた！`;P.v=it.nm;P.vHtml=`<ruby>${esc(it.nm)}<rt>${esc(it.yomi)}</rt></ruby>`;P.s=it.ef;
     P.more=[it.fx].concat(f.big==="kiki"?["ホームの上級編のすぐ下に「通史の並べかえ」が出る。"]:[]);P.dawn=n===3?"#d8452f":"#c9a24a";P.core=n===3?["#fff0d8","#e0533a"]:["#fff3c4","#c9a24a"];P.go=f.spGo||null}
   if(k==="treshelf"||k==="tretitle"){P.dawn="#c9a24a"}
+  if(k==="sklk"&&f.lkEf)P.sv=f.lkEf;   // LK1（D77 の2-1）：スキルの画面で見つけたときだけ「効き目：…」
   if(k==="chnew"){const chs=f.chs||[],w=typeof koFxWrap==="function"?koFxWrap(Object.assign({},f)):null;
     P.head=f.t;P.v=chs.map(chNo).join("・");P.s="プリントで覚えたら、ここで確かめよう";
     const sky=chs.length===1&&chHas(chs[0],"sz")&&opened(d,"f:map")?`星座も届いた！ ★3にした問題が、${chSky(chs[0])}に灯る`:"";P.more=sky?[sky]:[];
@@ -16399,6 +16472,9 @@ const FURI_W=[
  ["電気釜", "でんきかま"],
  ["鞍作鳥", "くらつくりのとり"],
  ["須恵器", "すえき"],
+ ["見聞", "けんぶん"],
+ ["副使", "ふくし"],
+ ["寛政", "かんせい"],
  ["上弦", "じょうげん"],
  ["下弦", "かげん"],
  ["不屈", "ふくつ"],
