@@ -219,6 +219,7 @@ header h1 small{display:block;font-size:11px;color:var(--sub);font-weight:500}
 .chbtn .tx{flex:1;min-width:0}
 .chbtn .tx b{display:block;font-size:14px}
 .chbtn .tx b em{font-style:normal;font-size:11px;color:#fff;background:var(--acc);border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.chbtn .tx b em.chnwl{white-space:nowrap;display:inline-block;line-height:1.25;padding:3px 7px 2px}   /* UI6（D83 の P17）：「新しく挑戦できる」の札は途中で分けない・ふりがなは札の中に */
 .chbtn .tx small{font-size:12px;color:var(--sub)}
 .chsz{display:block;width:100%;margin-top:12px;text-align:left;border:2px solid #26325e;border-radius:16px;background:linear-gradient(135deg,#0a1030,#26325e);color:#e8eeff;padding:12px 16px;cursor:pointer;box-shadow:0 3px 0 #0a1030}
 .chsz b{display:block;font-size:16px;color:#ffe08a}
@@ -320,6 +321,8 @@ ruby{white-space:nowrap}
 /* T9：まちがえた選択肢にも右に ×（正解の ○ と同じ形。色だけで伝えない） */
 .ch.wrong::after,.tlans.ng::after{content:"×";flex:none;margin-left:auto;padding-left:6px;font-size:22px;font-weight:700;line-height:1;color:var(--ng)}
 .ch.txt.wrong::after{align-self:center}
+/* UI5（D83 の T8。UI2 の P10 の続き）：語の区切りで折り返す（auto-phrase。対応しているブラウザだけ）を、しるべの吹き出し・全画面の演出の字・小話・星座の形の意味・ホームの帯の字にも（グリッドの中のカードなどには付けない＝横にはみ出さないように） */
+.srb,.nwsp .nws,.nwsp .nwv,.nwsp .nwbub,.nwsp .nwmore,.kotale,.szcap,.hmlv .stats,.kbband .kbns{word-break:auto-phrase;overflow-wrap:break-word}
 /* 地図 */
 .mapbox{background:#dfeef5;border-radius:14px;border:1.5px solid var(--ink);overflow:hidden}
 .mapbox svg{display:block;width:100%;height:auto}
@@ -507,6 +510,10 @@ textarea{width:100%;font:12px/1.4 monospace;border:1.5px solid var(--ink);border
 .szres.wait{border-style:dashed;background:#10162e}
 /* UI2（P5）：夜空の①〜⑧は見た目の高さはそのまま、押せる所を上下にのばして高さ44px（横は8つ並ぶので、ボタンの幅のまま） */
 .szdots button::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 22px);height:44px}
+/* UI5（D83 の 8 の1）：同じ回に完成した星座を1枚に */
+.szmany{display:grid;grid-template-columns:repeat(var(--szc,3),1fr);gap:8px;margin:8px auto 4px;max-width:330px}
+.szm1 .szfxsky{margin:0 auto;border-radius:10px}
+.szm1v{font-size:13px;font-weight:700;margin-top:3px;white-space:nowrap}
 /* 中ボス・大ボス（B1） */
 .bscard{border-color:#7a1f17}
 .bsbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
@@ -771,6 +778,9 @@ html.hon-mode body.lowfx::after{animation:none}
 @keyframes skisway{from{transform:skewX(0)}to{transform:skewX(-1.2deg)}}
 @keyframes skidraw{to{stroke-dashoffset:0}}
 @keyframes skifill{to{fill-opacity:1}}
+/* UI5（D83 の T5）：招待の「タップで飛ばす」は、ボタンが出たら消す・陣幕の柄の上でも読める地 */
+.kjseki .skitap{padding:6px 10px;border-radius:999px;background:rgba(11,10,9,.74);color:#d8cdb4;top:calc(10px + env(safe-area-inset-top,0px))}
+.kjseki.all .skitap,.kjseki.ready .skitap{display:none}
 /* ===== 和同開珎とアイテムショップ（C1） ===== */
 .wdico{width:40px;height:40px;flex:none;display:block}
 .wdnote{display:inline-flex;align-items:center;gap:4px;color:#7d5a14}
@@ -1005,6 +1015,10 @@ span.wdrt{cursor:default}
 .wduse .wdico{width:28px;height:28px}
 .lowfx .gnext{animation:none}
 @media (prefers-reduced-motion:reduce){.gnext,.wdcoin.wdfirst .wdico{animation:none}}
+/* UI5（D83 の P8）：初めての夜空のこよみの吹き出しを広く（× は箱の右上の角） */
+.gsky.kosky{padding-right:12px;padding-top:20px}
+.kosky>.gx{top:-12px;right:-8px}
+.gsky.kosky .kob{margin-right:0}
 /* ===== 分かりやすく（U3、v14） ===== */
 /* 答え合わせの★の一行 */
 .fb .stl{font-size:13px;font-weight:700;margin-top:5px;padding:4px 8px;border-radius:8px;background:#fff;color:var(--ink);display:flex;align-items:center;gap:6px}
@@ -1249,6 +1263,8 @@ html.kbg8:not(.hon-mode):not(.tenka-mode) .links,html.kbg8:not(.hon-mode):not(.t
 /* BD2（相談76 の5 の2）：つぼみのボタンから始めた回の結果画面の下のボタン（［続けて…］［夜空へ戻る］［ホームへ］） */
 .obbarsp.budsp{height:188px}
 .obbar.budbar .btn.budsky{width:100%;flex:none;font-size:15px;padding:8px 10px}
+/* UI5（D83 の T1）：結果画面の見聞の帯の、全体の段の1行 */
+.kbband .kbgns{text-align:center;margin:2px 0 2px}
 /* ===== 超上級「理由まで見抜く」（S1、D13）：上級編のカードの中のボタンと鍵・まちがいの文の枠 ===== */
 .mbtn.sup{border-color:#3b3f8f}
 .mbtn.sup .no{background:#3b3f8f;color:#fff;border:none;font-size:15px}
@@ -2068,6 +2084,8 @@ body.hmhome:has(.mgear) .wrap{padding-top:24px}   /* マスター版だけ：⚙
 .hmlinks .reset{position:relative;display:block;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;text-align:left}
 .hmlinks #reset{color:var(--ng);font-weight:500}
 .hmfoot{font-size:12px;color:var(--sub);margin-top:10px;text-align:center}
+/* UI5（D83 の 8 の6）：ホームの「見聞 20　次の段まで あと25」（2つのかたまりのあいだで折り返してよい） */
+.hmkb{white-space:normal}.hmkb .hmkbn,.hmkb .hmkbx{white-space:nowrap}
 /* ===== 天文台の手引き（TB1、D39）：［その他］の入り口の添え書き・手引きのページ・読み直しの重ねの「とじる」 ===== */
 .hmlinks .tblink small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:1px;letter-spacing:0}
 .tbpage .tbh{margin:16px 0 6px;font-size:15px;color:var(--ink);border-left:4px solid var(--gold);padding-left:8px}
@@ -2376,6 +2394,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .kjyo .kjyk{display:block;font-size:14.5px;color:#b3ada2;margin-top:8px;letter-spacing:.06em}
 .kjyo .kjsrc{display:block;font-size:12.5px;color:#9d978b;margin-top:6px}
 .kjfx.kjyoko .kjst{height:min(46vh,400px)}
+/* UI5（D83 の 8 の1）：口上の最後のこよみの吹き出し（台詞だけの画面のかわり） */
+.kjds .kjsay{margin:14px auto 0;max-width:420px;text-align:left;padding:0 4px}
+.kjds .kjsay .ko{margin:0}
 /* ===== スキルの画面のこよみとホームの枠（JC1、D41・D42）：スキルの画面のこよみ・ホームの手引きと［その他］の行・「次はここ」の札・次に届くものの1行・Ｓ進学クラスの字 ===== */
 /* D41：スキルの画面のこよみ（地図のこよみ .mpko と同じ形） */
 .ko.skko{margin:0 0 8px;cursor:pointer}
@@ -2584,6 +2605,7 @@ html.hsdk .hsmoon:not(.low) .mosv .mol{animation:moGlow 4s ease-in-out infinite 
 .nenpad{display:grid;grid-template-columns:repeat(3,minmax(64px,84px));justify-content:center;gap:8px;margin:4px auto 12px}
 .nenpad button{min-height:52px;font-size:24px;font-weight:700}
 .nenpad .tlb{font-size:18px}
+.nenpad .tlb.nenclr{font-size:15px;white-space:nowrap;padding-left:2px;padding-right:2px;letter-spacing:0}   /* UI6（D83 の P14）：「全部消す」を1行で（C から字がふえた） */
 .nengoro{margin:6px 0;padding:6px 10px;border-radius:8px;background:#fff6dc;color:var(--ink);font-size:14px;line-height:1.5}
 .nengoro b{display:inline-block;margin-right:8px;font-size:11px;color:#9a6a00;border:1px solid #d9a300;border-radius:4px;padding:0 4px}
 .nenta{text-align:center;font-weight:700;font-size:18px;margin:4px 0}
@@ -3066,6 +3088,11 @@ ruby.nwk rt,ruby.nwh rt{opacity:0;animation:inherit}
 .nwall .nkF,.nwall .nkP,.nwall .nkrod,.nwall .nkd{animation-delay:0s!important;animation-duration:.01s!important}
 .nwall .nkshine{display:none}
 @media (max-height:700px){.nkS .nwsk{height:min(40vw,150px)}.nkrow{height:11px}}
+/* UI5（D83 の T11）：星座の完成・口上の上の ✦ と［まとめて飛ばす］の帯 */
+.nwbar{position:fixed;left:0;right:0;top:0;z-index:66;pointer-events:none}
+.nwbar .nwtop{position:static}
+.nwbar button{pointer-events:auto}
+.nwbaron .fx.kjfx{padding-top:48px}
 /* ===== EQ1 スキルを自分で付ける案内（相談72）：46_soubi.js の幕・光る輪・こよみの吹き出し ===== */
 .eqg{position:fixed;inset:0;z-index:70;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .eqgring{position:fixed;border-radius:14px;border:3px solid #ffd36a;pointer-events:none;box-shadow:0 0 0 200vmax rgba(4,8,24,.66);animation:eqgpulse 1.4s ease-in-out infinite}
@@ -3075,6 +3102,8 @@ ruby.nwk rt,ruby.nwh rt{opacity:0;animation:inherit}
 .eqgko .ko{margin:0}
 .eqgnr .eqgko .ko{box-shadow:0 4px 16px rgba(0,0,0,.22)}
 .eqgko .kotap{display:table;margin:6px 0 0 auto;font-size:12px;padding:2px 10px;border-radius:10px;background:rgba(20,28,60,.82);color:#f3ead2}
+/* UI5（D83 の T4）：案内③の［タップで次へ］は吹き出しの中 */
+.eqgko .kob .kotap{display:block;width:max-content;margin:6px 0 0 auto;font-size:12px;padding:2px 10px;border-radius:10px;background:#8a6200;color:#fff9e3}
 /* ===== JC2 どの画面にもキャラが常駐（CH8）：47_jochu.js のいつもの一言と、箱の中の絵だけ ===== */
 .ko.jcs,.sr.jcs,.fm.jcs{margin:0 0 8px}
 .sr.jcs .srb,.fm.jcs .fmb{margin-bottom:12px}
@@ -3094,6 +3123,8 @@ ruby.nwk rt,ruby.nwh rt{opacity:0;animation:inherit}
 /* ===== ふりがな（UI3、P8・T11）：44_furi.js が付ける ruby.fu と、星祭りの棚の品の名前 ===== */
 ruby.fu rt,.treit b rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
 ruby.fu{ruby-position:over}
+/* UI5（D83 の T8）：人物名・章の名前・★3 は折り返さない（44 の furiNb） */
+.nb{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3137,7 +3168,7 @@ const CFG={
  hon:{n:10,sec:5,dmg:2,perDay:2,calm:65,clear:120,fx:3000,p:.25,no:5},   // SE1（D65 の2-2）：p＝入口①の3段目［はい］で関ヶ原に入れる確率・no＝3段目［いいえ］で上がる慎重さ（どれも仮）
  tenka:{base:2,max:20,sk:30,clear:300,fx:3000},   // 天下人：確率（％。SK1-5〈D26〉から運で決める：運0で base・運100で max、間は比例。sk＝足利義満の金閣Ⅲで1.5倍にしたときの上限）・満点の経験値・演出（ミリ秒。F2 で 5450→3000＝霧が晴れて金の光）
  // 関ヶ原の入り口②③（F2、D21）：②小早川の寝返り＝前にまちがえた問題を続けて正解する数・③徳川からの使者＝今日の復習を0にした結果画面に来る割合（0〜1）。どれも仮（T3 で見直す）
- seki:{kb:3,shisha:.3,ob:10},   // SE2（相談70 の2-1）：ob＝関ヶ原の3つの入口とうわさ U1 が開く、今日の観測を終えた日の数（仮 10。入ったことのある子は待たない）
+ seki:{kb:3,shisha:.3,ob:10,r0:50,r1:20},   // UI5（D83 の 8 の2）：r0・r1＝招待のくじ。運が0で r0 回に1回・運が最大（CFG.luck.max）で r1 回に1回（あいだは運に比例）。shisha は確かめの道具（window.__sekiOff）だけが使う   // SE2（相談70 の2-1）：ob＝関ヶ原の3つの入口とうわさ U1 が開く、今日の観測を終えた日の数（仮 10。入ったことのある子は待たない）
  // 連打の罰（F2、D21）：速すぎる答えの秒・その速さのまちがいが続くとゲームオーバーになる回数・光秀の句の演出（ミリ秒）・本能寺の変の長さ（ミリ秒）。どれも仮（T3 で見直す）
  ren:{sec:1.0,n:3,kuCh:450,kuGap:1500,hen:20000,coin:10},   // SE1（D65 の2-3）：coin＝本能寺の変でなくす和同開珎（仮。持っている分まで）   // U10（④）：ku（句の演出の長さ）をやめ、kuCh＝1字が浮かぶ間・kuGap＝句の切れ目で止める間（ミリ秒。仮＝T3）
  // こよみのうわさ話（D22、U7）：同じうわさを何日聞いても見つけていなければ2段目にするか。仮（T3 で見直す）
@@ -3500,9 +3531,9 @@ chPart("H1","sz",{
    <circle cx="150" cy="222" r="18"/><circle cx="210" cy="222" r="18"/><path d="M96 300 Q180 284 264 300"/>
    <ellipse cx="125" cy="372" rx="34" ry="44"/><ellipse cx="235" cy="372" rx="34" ry="44"/>`},
  {key:"yayoi",no:"②",era:"弥生",name:"銅鐸座",motif:"銅鐸",
-  cap:"国宝の銅鐸（伝香川県出土、東京国立博物館）。表と裏に、高床の建物や杵で臼をつく人などの絵が描かれている。",
+  cap:"国宝の銅鐸（伝香川県出土、東京国立博物館）。表と裏に、高床の建物や杵で臼をつく人などの絵がえがかれている。",
   photo:[{img:"dotaku",title:"国宝の銅鐸（弥生時代中期）",credit:"扁平鈕式銅鐸（国宝、伝香川県出土）東京国立博物館所蔵　出典：ColBase（加工して作成）"},
-         {img:"dotaku_takayuka",title:"銅鐸に描かれた高床の建物",credit:"扁平鈕式銅鐸（国宝、伝香川県出土）東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
+         {img:"dotaku_takayuka",title:"銅鐸にえがかれた高床の建物",credit:"扁平鈕式銅鐸（国宝、伝香川県出土）東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{kinzoku:X("金属器","B13",180,34),himiko:X("卑弥呼","C6",136,96),yamatai:X("邪馬台国","A1",224,96),
      kinin:X("金印","A2",119,152),shika:X("志賀島","D7",104,262),kango:X("環濠集落","B15",241,152),
      yoshino:X("吉野ヶ里遺跡","D2",256,262),inasaku:X("稲作・高床倉庫","B2",88,388),toro:X("登呂遺跡","D3",272,388)},
@@ -3518,7 +3549,7 @@ chPart("H1","sz",{
      toraijin:X("渡来人","A3",275,150),tekken:X("ワカタケル大王の鉄剣","B9",126,276),yamato:X("大和政権","B4",238,250),
      inariyama:X("稲荷山古墳","D4",80,398),eta:X("江田船山古墳","D5",280,398)},
   E:[["zenpo","daisen","日本最大の前方後円墳"],["haniwa","zenpo","古墳のまわりに並べられた"],["tekken","inariyama","鉄剣が出土した（埼玉県）"],["tekken","eta","同じ大王の名をきざんだ鉄刀が出土した（熊本県）"],
-     ["tekken","yamato","大王の力が関東から九州まで及んでいたことが分かる"],["toraijin","yamato","大和政権に仕え、技術や漢字を伝えた"]],
+     ["tekken","yamato","大王の力が関東から九州までおよんでいたことが分かる"],["toraijin","yamato","大和政権に仕え、技術や漢字を伝えた"]],
   fig:()=>`<path d="M140 236 A95 95 0 1 1 220 236 L280 400 L80 400 Z"/><path d="M127 230 A112 112 0 1 1 233 230 L300 418 L60 418 Z" stroke-dasharray="4 5"/>
    <path d="M150 150 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0" opacity=".6"/>`},
  {key:"asuka",no:"④",era:"飛鳥（聖徳太子のころ）",name:"五重塔座",motif:"法隆寺の五重塔",
@@ -3543,7 +3574,7 @@ chPart("H1","sz",{
      taika:X("大化の改新","A12",140,265),tenmu:X("天武天皇","C1",220,265)},
   E:[["naka","kamatari","645年に、ともに蘇我氏をたおした"],["naka","taika","改革を始めた"],["kamatari","taika","改革を支えた"],["naka","tenji","同じ人物。668年に即位した"],
      ["naka","shiragi","663年、白村江の戦いで唐と新羅の軍に敗れた"],["shiragi","sakimori","白村江の戦いの後、唐や新羅に備えて九州北部の守りを固めた"],["tenji","tenmu","兄と弟。天武天皇はもとの大海人皇子"],
-     ["tenmu","jinshin","672年の壬申の乱に勝って即位した"],["taika","handen","改新で、土地と人民を国のものとする方針が示された"],["handen","taiho","律令によって、口分田を与えるしくみが整えられた"]],
+     ["tenmu","jinshin","672年の壬申の乱に勝って即位した"],["taika","handen","改新で、土地と人民を国のものとする方針が示された"],["handen","taiho","律令によって、口分田をあたえるしくみが整えられた"]],
   fig:()=>{const dots=cx=>{let o=`<circle cx="${cx}" cy="225" r="5"/>`;for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6;o+=`<circle cx="${(cx+15*Math.cos(a)).toFixed(1)}" cy="${(225+15*Math.sin(a)).toFixed(1)}" r="5"/>`}return o};
    return `<circle cx="180" cy="225" r="135"/><circle cx="180" cy="225" r="121" opacity=".55"/><rect x="140" y="185" width="80" height="80"/><rect x="131" y="176" width="98" height="98" opacity=".55"/>
    <text x="180" y="163" font-size="34" font-weight="700" text-anchor="middle" stroke="none" fill="currentColor">富</text><text x="180" y="329" font-size="34" font-weight="700" text-anchor="middle" stroke="none" fill="currentColor">本</text>${dots(95)}${dots(265)}`}},
@@ -3560,7 +3591,7 @@ chPart("H1","sz",{
    <path d="M70 372 Q90 392 110 372 Q130 392 150 372 Q170 392 190 372 Q210 392 230 372 Q250 392 270 372 Q290 392 300 376"/>`},
  {key:"heian1",no:"⑦",era:"平安の前半（貴族の政治）",name:"鳳凰座",motif:"平等院鳳凰堂",
   cap:"平等院鳳凰堂（京都府宇治市）。藤原道長の子の頼通が建てた。屋根の上には2羽の鳳凰がいる。",
-  photo:[{img:"kokei",title:"小林古径が描いた平等院鳳凰堂（大正4年）",credit:"阿弥陀堂（小林古径筆、大正4年・1915年）東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
+  photo:[{img:"kokei",title:"小林古径がえがいた平等院鳳凰堂（大正4年）",credit:"阿弥陀堂（小林古径筆、大正4年・1915年）東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{michinaga:X("藤原道長","A23",180,62),sekkan:X("摂関政治","A24",180,340),kanmu:X("桓武天皇","A20",40,215),
      tamura:X("坂上田村麻呂","A21",120,150),michizane:X("菅原道真","A22",240,150),kentou:X("遣唐使の停止","B7",320,215)},
   E:[["kanmu","tamura","征夷大将軍に任じた"],["michizane","kentou","894年、停止を意見した"],["michinaga","sekkan","摂関政治の全盛期を築いた"]],
@@ -3568,7 +3599,7 @@ chPart("H1","sz",{
    <path d="M104 196 L40 214 M256 196 L320 214 M104 206 L40 224 M256 206 L320 224"/><path d="M24 214 Q40 196 56 214 M304 214 Q320 196 336 214"/>
    <path d="M60 300 Q180 270 300 300"/><ellipse cx="180" cy="350" rx="150" ry="26"/>`},
  {key:"heian2",no:"⑧",era:"平安の後半（院政と武士）",name:"牛車座",motif:"平治物語絵巻の牛車",
-  cap:"平治物語絵巻 六波羅行幸巻（国宝、東京国立博物館）。平治の乱の場面を描いた鎌倉時代の絵巻。",
+  cap:"平治物語絵巻 六波羅行幸巻（国宝、東京国立博物館）。平治の乱の場面をえがいた鎌倉時代の絵巻。",
   photo:[{img:"heiji",title:"国宝 平治物語絵巻（鎌倉時代）",credit:"平治物語絵巻 六波羅行幸巻（国宝）東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{shirakawa:X("白河上皇","C9",130,120),insei:X("院政","B14",290,120),kiyomori:X("平清盛","C10",180,300),
      dajo:X("太政大臣","A25",290,240),heiji:X("平治の乱","A26",40,252)},
@@ -4051,7 +4082,7 @@ chPart("H2","sz",{
  // X(星の名前, 問題のid, x, y)。線 E は、事実で確かめた関係だけ（両方の星が★3以上で結ばれる）
  list:[
  {key:"genpei",no:"①",era:"平安の末〜鎌倉のはじめ（源平の争乱）",name:"逆落とし座",motif:"一ノ谷の「鵯越の逆落とし」",
-  cap:"歌川広重「義經一代記之内・義経智略一の谷鵯越逆落し」（東京国立博物館）。江戸時代に歌川広重が描いた浮世絵。一ノ谷の戦いで、源義経が、けわしい坂を馬でかけ下りて平氏をせめたと伝えられる場面。",
+  cap:"歌川広重「義經一代記之内・義経智略一の谷鵯越逆落し」（東京国立博物館）。江戸時代に歌川広重がえがいた浮世絵。一ノ谷の戦いで、源義経が、けわしい坂を馬でかけ下りて平氏をせめたと伝えられる場面。",
   photo:[{img:"H2_genpei",title:"歌川広重「義經一代記之内・義経智略一の谷鵯越逆落し」（江戸時代）",credit:"歌川広重「義經一代記之内・義経智略一の谷鵯越逆落し」東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{dannoura:X("壇ノ浦の戦い","A1",70,300),yoshitsune:X("源義経","C2",150,235),yoritomo:X("源頼朝","C1",235,190),shogun:X("征夷大将軍","A4",325,120),ichinotani:X("一ノ谷の戦い","B12",115,405),kyohei:X("頼朝の挙兵","B6",300,400)},
   E:[["kyohei","yoritomo","1180年、伊豆で兵をあげた"],["yoritomo","yoshitsune","兄と弟"],["yoshitsune","ichinotani","1184年、平氏を破った"],["yoshitsune","dannoura","1185年、平氏をほろぼした"],["yoritomo","shogun","1192年に任じられた"]],
@@ -4061,7 +4092,7 @@ chPart("H2","sz",{
    <path d="M160 272 L135 335 L118 398 M188 278 L176 340 L160 395"/><path d="M262 266 L282 330 L300 392 M288 255 L318 318 L330 372"/>
    <path d="M302 190 Q330 160 336 118"/>`},
  {key:"yumiya",no:"②",era:"鎌倉（幕府のしくみ）",name:"弓矢座",motif:"弓と馬の練習にはげむ鎌倉の武士",
-  cap:"男衾三郎絵巻（重要文化財、東京国立博物館）。鎌倉時代の絵巻。関東に住む武士の兄弟の物語で、弓や馬の練習にはげむ武士のくらしが描かれている。",
+  cap:"男衾三郎絵巻（重要文化財、東京国立博物館）。鎌倉時代の絵巻。関東に住む武士の兄弟の物語で、弓や馬の練習にはげむ武士のくらしがえがかれている。",
   photo:[{img:"H2_yumiya",title:"男衾三郎絵巻（鎌倉時代）",credit:"男衾三郎絵巻　東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{shugo:X("守護","A2",190,60),jito:X("地頭","A3",190,430),gokenin:X("御家人","A5",255,245),goon:X("御恩と奉公","A6",75,245),iza:X("いざ鎌倉","A7",325,245),masako:X("北条政子","C3",268,140),nimosaku:X("二毛作","B1",268,350)},
   E:[["shugo","jito","1185年、源頼朝が同時に置いた"],["shugo","gokenin","国内の御家人をまとめた"],["jito","gokenin","地頭には御家人が任じられた"],["gokenin","goon","将軍と御家人を結んだ関係"],["gokenin","iza","一大事にはすぐ幕府へかけつける、御家人の心がまえ"],["masako","goon","承久の乱のとき、頼朝の御恩を説いて御家人をまとめた"]],
@@ -4077,7 +4108,7 @@ chPart("H2","sz",{
    <path d="M114 362 L60 436 Q66 448 78 446 L130 372"/><path d="M84 400 l10 8 M96 384 l10 8 M72 416 l10 8"/>
    <circle cx="141" cy="327" r="7"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>{const a=k*Math.PI/6;return `<path d="M${(141+3*Math.cos(a)).toFixed(1)} ${(327+3*Math.sin(a)).toFixed(1)} L${(141+7*Math.cos(a)).toFixed(1)} ${(327+7*Math.sin(a)).toFixed(1)}"/>`}).join("")}`},
  {key:"gunsen",no:"④",era:"鎌倉（元寇）",name:"軍船座",motif:"蒙古襲来絵詞",
-  cap:"蒙古襲来絵詞（国宝、皇居三の丸尚蔵館）。肥後（今の熊本県）の御家人、竹崎季長が、2度の元寇で戦った自分のようすを描かせた絵巻。元寇を、そのころに描いたただ1つの絵とされる。",
+  cap:"蒙古襲来絵詞（国宝、皇居三の丸尚蔵館）。肥後（今の熊本県）の御家人、竹崎季長が、2度の元寇で戦った自分のようすをえがかせた絵巻。元寇を、そのころにえがいたただ1つの絵とされる。",
   photo:[{img:"H2_gunsen",title:"国宝 蒙古襲来絵詞（鎌倉時代）",credit:"蒙古襲来絵詞（国宝）皇居三の丸尚蔵館収蔵　出典：ColBase（加工して作成）"}],
   S:{shisha:X("元の使い","B9",185,45),kublai:X("フビライ・ハン","C6",115,110),tokimune:X("北条時宗","C7",255,100),genko:X("元寇","A13",185,255),korai:X("高麗","A14",50,300),sekirui:X("石塁","A15",320,300),borui:X("防塁","B3",305,425),onsho:X("恩賞の不足","B13",165,410),tokusei:X("徳政令","A16",50,445)},
   E:[["kublai","shisha","使いを送り、従うよう求めた"],["tokimune","shisha","要求をはねつけた"],["kublai","genko","元の皇帝として、2度せめさせた"],["tokimune","genko","執権として、2度の襲来に立ち向かった"],["genko","korai","高麗の軍もともにせめてきた"],["genko","sekirui","弘安の役で、元軍の上陸をはばんだ"],["sekirui","borui","同じもの（石塁は防塁ともいう）"],["genko","onsho","守りの戦いで、新しい領地が得られなかった"],["onsho","tokusei","苦しくなった御家人を救うために出した"]],
@@ -4095,7 +4126,7 @@ chPart("H2","sz",{
    <path d="M58 282 Q180 254 302 282 Q180 274 58 282 Z"/><rect x="84" y="282" width="192" height="84"/><path d="M118 282 V366 M150 282 V366 M210 282 V366 M242 282 V366" opacity=".5"/>
    <path d="M60 378 H300"/><ellipse cx="180" cy="420" rx="160" ry="26" opacity=".6"/>`},
  {key:"bashaku",no:"⑥",era:"室町（村と町のくらし）",name:"馬借座",motif:"室町の京都の町のにぎわい",
-  cap:"洛中洛外図屏風（模本、東京国立博物館）。1540年代ごろの京都の町のようすを描いた屏風を、江戸時代に写したもの。",
+  cap:"洛中洛外図屏風（模本、東京国立博物館）。1540年代ごろの京都の町のようすをえがいた屏風を、江戸時代に写したもの。",
   photo:[{img:"H2_bashaku",title:"洛中洛外図屏風（模本）",credit:"洛中洛外図屏風（模本）東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{bashaku:X("馬借","B10",70,190),dosou:X("土倉・酒屋","B2",205,115),ikki:X("土一揆","B8",200,265),so:X("惣","B5",292,395)},
   E:[["ikki","dosou","借金の帳消しを求めて、土倉や酒屋をおそった"],["so","ikki","惣で団結した農民が、土一揆をおこした"],["bashaku","ikki","1428年の正長の土一揆は、近江の馬借が立ち上がったのが始まり"]],
@@ -4111,7 +4142,7 @@ chPart("H2","sz",{
    <path d="M150 132 V200 M210 132 V200" opacity=".5"/><path d="M48 222 Q180 186 312 222 Q180 212 48 222 Z"/><rect x="82" y="222" width="196" height="110"/>
    <path d="M120 222 V332 M160 222 V332 M200 222 V332 M240 222 V332" opacity=".5"/><path d="M50 344 H310"/><ellipse cx="180" cy="430" rx="160" ry="24" opacity=".6"/>`},
  {key:"nanban",no:"⑧",era:"室町の後半（鉄砲とキリスト教）",name:"南蛮船座",motif:"南蛮船",
-  cap:"南蛮屏風（東京国立博物館）。16世紀の半ばから始まった、ヨーロッパの人々との貿易のようすを描いた屏風。南蛮船を迎える日本の港が描かれている。",
+  cap:"南蛮屏風（東京国立博物館）。16世紀の半ばから始まった、ヨーロッパの人々との貿易のようすをえがいた屏風。南蛮船をむかえる日本の港がえがかれている。",
   photo:[{img:"H2_nanban",title:"南蛮屏風（江戸時代）",credit:"南蛮屏風　東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{portugal:X("ポルトガル","A27",185,62),xavier:X("ザビエル","C12",105,150),tanegashima:X("種子島","A26",48,335),teppo:X("鉄砲","B7",315,335)},
   E:[["tanegashima","portugal","ポルトガル人の乗った船が流れ着いた"],["portugal","teppo","ポルトガル人が鉄砲を伝えた"],["tanegashima","teppo","1543年に伝わった"]],
@@ -4475,7 +4506,7 @@ chPart("H3","sz",{
  // X(星の名前, 問題のid, x, y)。線 E は、事実で確かめた関係だけ（両方の星が★3以上で結ばれる）
  list:[
  {key:"teppotai",no:"①",era:"戦国〜安土桃山（織田信長）",name:"鉄砲隊座",motif:"長篠の戦いの鉄砲隊（火縄銃）",
-  cap:"長篠合戦図屏風（模本、東京国立博物館）。長篠の戦い（1575年）を描いた屏風を、明治〜大正時代に写したもの。織田信長と徳川家康の軍は、鉄砲を使って武田勝頼の軍を破った。",
+  cap:"長篠合戦図屏風（模本、東京国立博物館）。長篠の戦い（1575年）をえがいた屏風を、明治〜大正時代に写したもの。織田信長と徳川家康の軍は、鉄砲を使って武田勝頼の軍を破った。",
   photo:[{img:"H3_teppotai",title:"長篠合戦図屏風（模本）（明治〜大正時代）",credit:"長篠合戦図屏風（模本）東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{okehazama:X("桶狭間の戦い","C1",68,388),enryakuji:X("延暦寺の焼き打ち","C2",127,308),nagashino:X("長篠の戦い","C3",198,211),rakuichi:X("楽市・楽座","C4",269,114),mitsuhide:X("明智光秀","C5",205,303)},
   E:[["okehazama","enryakuji","どちらも織田信長（1560年→1571年）"],["enryakuji","nagashino","どちらも織田信長（1571年→1575年）"],["nagashino","rakuichi","どちらも織田信長（1575年→1577年に安土で）"],["mitsuhide","enryakuji","光秀も焼き打ちに加わり、そのあと近くの坂本に城を築いた"]],
@@ -4492,7 +4523,7 @@ chPart("H3","sz",{
    <path d="M168 84 Q108 104 108 160 Q108 214 156 232 Q74 262 70 344 Q72 440 180 446 Q288 440 290 344 Q286 262 204 232 Q252 214 252 160 Q252 104 192 84"/>
    <path d="M150 232 Q180 242 210 232" opacity=".6"/>`},
  {key:"gyoretsu",no:"③",era:"江戸のはじめ（徳川家康と幕府のしくみ）",name:"大名行列座",motif:"大名行列（参勤交代）",
-  cap:"歌川広重「東海道五拾三次之内・日本橋　行烈振出」（東京国立博物館）。江戸時代に歌川広重が描いた浮世絵。東海道の出発点、江戸の日本橋を、大名行列がわたっていく場面。",
+  cap:"歌川広重「東海道五拾三次之内・日本橋　行烈振出」（東京国立博物館）。江戸時代に歌川広重がえがいた浮世絵。東海道の出発点、江戸の日本橋を、大名行列がわたっていく場面。",
   photo:[{img:"H3_gyoretsu",title:"歌川広重「東海道五拾三次之内・日本橋　行烈振出」（江戸時代）",credit:"歌川広重「東海道五拾三次之内・日本橋　行烈振出」東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{sekigahara:X("関ヶ原の戦い","A4",55,80),bakufu:X("江戸幕府を開く","C9",140,55),osaka:X("大阪の陣","C10",225,90),buke:X("武家諸法度","A8",305,150),sankin:X("参勤交代","A9",290,265),tozama:X("外様大名","A7",70,255),fudai:X("譜代大名","A6",145,340),shinpan:X("親藩","A5",225,340),goningumi:X("五人組","A11",335,362)},
   E:[["sekigahara","bakufu","関ヶ原で勝ったあと、1603年に江戸に幕府を開いた"],["bakufu","osaka","どちらも徳川家康（幕府を開いたあと、豊臣氏をほろぼした）"],["osaka","buke","大阪の陣のあとの1615年に定められた"],["buke","sankin","1635年、徳川家光が武家諸法度に加えた"],["sekigahara","tozama","関ヶ原の戦いのころから、徳川氏に従った大名"],["tozama","fudai","譜代大名は江戸の近く、外様大名は江戸から遠くに置かれることが多かった"],["fudai","shinpan","どちらも徳川氏に近い大名（親藩は親類、譜代は古くからの家臣）"],["buke","goningumi","どちらも幕府の取りしまり（大名は武家諸法度、村の百姓は五人組）"]],
@@ -4501,14 +4532,14 @@ chPart("H3","sz",{
    <path d="M290 280 v60 M270 300 h40" opacity=".6"/><path d="M20 425 H340" stroke-dasharray="5 6" opacity=".5"/>
    <path d="M80 410 l-10 25 M80 410 l10 25 M165 410 l-10 25 M165 410 l10 25 M250 410 l-10 25 M250 410 l10 25 M300 410 l-10 25 M300 410 l10 25" opacity=".6"/>`},
  {key:"fumie",no:"④",era:"江戸のはじめ（キリスト教の禁止と鎖国）",name:"踏絵座",motif:"真鍮の踏絵",
-  cap:"踏絵　キリスト像（ピエタ）（重要文化財、東京国立博物館）。江戸時代に、人々にふませて、キリスト教の信者を見つけ出すために使われた真鍮の踏絵。十字架から下ろされたキリストを、母マリアが抱く場面が浮き彫りにされている。",
+  cap:"踏絵　キリスト像（ピエタ）（重要文化財、東京国立博物館）。江戸時代に、人々にふませて、キリスト教の信者を見つけ出すために使われた真鍮の踏絵。十字架から下ろされたキリストを、母マリアがだく場面が浮き彫りにされている。",
   photo:[{img:"H3_fumie",title:"踏絵　キリスト像（ピエタ）（重要文化財、江戸時代）",credit:"踏絵　キリスト像（ピエタ）（重要文化財）東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{shuin:X("朱印状","A15",75,75),nihonmachi:X("日本町","A16",285,75),iemitsu:X("徳川家光","C11",180,140),sakoku:X("鎖国","A13",180,250),ebumi:X("絵踏","A14",180,345),shimabara:X("島原・天草一揆","A12",75,405),shiro:X("天草四郎","C12",285,405)},
-  E:[["shuin","nihonmachi","朱印状を持った船で東南アジアへ渡った人々が、日本町をつくった"],["nihonmachi","sakoku","日本人が海外へ行くことが禁じられ、日本町はおとろえた"],["iemitsu","sakoku","ポルトガル船の来航を禁止して、鎖国の体制を固めた"],["shimabara","sakoku","一揆のあと、幕府はキリスト教の取りしまりをいっそう強めた"],["shiro","shimabara","一揆の大将"],["ebumi","sakoku","どちらもキリスト教を取りしまるため"]],
+  E:[["shuin","nihonmachi","朱印状を持った船で東南アジアへわたった人々が、日本町をつくった"],["nihonmachi","sakoku","日本人が海外へ行くことが禁じられ、日本町はおとろえた"],["iemitsu","sakoku","ポルトガル船の来航を禁止して、鎖国の体制を固めた"],["shimabara","sakoku","一揆のあと、幕府はキリスト教の取りしまりをいっそう強めた"],["shiro","shimabara","一揆の大将"],["ebumi","sakoku","どちらもキリスト教を取りしまるため"]],
   fig:()=>`<rect x="38" y="36" width="284" height="400" rx="20"/><rect x="52" y="50" width="256" height="372" rx="14" opacity=".5"/>
    <ellipse cx="180" cy="238" rx="96" ry="140"/><path d="M150 180 q30 -24 60 0 M130 290 q50 30 100 0" opacity=".6"/>`},
  {key:"madoguchi",no:"⑤",era:"江戸（鎖国の中の4つの窓口）",name:"窓口座",motif:"4つの窓口（長崎の港と出島）",
-  cap:"川原慶賀筆「長崎港図」（九州国立博物館）。長崎の絵師、川原慶賀が1840年ごろに描いた長崎の港。手前に扇の形の出島、港にオランダの船が見える。",
+  cap:"川原慶賀筆「長崎港図」（九州国立博物館）。長崎の絵師、川原慶賀が1840年ごろにえがいた長崎の港。手前に扇の形の出島、港にオランダの船が見える。",
   photo:[{img:"H3_madoguchi",title:"川原慶賀「長崎港図」（江戸時代）",credit:"川原慶賀筆「長崎港図」九州国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{shakushain:X("シャクシャイン","C13",305,45),matsumae:X("松前藩","A22",255,125),tsushinshi:X("朝鮮通信使","A17",55,175),tsushima:X("対馬藩","A20",60,290),nagasaki:X("長崎","A18",110,365),dejima:X("出島","A19",45,405),satsuma:X("薩摩藩","A21",175,418)},
   E:[["shakushain","matsumae","取り引きの不公平に反発して、松前藩と戦った"],["tsushinshi","tsushima","朝鮮から来る使節を、江戸まで案内した"],["nagasaki","dejima","出島は、長崎の港につくられた"],["tsushima","nagasaki","どちらも、鎖国の中の外国との窓口"],["nagasaki","satsuma","どちらも、鎖国の中の外国との窓口"]],
@@ -4517,7 +4548,7 @@ chPart("H3","sz",{
    <path d="M88 335 Q55 360 62 400 Q90 448 150 448 Q192 440 178 400 Q162 362 122 345"/>
    <path d="M60 280 l10 -8 l6 18 z" opacity=".7"/><path d="M20 120 Q40 150 30 200 Q22 230 38 250" opacity=".4" stroke-dasharray="4 5"/>`},
  {key:"komedawara",no:"⑥",era:"江戸（産業・交通と、人々のくらし）",name:"米俵座",motif:"米俵（天下の台所に集まる年貢米）",
-  cap:"歌川広重「日本湊尽　大坂安治川口」（東京国立博物館）。江戸時代に歌川広重が描いた浮世絵。大阪の安治川の河口の港に、たくさんの船が集まっている。",
+  cap:"歌川広重「日本湊尽　大坂安治川口」（東京国立博物館）。江戸時代に歌川広重がえがいた浮世絵。大阪の安治川の河口の港に、たくさんの船が集まっている。",
   photo:[{img:"H3_komedawara",title:"歌川広重「日本湊尽　大坂安治川口」（江戸時代）",credit:"歌川広重「日本湊尽　大坂安治川口」東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{uchikowashi:X("打ちこわし","A30",58,230),ikki:X("百姓一揆","A29",58,335),oshio:X("大塩平八郎","C23",302,335),shinden:X("新田開発","A23",130,145),bicchu:X("備中ぐわ","A24",130,315),senba:X("千歯こき","A25",230,315),kurayashiki:X("蔵屋敷","A27",230,145),tenka:X("天下の台所","A28",302,230),gokaido:X("五街道","A26",180,400)},
   E:[["shinden","bicchu","新田開発と新しい農具で、米のとれ高が増えた"],["bicchu","senba","どちらも江戸時代に広まった新しい農具"],["kurayashiki","tenka","大阪には各藩の蔵屋敷が集まり、天下の台所と呼ばれた"],["ikki","uchikowashi","どちらも、ききんのときに増えた（百姓一揆は農村、打ちこわしは都市）"],["tenka","oshio","天下の台所の大阪で、ききんに苦しむ人々を救おうと兵をあげた"]],
@@ -4536,7 +4567,7 @@ chPart("H3","sz",{
    <path d="M150 84 Q180 64 210 84 L200 104 Q180 94 160 104 Z M150 406 Q180 426 210 406 L200 386 Q180 396 160 386 Z"/>
    <circle cx="160" cy="250" r="13"/><circle cx="200" cy="250" r="13"/>`},
  {key:"asamayama",no:"⑧",era:"江戸の後半（田沼の政治と、寛政・天保の改革）",name:"浅間山座",motif:"天明の浅間山の大噴火（天明のききん）",
-  cap:"天明三年浅間山大焼画図（東京国立博物館）。1783年（天明3年）の浅間山の大噴火を描いた絵巻。噴火の火山灰は、天明のききんの原因の1つになったとされる。",
+  cap:"天明三年浅間山大焼画図（東京国立博物館）。1783年（天明3年）の浅間山の大噴火をえがいた絵巻。噴火の火山灰は、天明のききんの原因の1つになったとされる。",
   photo:[{img:"H3_asamayama",title:"天明三年浅間山大焼画図（江戸時代）",credit:"天明三年浅間山大焼画図　東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{kabunakama:X("株仲間をすすめる","C20",95,70),tawaramono:X("俵物の輸出","C21",185,40),sadanobu:X("松平定信","C22",215,150),kien:X("棄捐令","A32",305,110),mizuno:X("水野忠邦","C24",180,262),hitogaeshi:X("人返し令","A33",85,392),agechi:X("上知令","A34",285,392)},
   E:[["kabunakama","tawaramono","どちらも田沼意次"],["tawaramono","sadanobu","田沼意次が老中をやめたあと、松平定信が老中になった"],["sadanobu","kien","寛政の改革で出した"],["sadanobu","mizuno","どちらも老中として改革を行った（寛政の改革→天保の改革）"],["mizuno","hitogaeshi","天保の改革で出した"],["mizuno","agechi","天保の改革で出した"]],
@@ -4904,7 +4935,7 @@ chPart("H4","sz",{
  // X(星の名前, 問題のid, x, y)。線 E は、事実で確かめた関係だけ（両方の星が★3以上で結ばれる）
  list:[
  {key:"kurofune",no:"①",era:"江戸の末（開国から幕府の終わりまで）",name:"黒船座",motif:"ペリーの黒船（外輪と煙突のある蒸気船）",
-  cap:"浮田一蕙「米艦浦賀渡来図」（京都国立博物館）。1854年、ふたたび来たペリーの艦隊が浦賀の沖にいるようすを描いた絵。描いたのは絵師の浮田一蕙。",
+  cap:"浮田一蕙「米艦浦賀渡来図」（京都国立博物館）。1854年、ふたたび来たペリーの艦隊が浦賀の沖にいるようすをえがいた絵。えがいたのは絵師の浮田一蕙。",
   photo:[{img:"H4_kurofune",title:"浮田一蕙「米艦浦賀渡来図」（江戸時代）",credit:"浮田一蕙「米艦浦賀渡来図」京都国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{perry:X("ペリー","C1",180,135),kaikoku:X("開国","B7",45,290),washin:X("日米和親条約","A1",95,80),tsusho:X("日米修好通商条約","A2",280,80),ryoji:X("領事裁判権","A3",235,345),kanzei:X("関税自主権","A4",318,300),satcho:X("薩長同盟","B8",95,415),henjo:X("将軍が政権を返す","B9",265,415)},
   E:[["perry","washin","ふたたび来たペリーと、1854年に結んだ"],["perry","kaikoku","黒船の来航をきっかけに、幕府は国を開いた"],["kaikoku","washin","1854年、日米和親条約を結んで開国した"],["washin","tsusho","どちらもアメリカと結んだ条約（1854年→1858年）"],["tsusho","ryoji","この条約で、外国に領事裁判権を認めた"],["tsusho","kanzei","この条約で、日本に関税自主権がなかった"],["satcho","henjo","薩長同盟（1866年）の翌年、将軍が政権を返すことを決めた"]],
@@ -4919,21 +4950,21 @@ chPart("H4","sz",{
   fig:()=>`<rect x="45" y="55" width="270" height="365" rx="4"/><rect x="30" y="40" width="300" height="18" rx="9"/><rect x="30" y="417" width="300" height="18" rx="9"/>
    <path d="M70 150 v40 M100 150 v60 M130 150 v30 M220 160 v50 M250 160 v35" opacity=".35"/><path d="M180 40 V20 M168 20 h24" opacity=".6"/>`},
  {key:"seishijo",no:"③",era:"明治（富国強兵・殖産興業・文明開化）",name:"製糸場座",motif:"富岡製糸場（れんがの工場と煙突）",
-  cap:"一曜斎国輝「上州富岡製糸場之図」（国立国会図書館）。明治時代に一曜斎国輝が描いた錦絵。群馬県にできた官営の富岡製糸場をえがいている。",
+  cap:"一曜斎国輝「上州富岡製糸場之図」（国立国会図書館）。明治時代に一曜斎国輝がえがいた錦絵。群馬県にできた官営の富岡製糸場をえがいている。",
   photo:[{img:"H4_seishijo",title:"一曜斎国輝「上州富岡製糸場之図」（明治時代）",credit:"一曜斎国輝「上州富岡製糸場之図」　出典：国立国会図書館デジタルコレクション（加工して作成）"}],
   S:{fukoku:X("富国強兵","A13",55,345),seinan:X("西南戦争","A20",60,240),okubo:X("大久保利通","C4",110,165),shokusan:X("殖産興業","A14",180,128),tomioka:X("富岡製糸場","A16",250,165),yawata:X("八幡製鉄所","A17",320,60),bunmei:X("文明開化","A12",180,265),gakusei:X("学制","B2",125,405),yubin:X("郵便","B6",245,405)},
   E:[["fukoku","seinan","徴兵令で集められた政府の軍隊が、西南戦争で士族たちを破った"],["seinan","okubo","大久保利通は、西郷隆盛が起こした反乱をしずめた"],["okubo","shokusan","政府の中心として、工業をさかんにする政策を進めた"],["shokusan","tomioka","殖産興業の政策で、官営の富岡製糸場がつくられた"],["tomioka","yawata","どちらも、明治政府が建てた官営の工場"],["bunmei","gakusei","学制は、西洋を手本にした制度の1つ"],["bunmei","yubin","郵便は、西洋を手本にした制度の1つ"]],
   fig:()=>`<path d="M40 190 L180 120 L320 190"/><path d="M50 185 V350 H310 V185"/><path d="M80 230 h30 v40 h-30 z M150 230 h60 v60 h-60 z M250 230 h30 v40 h-30 z" opacity=".55"/>
    <path d="M305 40 h30 v310 h-30 z"/><path d="M308 35 C300 20 320 12 312 0" opacity=".5" stroke-dasharray="4 5"/><path d="M20 380 H340" stroke-dasharray="5 6" opacity=".5"/>`},
  {key:"kenpo",no:"④",era:"明治（岩倉使節団と、憲法・議会）",name:"憲法座",motif:"大日本帝国憲法（開いた本）",
-  cap:"井上探景「憲法發布式之圖」（国立国会図書館）。1889年に井上探景が描いた錦絵。大日本帝国憲法が発布された式のようすを描いている。",
+  cap:"井上探景「憲法發布式之圖」（国立国会図書館）。1889年に井上探景がえがいた錦絵。大日本帝国憲法が発布された式のようすをえがいている。",
   photo:[{img:"H4_kenpo",title:"井上探景「憲法發布式之圖」（1889年）",credit:"井上探景「憲法發布式之圖」　出典：国立国会図書館デジタルコレクション（加工して作成）"}],
   S:{iwakura:X("岩倉具視","C3",80,105),tsuda:X("津田梅子","C5",65,230),ito:X("伊藤博文","C7",150,180),kenpo:X("大日本帝国憲法","A18",180,265),doitsu:X("ドイツ","A19",280,150),gikai:X("帝国議会","B4",290,320),minken:X("自由民権運動","A15",235,410),itagaki:X("板垣退助","C6",95,405)},
   E:[["iwakura","tsuda","津田梅子は、岩倉使節団とともにアメリカへわたった"],["iwakura","ito","伊藤博文は、岩倉使節団の副使の1人"],["ito","kenpo","伊藤博文が中心となって、憲法の案をつくった"],["kenpo","doitsu","皇帝の力が強いドイツの憲法を、おもな手本にした"],["kenpo","gikai","憲法が発布された翌年、第1回の帝国議会が開かれた"],["itagaki","minken","1874年、板垣退助らが意見書を出して始まった"],["minken","gikai","1881年に約束された国会が、1890年に開かれた"]],
   fig:()=>`<path d="M180 120 C130 95 75 95 30 112 V395 C75 378 130 378 180 402 C230 378 285 378 330 395 V112 C285 95 230 95 180 120 Z"/><path d="M180 120 V402"/>
    <path d="M55 150 C95 140 140 142 165 152 M55 300 C95 290 140 292 165 302 M195 152 C220 142 265 140 305 150 M195 210 C220 200 265 198 305 208" opacity=".4"/>`},
  {key:"hodai",no:"⑤",era:"明治（日清戦争と、外交・社会）",name:"砲台座",motif:"砲台の大砲",
-  cap:"黒田清輝「日清役二龍山砲台突撃図」（東京国立博物館）。1894年、画家の黒田清輝が、フランスの新聞の通信員として日清戦争に従軍し、戦地に取材して描いた水彩画。",
+  cap:"黒田清輝「日清役二龍山砲台突撃図」（東京国立博物館）。1894年、画家の黒田清輝が、フランスの新聞の通信員として日清戦争に従軍し、戦地に取材してえがいた水彩画。",
   photo:[{img:"H4_hodai",title:"黒田清輝「日清役二龍山砲台突撃図」（1894年）",credit:"黒田清輝「日清役二龍山砲台突撃図」東京国立博物館所蔵　出典：ColBase（加工して作成）"}],
   S:{togaku:X("東学の農民の反乱","A21",310,95),baisho:X("日清戦争の賠償金","A22",230,160),shimonoseki:X("下関条約","A29",150,225),kansho:X("三国干渉","A30",60,135),mutsu:X("陸奥宗光","C8",115,380),tanaka:X("田中正造","C10",290,400)},
   E:[["togaku","baisho","どちらも日清戦争（反乱がきっかけで始まり、勝って賠償金を得た）"],["baisho","shimonoseki","講和条約で、清から多額の賠償金を得た"],["shimonoseki","kansho","下関条約で得たリャオトン半島を、清に返した"],["mutsu","shimonoseki","陸奥宗光は、下関の講和会議に日本の代表として出た"]],
@@ -5074,8 +5105,8 @@ chPart("H4","skill",{list:[
  {k:"kanzeiken",nm:"小村寿太郎の『関税自主権』",who:"小村寿太郎",waza:"関税自主権",kj:"筆",yomi:"かんぜいじしゅけん",lv:"pas",ty:"pas",sp:3,how:{t:"half"},q:["C9"],
   e:[{kanzei:{n:1,rev:0}},{kanzei:{n:1,rev:1}},{kanzei:{n:2,rev:1}}],
   ds:["★を上げる日が来た★4に正解して金の星になると、和同開珎が1枚多くもらえる。",
-      "★4が金の星になったときか、まえにまちがえた問題が初めて次の★に上がったとき、和同開珎が1枚多くもらえる。",
-      "★4が金の星になったときか、まえにまちがえた問題が初めて次の★に上がったとき、和同開珎が2枚多くもらえる。"],
+      "★4が金の星になったときか、前にまちがえた問題が初めて次の★に上がったとき、和同開珎が1枚多くもらえる。",
+      "★4が金の星になったときか、前にまちがえた問題が初めて次の★に上がったとき、和同開珎が2枚多くもらえる。"],
   lr:"外務大臣として、1905年、ロシアとの戦争を終わらせる講和会議に日本の代表として出席した。1911年には関税自主権を回復し、不平等条約の改正を完成させた。"}
 ]});
 /* ===== 章のデータ：第4章 H4 近代　知る人ぞ知る（SJ2、D27。一覧＝知る人ぞ知る_第4章_一覧_案.md の確定のまま。make_sj.py で作った） ===== */
@@ -5296,7 +5327,7 @@ chPart("H5","sz",{
   E:[["kodo","shinkansen","高度経済成長のなか、1964年に開業した"],["kodo","shirokuro","高度経済成長のころ、「三種の神器」とよばれた電化製品が家庭に広まった"],["kodo","yokkaichi","高度経済成長のなかで、工場のけむりや排水による公害が大きな問題になった"],["yokkaichi","itai","どちらも、四大公害病の1つ"],["itai","niigata","どちらも、川の流域で起こった（神通川・阿賀野川）"],["niigata","minamata","どちらも、工場の排水にふくまれた水銀が原因"]],
   fig:()=>`<path d="M20 165 H230 C285 165 330 140 335 110 C330 80 290 62 240 62 H20" /><path d="M235 62 C255 85 262 110 262 135" opacity=".55"/><path d="M40 92 H210 M40 92 V130 H210 V92" opacity=".45"/><path d="M10 180 H350" opacity=".5"/>
    <path d="M20 450 C60 430 90 470 130 450 C170 430 200 470 240 450 C280 430 310 470 350 450" opacity=".45"/><path d="M300 240 C285 215 315 200 300 175 M320 245 C305 220 335 205 320 180" opacity=".4" stroke-dasharray="4 5"/>`},
- {key:"panda",no:"⑧",era:"国交の回復と石油危機（1960年代〜1970年代）",name:"パンダ座",motif:"パンダ（1972年、国交正常化を記念して中国から贈られた）",
+ {key:"panda",no:"⑧",era:"国交の回復と石油危機（1960年代〜1970年代）",name:"パンダ座",motif:"パンダ（1972年、国交正常化を記念して中国からおくられた）",
   cap:"日中共同声明の原本（外務省外交史料館）。1972年9月29日、北京で、田中角栄首相と中国の周恩来首相らが署名し、日本と中国の国交が正常化した。",
   photo:[{img:"H5_panda",title:"日中共同声明（1972年）",credit:"「日中共同声明」外務省外交史料館所蔵　出典：外務省ウェブサイト（加工して作成）"}],
   S:{sato:X("佐藤栄作","C5",85,90),tanaka:X("田中角栄","C6",275,90),nikkan:X("日韓基本条約","A39",110,215),seimei:X("日中共同声明","A40",250,215),yuko:X("日中平和友好条約","A41",180,305),sekiyu:X("石油危機","A42",180,395)},
@@ -6028,7 +6059,7 @@ const SK={
  fukutsu:{name:"鑑真の『六度目の渡海』",who:"鑑真",waza:"六度目の渡海",ty:"slot",ds:"1プレイに1回、自動で発動。まちがえてもコンボがとぎれない。",lr:"何度も渡航に失敗しながら、ついに日本へ来た唐の僧。"},
  gakumon:{name:"菅原道真の『天神の学問』",who:"菅原道真",waza:"天神の学問",ty:"pas",get ds(){return `今日の観測を終えた日にたまる星のしずくが、${CFG.shizuku.gaku[0]/10}割多くなる（少なくとも1つ）。`},lr:"学問にすぐれ、のちに学問の神としてまつられた。"},
  ogori:{name:"平清盛の『驕れる平家』",who:"平清盛",waza:"驕れる平家",ty:"slot",get ds(){return `経験値＋${CFG.pct.ogori}％。ただし、まちがえるとHPが2減る。`},lr:"武士として初めて太政大臣となり、平氏は栄華をきわめた。"},
- tamura:{name:"坂上田村麻呂の『征夷の遠征』",who:"坂上田村麻呂",waza:"征夷の遠征",ty:"slot",ds:"都道府県（公民の章は仕事の主体・省庁）の問題の制限時間が1問1秒のびる。",lr:"征夷大将軍として、遠く東北まで軍を進めた。"},
+ tamura:{name:"坂上田村麻呂の『征夷の遠征』",who:"坂上田村麻呂",waza:"征夷の遠征",ty:"slot",get ds(){const s="都道府県（公民の章は仕事の主体・省庁）の問題の制限時間が1問1秒のびる。";return typeof skKmTxt==="function"?skKmTxt(s):s},lr:"征夷大将軍として、遠く東北まで軍を進めた。"},
  murasaki:{name:"紫式部の『五十四帖の長編』",who:"紫式部",waza:"五十四帖の長編",ty:"slot",ds:"まちがえてコンボがとぎれても、半分が残る。",lr:"長い長い物語『源氏物語』を書き上げた。"},
  sei:{name:"清少納言の『枕草子の観察眼』",who:"清少納言",waza:"枕草子の観察眼",ty:"slot",ds:"まちがえたとき、まちがえやすい組がもう1行出る。",lr:"『枕草子』で、ものごとをするどく見つめた。"},
  daibutsu:{name:"聖武天皇の『鎮護の大仏』",who:"聖武天皇",waza:"鎮護の大仏",ty:"slot",ds:"最大HP＋1。",lr:"国を守るため、東大寺に大仏をつくらせた。"},
@@ -6442,13 +6473,13 @@ function menu(){
       tiles+=`<button class="hmtile hmlock hmgo" id="toBoss"><span class="tx"><b>🔒 試験官との勝負</b><span>今 ${bossProg(d,b)} / ${bossIds(b).length}問</span></span></button>`}}
   else if(chNone(CH,"boss")&&typeof kkChalBtn==="function")tiles+=kkChalBtn(d);   // U36：ボスのない章（北極星の章など）でも、こよみの挑戦状が届いていれば、試験官のタイルの場所に挑戦状の枠だけ（26 の kkChalBtn をそのまま。試験官・地図のタイルは出さない）
   const xt=tsuMenuHtml(d)+jinMenuHtml(d);   // 通史の並べかえ・入試の陣（持っている子だけ。21・22 のカードを、home.css でタイルの形にする）
-  let kb="";if(typeof kbN==="function"){kbR(d);const [kn,kt]=kbN(d);if(kt&&late("kb"))kb=`<span class="kbm hmkb">見聞 <b>${kn}</b>／${kt}</span>`}   // レベルの帯の3行目は、見聞の数（G2。見聞が広がるまでは「次のレベルまで あと○ EXP」）。くわしい帯と段・次のレベルまでは「くわしく」
+  let kb="",kbp=null;if(typeof kbN==="function"){kbR(d);const [kn,kt]=kbN(d);if(kt&&late("kb")){if(typeof kbHomeHtml==="function"){const H=kbHomeHtml(d);kb=H.h;kbp=H.p}else kb=`<span class="kbm hmkb">見聞 <b>${kn}</b>／${kt}</span>`}}   // UI5（D83 の 8 の6）：「見聞 20　次の段まで あと25」とゲージも次の段まで（19 の kbHomeHtml）   // レベルの帯の3行目は、見聞の数（G2。見聞が広がるまでは「次のレベルまで あと○ EXP」）。くわしい帯と段・次のレベルまでは「くわしく」
   const szNew=chSzNew(d);   // 星座が届いた！（章のしくみの7）
   const standalone=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone;
   app.innerHTML=`${typeof krTopHtml==="function"?krTopHtml(d):""}<div class="home">
   <div class="hmtop"><button class="hmlv" id="toLv"><span class="lv"><small>Lv</small><b>${L.lv}</b></span>
-    <span class="pinfo"><span class="hmlv1"><span class="rank">${r[1]}</span><span class="hmlvm">くわしく</span></span><span class="expbar"><i style="width:${L.rest/L.need*100}%"></i></span>
-    <span class="stats">${kb||`次のレベルまで あと ${L.need-L.rest} EXP`}</span></span></button></div>
+    <span class="pinfo"><span class="hmlv1"><span class="rank">${r[1]}</span><span class="hmlvm">くわしく</span></span><span class="expbar${kbp!=null?" hmkbbar":""}"><i style="width:${kbp!=null?kbp:L.rest/L.need*100}%"></i></span>
+    <span class="stats">${kb||`次のレベルまで 経験値 あと${L.need-L.rest}`}</span></span></button></div>
   ${koMenuHtml(d)||(typeof srMenuHtml==="function"?srMenuHtml(d):"")||guideIntroHtml(d)}
   <button class="today ${obDone(d)?"done":""}" id="today">${!obDone(d)&&(obSize(d)||obNxCh(d))?`<div class="k">今日の観測</div>${obMarks(d)}<div class="s">5分くらい</div>`:`<div class="k">今日の観測　済み</div>${obMarks(d)}<div class="s">${obBoxSub(d)}</div>`}</button>${szNew?`<button class="chsz" id="chSz" data-ch="${szNew}"><b>🌟 ${chNo(szNew)}の星座が届いた！</b><small>★3にした問題が、${chSky(szNew)}に灯る。おして見に行こう</small></button>`:""}
   ${wdUpMenuHtml(d)}
@@ -7206,7 +7237,7 @@ function show(){
   st.kiki=false;st.sel=[];st.ox={};skS();   // SK1：プレイのスキルの状態（聞き分けの回数など）
   const canKiki=(it.k==="s1"&&!it.tile)||[1,3,4].includes(it.ty);
   const sb=[];
-  if(eqd(d,"kikiwake"))sb.push(`<button class="sbtn" id="skKiki" ${st.used1.kikiwake||!canKiki?"disabled":""}>聞き分け（1つ消す）</button>`);
+  if(eqd(d,"kikiwake")&&canKiki)sb.push(`<button class="sbtn" id="skKiki" ${st.used1.kikiwake||!canKiki?"disabled":""}>聞き分け（1つ消す）</button>`);   // UI5（D83 の T6）：文字タイル・数字（暦の巻物 120 など）・○×・並べかえでは出さない
   if(owns(d,"mochizuki"))sb.push(`<button class="sbtn" id="skMochi" ${st.used1.mochizuki?"disabled":""}>${st.mochi?"★望月の栄華 発動中":"★望月の栄華（コンボ最大）"}</button>`);
   sb.push(...skBtns(d,it));   // SK1：源義経の八艘飛び（とばす）・化けた田沼意次の名前
   let head,body;
@@ -7311,8 +7342,12 @@ function settle(d,it,ok,ids,dt,opt={}){
     let gb=gFirst?CFG.goldBonus:0;   // D61 の2-6：金の＋10 は、その問題で初めて金になったときだけ
     gain=Math.round(v)+gb;
     st.exp.base+=Math.round(base)-(kRec&&!st.kiki?Math.round(base):0);st.exp.review+=Math.round(rev);st.exp.gold+=gb;
-    const cm0=comboMul0(st.combo),cmx=Math.round(before*cm0)-Math.round(before);st.exp.combo+=cmx;if(crit)st.exp.crit+=Math.round(before*cm0);   // LK1：連携で増えた分（〈天下統一への道〉の×2.5・専用の倍）は「スキル」の行に入れる   // RV1-2：端数の丸めで「スキル」の行が負にならないように
-    st.exp.skill+=gain-gb-Math.round(base)-Math.round(rev)-cmx-(crit?Math.round(before*cm0):0);
+    const cm0=comboMul0(st.combo);let cmx=Math.round(before*cm0)-Math.round(before),crx=crit?Math.round(before*cm0):0;   // LK1：連携で増えた分（〈天下統一への道〉の×2.5・専用の倍）は「スキル」の行に入れる   // RV1-2：端数の丸めで「スキル」の行が負にならないように
+    let skx=gain-gb-Math.round(base)-Math.round(rev)-cmx-crx;   // UI5（D83 の T2）：クリティカル（×2）の端数の丸めで「スキル」の行が −1 になっていた。スキルの効き目のない答えの端数はクリティカルの行に入れ、負の分はクリティカル → コンボ → 基本の順に引く（合計は gain のまま）
+    if(skx&&!pct&&!lkT&&crit){crx+=skx;skx=0}
+    if(skx<0){const a=Math.min(-skx,crx);crx-=a;skx+=a}if(skx<0){const a=Math.min(-skx,Math.max(0,cmx));cmx-=a;skx+=a}
+    if(skx<0){if(kRec&&!st.kiki)st.exp.rec=(st.exp.rec||0)+skx;else st.exp.base+=skx;skx=0}
+    st.exp.combo+=cmx;st.exp.crit+=crx;st.exp.skill+=skx;
     ids.forEach(id=>{if(QBY[id]&&CARDQ.includes(QBY[id])&&effM(d,id,now)>=3&&!d.cards.includes(id)){d.cards.push(id);st.newCards.push(QBY[id].a)}
       if(st.mode==="R"||effM(d,id,now)>=1)d.wrong=d.wrong.filter(x=>x!==id)});
   }else{
@@ -7341,7 +7376,7 @@ function afterAnswer(it,ok,res,fbHtml,autoOk){
   if(st.timed&&st.hp<=0){fbEl.innerHTML=`<div class="fb ng"><div class="big">× HPが0になった…</div>${fbHtml}</div><div class="row"><button class="btn" id="next">結果を見る</button></div>`;
     document.getElementById("next").onclick=()=>{if(!cur.done)finish("over")};fbPlace();return}
   const sl=stLine(res,ok&&autoOk?"auto":"");   // ★の一行（U3、17_hint.js）
-  const extra=`${res.notes.map(n=>`<div class="sk">${n}</div>`).join("")}${sl}${res.goldNew?`<div class="gold">金の星が宿った！ ★5${res.gFirst?`（＋${CFG.goldBonus} EXP）`:""}</div>`:""}${res.hint4?`<div class="gold">★4！ 「${GOLD_HINT}」</div>`:""}`;
+  const extra=`${res.notes.map(n=>`<div class="sk">${n}</div>`).join("")}${sl}${res.goldNew?`<div class="gold">金の星が宿った！ ★5${res.gFirst?`（経験値＋${CFG.goldBonus}）`:""}</div>`:""}${res.hint4?`<div class="gold">★4！ 「${GOLD_HINT}」</div>`:""}`;
   fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}${res.lk?`　<span class="crit lkx">${res.lk}</span>`:""}</div>${extra}${fbHtml}</div>`
     :`<div class="fb ng"><div class="big">× ざんねん</div>${extra}${fbHtml}</div>`;
   fbPlace();   // D47（v48）：答え合わせの枠は画面の下に固定（下に空きを足し、選んだ答えが枠に隠れたら少しスクロール）
@@ -7523,7 +7558,7 @@ function finish(why){
   const msg=JIN.msg?JIN.msg:st.boss?bossMsg(why):why==="over"&&st.ob?"この回の観測は、ここで打ち切り。経験値は0。"+(obDone(d)?"":"今日の観測は、まだ済んでいないよ。"):why==="over"?"HPが0になった！ 経験値は0。まちがえた問題を復習してから再ちょうせん。":
     why==="time"?"時間切れ！":why==="quit"?"とちゅうでやめたので、経験値は0。":
     perfect&&st.timed&&tOf?"制限時間内に満点！":c===n?"満点！":
-    c/n>=.8?"あと少し！ まちがえた問題を解き直そう。":st.mode==="SUP"?SUP_MSG:st.mode==="ADV"?"まちがえた文の（　）を読んで、プリントで確かめよう。":"まとめを読み直してから、もう一度ちょうせんしよう。";
+    c/n>=.8?(st.mode==="SUP"?"あと少し！ "+SUP_MSG:st.mode==="ADV"?"あと少し！ まちがえた文の（　）を読んで、プリントで確かめよう。":st.set.every(it=>it.k==="s1"&&Q.includes(it.q))?"あと少し！ まちがえた問題は、明日また出てくるよ。":"あと少し！ まとめを読み直してから、もう一度ちょうせんしよう。"):st.mode==="SUP"?SUP_MSG:st.mode==="ADV"?"まちがえた文の（　）を読んで、プリントで確かめよう。":"まとめを読み直してから、もう一度ちょうせんしよう。";
   const wl=answered.filter(r=>!r.ok);
   const E=st.exp;
   const rows=lost?"":[["基本",E.base],["取りもどし",E.rec||0],...bossExpRow(),["金の星",E.gold],["コンボ",E.combo],["クリティカル",E.crit],["スキル",E.skill],["満点",bonus],[HON.row,HON.exp],[JIN.row,JIN.exp],["今日の観測",OB.exp]].filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]>0?"+":""}${r[1]}</td></tr>`).join("")+(st.nodue?`<tr><td>日が来ていない問題</td><td>0</td></tr>`:"");   // RV1-2（D61 の6-4）
@@ -7560,7 +7595,7 @@ function finish(why){
   ${typeof mgResultHtml==="function"?mgResultHtml(d):""}
   ${wdResultHtml(d)}
   ${st.newCards.length?`<div class="get"><div class="k">図鑑に追加！</div><div class="v" style="font-size:16px">${st.newCards.join("・")}</div></div>`:""}
-  ${lost?"":`<table class="exptbl">${rows}<tr class="sum"><td>獲得</td><td>+${gain+bonus+HON.exp+JIN.exp+OB.exp} EXP</td></tr></table>`}
+  ${lost?"":`<table class="exptbl">${rows}<tr class="sum"><td>獲得</td><td>経験値 +${gain+bonus+HON.exp+JIN.exp+OB.exp}</td></tr></table>`}
   ${eraT}
   ${!gday&&!lost&&st.mode!=="ADV"&&mastered<.8&&st.set.filter(it=>it.k==="s1"&&effM(d,it.q.id)===2).length/n>=.5?`<p class="hint">今日はここまででじゅうぶん！ 日をあけてもう一度正解すると、★が上がって図鑑のカードが手に入ります。</p>`:""}
   ${!lost&&st.mode!=="R"&&st.mode!=="OB"&&st.mode!=="HON"&&st.mode!=="JIN"&&!st.boss&&mastered>=.8?`<p class="hint">このセットはほとんど覚えたので、もらえる経験値が少なくなっています。数日あけて復習するか、次のStepに進もう。</p>`:""}
@@ -7907,7 +7942,7 @@ function bossShow(){
   if(it.b5L&&!st.boss.l2)b5Say(2,false);   // 大ボスの後半に入るときのひと言
   const canKiki=(it.k==="s1"&&!it.tile)||[1,3,4].includes(it.ty);
   const sb=[];
-  if(eqd(d,"kikiwake"))sb.push(`<button class="sbtn" id="skKiki" ${st.used1.kikiwake||!canKiki?"disabled":""}>聞き分け（1つ消す）</button>`);
+  if(eqd(d,"kikiwake")&&canKiki)sb.push(`<button class="sbtn" id="skKiki" ${st.used1.kikiwake||!canKiki?"disabled":""}>聞き分け（1つ消す）</button>`);   // UI5（D83 の T6）
   if(owns(d,"mochizuki"))sb.push(`<button class="sbtn" id="skMochi" ${st.used1.mochizuki?"disabled":""}>${st.mochi?"★望月の栄華 発動中":"★望月の栄華（コンボ最大）"}</button>`);
   let head,body;
   if(it.k==="s1"&&it.tile){[head,body]=tileHtml(it,d)}
@@ -8026,7 +8061,7 @@ function bossAfter(ok,res,fbHtml,autoOk){
   if(st.hp<=0){fbEl.innerHTML=`<div class="fb ng"><div class="big">× HPが0になった…</div>${fbHtml}</div><div class="row"><button class="btn" id="next">結果を見る</button></div>`;
     document.getElementById("next").onclick=()=>{if(!cur.done)finish("over")};fbPlace();return}
   const sl=stLine(res,ok&&autoOk&&!last?"auto":"");   // ★の一行（U3、17_hint.js）
-  const extra=`${res.notes.map(n=>`<div class="sk">${n}</div>`).join("")}${sl}${res.goldNew?`<div class="gold">金の星が宿った！ ★5（＋${CFG.goldBonus} EXP）</div>`:""}${res.hint4?`<div class="gold">★4！ 「${GOLD_HINT}」</div>`:""}`;
+  const extra=`${res.notes.map(n=>`<div class="sk">${n}</div>`).join("")}${sl}${res.goldNew?`<div class="gold">金の星が宿った！ ★5（経験値＋${CFG.goldBonus}）</div>`:""}${res.hint4?`<div class="gold">★4！ 「${GOLD_HINT}」</div>`:""}`;
   fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}${res.lk?`　<span class="crit lkx">${res.lk}</span>`:""}</div>${extra}${fbHtml}</div>`
     :`<div class="fb ng"><div class="big">× ざんねん</div>${extra}${fbHtml}</div>`;
   // D47（v48）：待ち時間は一言の字数で（ボスの途中のひと言も数える）・残り時間の線・タップですぐ次へ
@@ -8104,6 +8139,7 @@ const bossMapNote=d=>BOSS.filter(b=>b.big&&bossWon(d,b)&&chList().includes(b.ch)
 //  ① 自分から攻める：今日すでに遊んだ Step1 のセットを、もう一度やろうとすると、3段階の確認から入る（v8 のまま）
 //  ② 小早川の寝返り：前にまちがえた問題を、1回のプレイで続けて正解すると（CFG.seki.kb 問）、結果画面で招かれる
 //  ③ 徳川からの使者：今日の復習を0にした結果画面に、ときどき（CFG.seki.shisha の割合）使者が来て招かれる
+//  UI5（D83 の 8 の2、2026-12-04）：②③はレア。招待が出せる結果画面ごとに1回のくじ（運0で 1/CFG.seki.r0〜運最大で 1/CFG.seki.r1）。当たったとき②の条件がそろっていれば②、観測を終えた結果画面なら③。②③合わせて1日1回。開いてから最初の招待（③が必ず）と入口①は今のまま
 //  ②③の招待は、断っても損はない。どれも1日の回数（CFG.hon.perDay）はいっしょに数える。
 //  SE2（相談70、2026-12-02）：3つの入口とうわさ U1 は、今日の観測を終えた日が CFG.seki.ob 日（仮10）から（入ったことのある子は開いたまま）。開いてから最初の招待は③が必ず。招待は演出の列の最後の全画面の演出（sekiInvFx）
 // 天下人モード：関ヶ原に入るとき、その日の最初に1回だけ抽選。当たると次の1回が天下人モード（霧が晴れて金の光。背景が金、経験値さらに大）。
@@ -8228,7 +8264,7 @@ function honIntro(mode){
   app.innerHTML=`<div class="card honintro ${tk?"tk":""}"><div class="tag">${honTag(mode)}${honInv?`　<span class="honinvtag">${honInv==="kb"&&!sekiOld()?SEKI_RB.tag:HON_INV[honInv]}</span>`:""}</div>
    <div class="honttl">${tk?"天下人モード":"関ヶ原モード"}</div>
    <ul class="honrule"><li>${n}問・1問${CFG.hon.sec}秒</li><li>まちがえる・時間切れでHP−${CFG.hon.dmg}（誤字はHP−1）</li>
-   <li>初めての満点で <b>＋${tk?CFG.tenka.clear:CFG.hon.clear} EXP</b></li><li>HPが0になったり、とちゅうでやめたりすると、今日はもういどめない</li></ul>
+   <li>初めての満点で <b>経験値＋${tk?CFG.tenka.clear:CFG.hon.clear}</b></li><li>HPが0になったり、とちゅうでやめたりすると、今日はもういどめない</li></ul>
    <p class="honleft">関ヶ原にいどめるのは、今日あと ${Math.max(0,CFG.hon.perDay-h.n)} 回</p>
    <div class="row"><button class="btn ghost" id="honNo">やめる</button><button class="btn honbtn" id="honGo">始める</button></div></div>`;
   document.getElementById("honNo").onclick=()=>{honInv=null;honBody("");menu()};   // 招待を断っても損はない（回数は始めたときに数える）
@@ -8346,7 +8382,7 @@ function honJudge(b){
   const cur=st,last=st.idx===st.set.length-1;
   const next=()=>{if(cur.done||st!==cur)return;st.idx++;st.idx<st.set.length?honShow():finish("end")};
   const fbEl=document.getElementById("fb");
-  const extra=res.notes.map(n=>`<div class="sk">${n}</div>`).join("")+stLine(res,"hon")+(res.goldNew?`<div class="gold">金の星が宿った！ ★5（＋${CFG.goldBonus} EXP）</div>`:"");
+  const extra=res.notes.map(n=>`<div class="sk">${n}</div>`).join("")+stLine(res,"hon")+(res.goldNew?`<div class="gold">金の星が宿った！ ★5（経験値＋${CFG.goldBonus}）</div>`:"");
   if(st.hp<=0){fbEl.innerHTML=`<div class="fb ng"><div class="big">× 総くずれ…</div>${extra}${fb}</div><div class="row"><button class="btn" id="next">結果を見る</button></div>`;
     document.getElementById("next").onclick=()=>{if(!cur.done)finish("over")};fbPlace();return}
   fbEl.innerHTML=ok?`<div class="fb ok"><div class="big">○ 正解！${res.crit?`　<span class="crit">クリティカル！　経験値×2</span>`:""}${res.lk?`　<span class="crit lkx">${res.lk}</span>`:""}</div>${extra}${fb}</div>`
@@ -8375,7 +8411,7 @@ function honResult(d,why,c,n){
   if(why==="end"&&c===n){
     const fk=tk?"tenka":"hon",fw=d.ob.fw;out.exp=fw[fk]?0:(tk?CFG.tenka.clear:CFG.hon.clear);fw[fk]=1;out.row=name+" 満点";   // RV1-2（D61 の2-8）：満点の経験値は初めての満点だけ
     if(tk)h.tclears++;else h.clears++;
-    out.html=`<div class="get honget ${tk?"tk":""}"><div class="k">${name}　満点！</div><div class="v">${out.exp?`＋${out.exp} EXP`:""}</div><div class="s">${tk?"天下を取った！":"霧の中を、みごとに勝ちぬいた"}</div></div>`;
+    out.html=`<div class="get honget ${tk?"tk":""}"><div class="k">${name}　満点！</div><div class="v">${out.exp?`経験値＋${out.exp}`:""}</div><div class="s">${tk?"天下を取った！":"霧の中を、みごとに勝ちぬいた"}</div></div>`;
   }else if(why==="over"||why==="quit"){
     h.fails=(h.fails||0)+1;
     const soft=d.calm>=CFG.hon.calm;if(!soft)h.ban=true;
@@ -8383,7 +8419,7 @@ function honResult(d,why,c,n){
     out.html=ren+`<div class="get over"><div class="k">${name}　失敗</div><div class="v">${why==="quit"?"とちゅうで陣を引いた":"総くずれ…"}</div><div class="s">${soft&&left?`落ち着いていたので、陣はまだくずれていない（今日あと${left}回）`:"今日はもう関ヶ原にいどめない。また明日"}</div></div>`;
     if(SEKI_LOSE)out.html+=SEKI_LOSE(d)||"";   // D18 の6：石田三成の隠しスキル（Y1）
   }else{
-    out.html=`<div class="hint">${name}は、初めての満点なら ＋${tk?CFG.tenka.clear:CFG.hon.clear} EXP。まちがえた問題は、明日の観測でもう一度出るよ。</div>`;
+    out.html=`<div class="hint">${name}は、初めての満点なら 経験値＋${tk?CFG.tenka.clear:CFG.hon.clear}。まちがえた問題は、明日の観測でもう一度出るよ。</div>`;
   }
   return out;
 }
@@ -8409,8 +8445,9 @@ function honInvite(d,why,force){
   let k=null;
   if(f)k=f;
   else if(obEnd&&!old&&!sekiInv1(d))k="ts";   // SE2（2-2 の1）：最初の招待は使者が必ず
-  else if(!h.iv.includes("kb")&&honKbRun()>=CFG.seki.kb)k="kb";
-  else if(obEnd&&Math.random()<CFG.seki.shisha)k="ts";
+  else if(old){if(!h.iv.includes("kb")&&honKbRun()>=CFG.seki.kb)k="kb";else if(obEnd&&Math.random()<CFG.seki.shisha)k="ts"}   // window.__sekiOff（今までの確かめの道具）：v86 までのくじ
+  else{const kbOk=honKbRun()>=CFG.seki.kb;   // UI5（D83 の 8 の2）
+    if(!h.iv.length&&(kbOk||obEnd)&&sekiRoll(d))k=kbOk?"kb":"ts"}
   if(!k)return "";
   if(!old){st.sekiQ={k,m};return ""}   // 今日出した印（h.iv）と一度来た印（h.inv1）は、演出を出したときに付ける（結果画面を離れて出なかったときは付けない）
   // window.__sekiOff（今までの確かめの道具）：v80 の結果画面のカード（字は SE2 の表記）
@@ -8437,6 +8474,9 @@ const sekiOld=()=>!!window.__sekiOff;
 function sekiIn(d){const f=d.fxSeen||{},h=d.hon||{};return !!(f.sekifx||f.sekitk||h.clears||h.tclears||h.fails||h.kb||h.ts||h.tplays)}
 function sekiOpen(d){if(sekiOld()||HK.sekiObFree&&HK.sekiObFree())return true;return sekiIn(d)||((d.ob&&d.ob.nd)||0)>=(+CFG.seki.ob||0)}
 // 2-2 の3：一度招待が来たか（記録 d.hon.inv1＝初めて招待の演出を出した時刻）。前の版の記録で招待から入った子（h.kb・h.ts）・今日もう招待が来た子・関ヶ原に入ったことのある子は「来た」とみなす
+// UI5（D83 の 8 の2）：招待のくじの確率（運 lkVal に比例）。HK.sekiRoll（確かめの道具）があれば Math.random の代わりに使う
+function sekiRareP(d){const C=CFG.seki,a=1/(+C.r0||50),b=1/(+C.r1||20),v=typeof lkVal==="function"?lkVal(d):0,mx=+CFG.luck.max||100;return a+(b-a)*Math.max(0,Math.min(1,v/mx))}
+function sekiRoll(d){return (HK.sekiRoll?HK.sekiRoll():Math.random())<sekiRareP(d)}
 function sekiInv1(d){const h=d.hon||{};return !!(h.inv1||(h.iv&&h.iv.length)||sekiIn(d))}
 // 演出の列（11 の finish の playFx）のいちばん後ろに、招待の演出を足す（［まとめて飛ばす］でも残る＝spKeep。✦ には数えない）。
 //   playFx は 11 の関数（function の宣言なので、この部品より前から呼べる）。33・36 があとで包む
@@ -8893,8 +8933,8 @@ function wdPay(p,icon,onOk){
 /* --- 高額の品物（C5、D14）：一度手に入れれば、ずっと使える。正倉院 → 記紀の巻物 → 天下布武の印の順に現れる --- */
 const WDBIG={
  shoso:{nm:"正倉院",yomi:"しょうそういん",
-  get ef(){return `品物を${CFG.wd.shoso.use}つ使える・${CFG.wd.shoso.max}個まで持てる`},
-  get fx(){return `一度手に入れれば、ずっと使える。1回のプレイで品物を${CFG.wd.shoso.use}つまで使える（同じ品物は1つまで。試験官との勝負では1つまで）。1つの品物を${CFG.wd.shoso.max}個まで持てる。`},
+  get ef(){return `品物を${CFG.wd.shoso.use}つ使える・${CFG.wd.shoso.max}${tsuKo(CFG.wd.shoso.max)}まで持てる`},
+  get fx(){return `一度手に入れれば、ずっと使える。1回のプレイで品物を${CFG.wd.shoso.use}つまで使える（同じ品物は1つまで。試験官との勝負では1つまで）。1つの品物を${CFG.wd.shoso.max}${tsuKo(CFG.wd.shoso.max)}まで持てる。`},
   ds:"奈良の東大寺にある、奈良時代の倉。木材を組んだ校倉造（あぜくらづくり）で知られる。聖武天皇が亡くなったあと、光明皇后が天皇ゆかりの品を東大寺の大仏にささげ、それらがこの倉に納められた。正倉院の宝物は、約9000点が今に伝わっている。"},
  kiki:{nm:"記紀の巻物",yomi:"ききのまきもの",ef:"「通史の並べかえ」に挑戦できる",
   fx:"一度手に入れれば、ずっと使える。届いたすべての章の出来事を、章をまたいで年代の順に並べる「通史の並べかえ」に挑戦できるようになる。",
@@ -9016,7 +9056,7 @@ function wdAsk(mode,go){
   if(!have.length)return go();
   const N=String(mode).startsWith("BOSS:")?1:wdUseN(d);   // RV1-2（D62 の8-1）：試験官は1つまで（正倉院でも）
   const el=document.createElement("div");el.className="dlg";
-  el.innerHTML=`<div class="card"><b>使う品物を選ぼう（1回に${N}個${N>1?"まで。同じ品物は1つ":""}）</b>${N>1?`<div class="wdask2">${wdIcon("big_shoso")}正倉院：品物を${N}つまで使える</div>`:""}
+  el.innerHTML=`<div class="card"><b>使う品物を選ぼう（1回に${N}${tsuKo(N)}${N>1?"まで。同じ品物は1つ":""}）</b>${N>1?`<div class="wdask2">${wdIcon("big_shoso")}正倉院：品物を${N}つまで使える</div>`:""}
    <div class="wdask">${have.map(k=>`<button class="btn" data-use="${k}">${wdIcon(k)}<span><b>${WDI[k].nm}</b><small>${WDI[k].ef}（持っている ${w.own[k]}）</small></span></button>`).join("")}
    <button class="btn ghost" data-use="">使わない</button></div>
    ${N>1?`<div class="row"><button class="btn" id="wdAskGo" disabled>選んだ品物で始める</button></div>`:""}
@@ -9026,7 +9066,7 @@ function wdAsk(mode,go){
   el.querySelectorAll("[data-use]").forEach(b=>b.onclick=()=>{const k=b.dataset.use;
     if(N<=1||!k){el.remove();wdPickNext=k?[k]:[];go();return}
     const i=pick.indexOf(k);if(i>=0){pick.splice(i,1);b.classList.remove("on")}else if(pick.length<N){pick.push(k);b.classList.add("on")}
-    gb.disabled=!pick.length;gb.textContent=pick.length?`選んだ品物で始める（${pick.length}個）`:"選んだ品物で始める"});
+    gb.disabled=!pick.length;gb.textContent=pick.length?`選んだ品物で始める（${pick.length}${tsuKo(pick.length)}）`:"選んだ品物で始める"});
   if(gb)gb.onclick=()=>{el.remove();wdPickNext=pick.slice();go()};
   el.querySelector("#wdAskNo").onclick=()=>el.remove();
 }
@@ -9204,7 +9244,7 @@ function shopView(back,tab,keep){
   // 品物の1行：絵・名前と読み・章と持っている数・効き目の一言・買うボタン。名前を押すと、効き目の文・働きの文・「どんな物？」が開く
   const row=k=>{const it=WDI[k],kit=k==="kitora",have=kit?(w.kitora?1:0):(w.own[k]||0),full=kit?have>0:have>=mx,p=+P[k],tryNo=it.ty==="try"&&!wdTryOk(d,k);
     const buy=kit?(have?`<span class="wdhave">持っている</span>`:`<button class="btn" data-buy="${k}" ${V<p?"disabled":""}>買う（${p}枚）</button>`)
-      :tryNo?"":`<button class="btn ${have?"ghost":""}" data-buy="${k}" ${V<p||full?"disabled":""}>${full?`${mx}個まで`:`買う（${p}枚）`}</button>`;
+      :tryNo?"":`<button class="btn ${have?"ghost":""}" data-buy="${k}" ${V<p||full?"disabled":""}>${full?`${mx}${tsuKo(mx)}まで`:`買う（${p}枚）`}</button>`;
     const use=!kit&&have&&it.ty==="try"?(tryNo?`<span class="wdhave">${multi?chOf(it.ch).name+"の":""}上級編に挑戦できるようになったので、もう使えません</span>`:`<button class="btn" data-try="${k}">使う（今すぐ1問）</button>`):"";
     const sub=multi&&!kit?chNo(it.ch||CFG.ch[0].id):"";
     return `<div class="wdit wdrow ${g&&g.k===k?"on":""}" data-it="${k}"><div class="wdrh"><button type="button" class="wdrt" aria-expanded="false">${wdIcon(k)}<span class="wdrn"><b><ruby>${it.nm}<rt>${it.yomi}</rt></ruby></b>${sub?`<small class="wdcnt">${sub}</small>`:""}</span></button>${kit?"":`<span class="wdre">${wdEfS(k)}${have?`<small class="wdcnt">持っている ${have}</small>`:""}</span>`}${buy}</div>
@@ -9227,8 +9267,8 @@ function shopView(back,tab,keep){
    :wdTab==="skill"?SKH
    :wdTab==="keep"?`${goal}${row("kitora")}<div class="trech wdbighd">高額の品物<small>一度手に入れれば、ずっと使える</small></div>${WDBIG_K.map(big).join("")}`
    :`${goal}<p class="wdhow1">プレイを始めるときに「使う品物」を聞かれます。名前をおすと、説明が開きます。</p>
-   <details class="wdhow"><summary>使い方</summary><div class="wdsteps">使い方：①ここで買う → ②セットや上級編、試験官などをおすと「使う品物」を聞かれる → ③選ぶと、そのプレイで効く（1回に${N}個${N>1?"まで":""}）</div>
-   <p class="lead">和同開珎は、★が初めて上がったときと、金の星のお手入れで正解したとき、今日の観測を終えた日に手に入ります。品物は1回のプレイに${N}個まで使えます${N>1?"（同じ品物は1つまで）":""}（今日の観測・入試の陣・関ヶ原では使えません。試験官は1つまで）。${WDUP_K.some(t=>w.up[t])?"和同開珎が足りないときは、銀・金の銭を両替して買えます。":""}</p></details>
+   <details class="wdhow"><summary>使い方</summary><div class="wdsteps">使い方：①ここで買う → ②セットや上級編、試験官などをおすと「使う品物」を聞かれる → ③選ぶと、そのプレイで効く（1回に${N}${tsuKo(N)}${N>1?"まで":""}）</div>
+   <p class="lead">和同開珎は、★が初めて上がったときと、金の星のお手入れで正解したとき、今日の観測を終えた日に手に入ります。品物は1回のプレイに${N}${tsuKo(N)}まで使えます${N>1?"（同じ品物は1つまで）":""}（今日の観測・入試の陣・関ヶ原では使えません。試験官は1つまで）。${WDUP_K.some(t=>w.up[t])?"和同開珎が足りないときは、銀・金の銭を両替して買えます。":""}</p></details>
    ${WD_GRP.map(grp).join("")}`;
   app.innerHTML=`<div class="card wdshop"><div class="wdhead"><b class="wdttl">店</b><div class="wdsum">${WDUP_K.some(t=>w.up[t])?`合わせて 和同開珎 <b>${V}</b>枚ぶん<br>`:""}これまでに手に入れた和同開珎 ${w.got}枚</div></div>
    <div class="wdtop">${wdPurseHtml(w,true)}</div>
@@ -9642,8 +9682,8 @@ function starHelp(){
   const S=n=>`<span class="st">${"★".repeat(n)}<span class="off">${"☆".repeat(4-n)}</span></span>`;   // BD2（相談76 の1）：表の見本も画面と同じ「☆」（Claude判断）
   const row=(s,n,t)=>`<tr><td>${s}</td><td><b>${n}</b>${t}</td></tr>`;
   return popup(`<div class="tag">★のしくみ（記憶の灯）</div>
-  <p class="stone"><b>★は、その言葉をどれだけしっかり覚えているかを表すランク。★2 → ★3 → ★4 → 金の★5 と上がっていく。</b></p>
-  <div class="strank"><p>夜空の星の1つ1つは、覚える言葉の1つ1つ（卑弥呼、大化の改新など）。問題の横の★は、その言葉があなたの記憶にどれだけ強く残っているかを表している。</p><p>たとえば「卑弥呼」と答える問題に、日をあけて何度も正解できたら、卑弥呼はもう忘れにくくなったということ。だから★のランクが上がる。ランクの高い卑弥呼ほど、あなたの記憶に深く刻まれている。</p><p>同じ日に何回正解しても、上がるのは1ランクまで。日をあけて思い出せたときに、記憶は強くなるからだ。★3になると、夜空にその星が灯る。</p></div>
+  <p class="stone"><b>★は、その言葉をどれだけ覚えているかを表すランク。★2 → ★3 → ★4 → 金の★5 と上がっていく。</b></p>
+  <div class="strank"><p>たとえば「卑弥呼」の問題に、日をあけて正解するたびに、★が1つ上がる（同じ日に何回正解しても1つまで）。★3になると、夜空にその星が灯る。</p></div>
   <h4>上がるとき（正解したとき）</h4>
   <table class="sttbl">${row(S(2),"★2","初めて出た問題に正解（まちがえたら★1）")}${row(S(3),"★3","日をあけて正解。夜空の星が灯り、図鑑のカードが手に入る")}${row(S(4),"★4","さらに日をあけて正解")}${row(`<span class="st gold">★★★★★</span>`,"金の★5","★4 のあと、さらに日をあけて正解")}</table>
   <h4>青い灯</h4>
@@ -9691,7 +9731,7 @@ function nwMenu(d){
   d.open.filter(id=>!d.nw.includes(id)).forEach(id=>{const ac=advCh1(id);
     if(ac&&ac!==chCur()){chs[ac]=1;return}
     (id.startsWith("sk:")?["#toSkill"]:ac?[id.startsWith("f:sup")?'.mbtn[data-k="SUP"]':'.mbtn[data-k="ADV"]']:NW_BTN[id]||[]).forEach(s=>(sel[s]=sel[s]||[]).push(id))});
-  Object.keys(chs).forEach(ch=>{const b=app.querySelector(`.chbtn[data-ch="${ch}"]`);if(b){b.classList.add("isnew");b.insertAdjacentHTML("beforeend",NW_DOT)}});
+  Object.keys(chs).forEach(ch=>{const b=app.querySelector(`.chbtn[data-ch="${ch}"]`);if(b){b.classList.add("isnew");b.insertAdjacentHTML("beforeend",NW_DOT);const nb=b.querySelector(".tx>b");if(nb&&!nb.querySelector(".chnwl"))nb.insertAdjacentHTML("beforeend",`<em class="chnwl">新しく挑戦できる</em>`)}});   // UI6（D83 の P17）：赤い点の意味の札
   Object.entries(sel).forEach(([s,ids])=>{const b=app.querySelector(s);if(!b||b.disabled)return;
     b.classList.add("isnew");b.insertAdjacentHTML("beforeend",NW_DOT);
     if(s!=="#toSkill")b.addEventListener("click",()=>nwSee(ids),true)});
@@ -10083,13 +10123,13 @@ function grResultHtml(d,before,after){
   if(!why)return "";
   kbR(d);g.prev=g.last||null;g.last={t:Date.now(),lv:after,ch:chN,v:grAxes(d),kb:kbN(d),why};g.force=0;save(d);
   const rk=rankOf(after);
-  const head=why==="rank"?(RANKS.some(r=>r[0]===after)?`ランクアップ！「${rk[1]}」`:`Lv${after}の節目`):why==="ch"?"新しい章が届いた！":why==="first"?"はじめての五角形":"成長の五角形";
+  const head=why==="rank"?(RANKS.some(r=>r[0]===after)?`位が上がった！「${rk[1]}」`:`Lv${after}の節目`):why==="ch"?"新しい章が届いた！":why==="first"?"はじめての五角形":"成長の五角形";
   return `<div class="grpent"><div class="k">成長の五角形</div><div class="v">${head}</div>${grBody(g,true)}</div>`;
 }
 // メニューの下のリンク「成長の五角形」：最後に出た五角形（中身は次の節目まで変わらない）
 function grView(){
   const d=load();grR(d);
-  if(!d.gr.last)return popup(`<div class="tag">成長の五角形</div>${grSrHtml(null,`<p>まだ五角形はないのう。${opened(d,"f:map")?"次のプレイの結果画面に、最初の五角形が出るぞ。":"日本地図が使えるようになったら、結果画面に最初の五角形が出るぞ。"}</p>`)}<p class="grnote grnone">覚える・保つ・見分ける・並べる・書くの5つ（書くは文字タイルで書けた語、ほかは★で決まる）。2回目からは、ランクが上がるたびに出る。</p><div class="grpw">${grPentaSvg([null,null,null,null,null],null,false)}</div>`);   // LK1（D77 の3）：まだないときも、しるべの絵と今の説明の文
+  if(!d.gr.last)return popup(`<div class="tag">成長の五角形</div>${grSrHtml(null,`<p>まだ五角形はないのう。${opened(d,"f:map")?"次のプレイの結果画面に、最初の五角形が出るぞ。":"日本地図が使えるようになったら、結果画面に最初の五角形が出るぞ。"}</p>`)}<p class="grnote grnone">覚える・保つ・見分ける・並べる・書くの5つ（書くは文字タイルで書けた語、ほかは★で決まる）。2回目からは、位が上がったときと、新しい章が届いたときに出る。</p><div class="grpw">${grPentaSvg([null,null,null,null,null],null,false)}</div>`);   // LK1（D77 の3）：まだないときも、しるべの絵と今の説明の文
   return popup(`<div class="tag">成長の五角形</div>${grSrHtml(d.gr)}${grBody(d.gr,false)}`);
 }
 // LK1（D77 の3）：五角形の箱のいちばん上に、しるべが常駐（初見の説明のあとも毎回）。文は決定の3 と LK1 の文の一覧の6（副塾長 2026-12-02 18:47「おすすめで」）
@@ -10273,21 +10313,31 @@ function kbGoLine(d){
   const advOk=typeof advId!=="function"||opened(d,advId(ch));
   if(s)a.push(`新しい問題 あと${s}`);
   if(advOk){if(ad)a.push(`上級編の文 あと${ad}`);if(e)a.push(`並べかえ あと${e}`)}
-  else if(ad+e)a.push(`上級編の文・並べかえ あと${ad+e}（基本の問題に全部出会うと開く）`);
+  else if(ad+e)a.push(`上級編の文・並べかえ あと${ad+e}（基本の問題を全部1回以上正解すると挑戦できる）`);
   if(p)a.push(`超上級の文 あと${p}`);
-  if(tl)a.push(`文字タイル あと${tl}（${typeof tileOn==="function"&&!tileOn(d)?"日本地図が開いたあと、":""}日をあけて正解した問題から出てくる）`);
+  if(tl)a.push(`文字タイル あと${tl}（${typeof tileOn==="function"&&!tileOn(d)?"日本地図が使えるようになったあと、":""}日をあけて正解した問題から出てくる）`);
   if(a.length)return `${chNo(ch)}で広げられる：${a.join("・")}`;
   const nx=kbChs().map(c=>c.id).find(c=>{const [n,t]=kbN(d,c);return n<t});
   return nx?`${chNo(ch)}の見聞は、全部広げた！ ${chNo(nx)}で広げよう`:"届いている見聞は、全部広げた！"}
 
 /* --- メニュー（kbMenuHtml の帯のすぐ下）：全体の段のチップ・次の段まで・行き先の1行。押すと段の一覧 --- */
+// UI5（D83 の T1・8 の6）：全体の段の「次の段まで」を1か所で数える（くわしくのチップ・結果画面の見聞の帯・ホームの見聞の行が同じ数になるように）。
+//   ty："st"＝次の段まで（need・lo・hi）／"ten"＝天をきわめるまで（見聞のあと tn・虹でない星座 z）／"niji"＝天をきわめた。nx＝くわしくのチップの下の字（v86 と同じ字）
+function kbGNext(d){kbR(d);const s=kbGStage(d),[n,t]=kbN(d),dull=kbGDull(d),L=CFG.kb.ln,r={s,n,t,dull,nx:""};
+  if(s<KB_KIWA&&L[s+1]!=null&&L[s+1]<=t){r.ty="st";r.need=Math.max(1,L[s+1]-n);r.lo=L[s]||0;r.hi=L[s+1];r.nx=`次の段「${KB_STAGE[s+1][1]}」まで あと${r.need}`}
+  else if(s<KB_NIJI){const z=kbSzLeft(d),a=[];r.ty="ten";r.tn=Math.max(0,t-n);r.z=z;r.lo=Math.min(L[s]||0,t);r.hi=t;
+    if(n<t)a.push(`見聞 あと${t-n}`);if(z)a.push(`虹でない星座 あと${z}${typeof tsuKo==="function"?tsuKo(z):"つ"}`);r.nx=a.length?`天をきわめるまで ${a.join("・")}`:""}
+  else{r.ty="niji";if(dull)r.nx="星座の虹がもどると、あざやかになる"}
+  return r}
+// UI5（D83 の 8 の6）：ホームのレベルの帯の3行目「見聞 20　次の段まで あと25」と、その上のゲージ（p＝次の段までの進み〈％〉。七の段からは天をきわめるまで）。全体の数（○／○）はくわしく（kbMenuHtml）
+function kbHomeHtml(d){const G=kbGNext(d);let x="",p=100;
+  if(G.ty==="st"){x=`次の段まで あと${G.need}`;p=(G.n-G.lo)/Math.max(1,G.hi-G.lo)*100}
+  else if(G.ty==="ten"){x=G.tn?`天をきわめるまで あと${G.tn}`:G.z?`天をきわめるまで 虹でない星座 あと${G.z}${typeof tsuKo==="function"?tsuKo(G.z):"つ"}`:"";p=G.tn?(G.n-G.lo)/Math.max(1,G.hi-G.lo)*100:100}
+  return {h:`<span class="kbm hmkb"><span class="hmkbn">見聞 <b>${G.n}</b></span>${x?`　<span class="hmkbx">${x}</span>`:""}</span>`,p:Math.max(0,Math.min(100,p))}}
 function kbStMenuHtml(d){
-  if(!kbChs().length)return "";const s=kbGStage(d),[n,t]=kbN(d),dull=kbGDull(d),L=CFG.kb.ln;
+  if(!kbChs().length)return "";const s=kbGStage(d),dull=kbGDull(d);
   const nm=s===KB_NIJI?`天をきわめた${dull?"（くすんでいる）":""}`:`見聞　${kbStName(s)}`;
-  let nx="";
-  if(s<KB_KIWA&&L[s+1]!=null&&L[s+1]<=t)nx=`次の段「${KB_STAGE[s+1][1]}」まで あと${Math.max(1,L[s+1]-n)}`;
-  else if(s<KB_NIJI){const z=kbSzLeft(d),a=[];if(n<t)a.push(`見聞 あと${t-n}`);if(z)a.push(`虹でない星座 あと${z}${typeof tsuKo==="function"?tsuKo(z):"つ"}`);nx=a.length?`天をきわめるまで ${a.join("・")}`:""}
-  else if(dull)nx="星座の虹がもどると、あざやかになる";
+  const nx=kbGNext(d).nx;
   const go=s<KB_NIJI?kbGoLine(d):"";
   return `<button class="kbst" id="toKbSt" data-ch="${chCur()}" type="button"><span class="chip"><i style="background:${kbSw(s,dull)}"></i>${nm}</span>${nx?`<small>${nx}</small>`:""}${go?`<small class="kbgo">${go}</small>`:""}</button>`}
 // 見聞の段の一覧（チップ・見聞の［？］・天文台の手引きから。KB2：全体の段。引数の章は使わない）
@@ -10316,13 +10366,14 @@ function kbBandHtml(d,n,t,g){
   const B=st&&st.kbB;
   const rows=B?kbChs().map(c=>{const [a,T]=kbN(d,c.id),b=B[c.id]==null?a:B[c.id];return{ch:c.id,a,b:Math.min(a,b),T}}).filter(r=>r.a>r.b&&r.T)
     .sort((x,y)=>(y.ch===st.ch)-(x.ch===st.ch)||(y.a-y.b)-(x.a-x.b)).slice(0,3):[];
-  const tk=KB_STAGE.slice(1,KB_TOP+1).map(x=>x[3]);
-  const one=chList().length<2;
+  const one=chList().length<2,G=kbGNext(d);
+  // UI5（D83 の T1）：段は全体の1本（くわしくのチップと同じ段・同じ数＝kbGNext）。章ごとの帯は、その章で増えた分だけ（段の言葉と章の割合の目盛りは付けない）
+  const gl=G.s>=KB_NIJI?"":`${kbStName(G.s)}${G.nx?"　"+G.nx:""}`;
   return `<div class="kbres kbband" id="kbRes"><div class="kbh">見聞が <b class="kbgn" data-g="${g}">${g}</b> 広がった！<small>初めて正解した中身　見聞 ${n}／${t}</small></div>
-${rows.map(r=>{const pa=r.b/r.T*100,pb=r.a/r.T*100,s=kbStage(d,r.ch),nx=s<KB_TOP?KB_STAGE[s+1]:null;
+${gl?`<div class="kbns kbgns">${gl}</div>`:""}
+${rows.map(r=>{const pa=r.b/r.T*100,pb=r.a/r.T*100;
   return `<div class="kbbd" data-b="${r.b}" data-a="${r.a}" data-t="${r.T}"><div class="kbbl"><span>${one?chOf(r.ch).name:chFull(r.ch)}</span><span class="kbbn">${r.a}／${r.T}</span></div>
-<div class="kbtr"><i class="kbwas" style="width:${pa.toFixed(1)}%"></i><i class="kbnow" style="width:${pb.toFixed(1)}%"></i>${tk.map(p=>`<span class="kbtk${p<=pb?" hit":""}" data-p="${p}" style="left:${p}%"></span>`).join("")}</div>
-<div class="kbns">${s>=KB_KIWA?"":`${kbStName(s)}${nx?`　次の段「${nx[1]}」まで あと${Math.max(1,Math.ceil(r.T*nx[3]/100)-r.a)}`:`　きわめるまで あと${Math.max(1,r.T-r.a)}`}`}</div></div>`}).join("")}</div>`}
+<div class="kbtr"><i class="kbwas" style="width:${pa.toFixed(1)}%"></i><i class="kbnow" style="width:${pb.toFixed(1)}%"></i></div></div>`}).join("")}</div>`}
 // 帯が伸びる演出（3秒以内。タップで最後の形。演出をへらす・視差効果を減らすでは動かさない）。段の知らせ（.kbup）は帯が伸び終わってから出る
 function kbBandRun(){
   const box=document.getElementById("kbRes");if(!box||box.dataset.run)return;box.dataset.run="1";
@@ -10688,7 +10739,7 @@ function jinResult(d,why,c,n){
   const nt=!d.titles.includes(JIN_TITLE);if(nt)d.titles.push(JIN_TITLE);
   const first=!j.first;if(first){j.first=Date.now();out.fx.push(jinFx())}
   out.msg="入試の陣、制限時間内に満点！";
-  out.html=`<div class="get jinget"><div class="k">入試の陣　満点${first?"（初めて）":""}</div><div class="v">🏅 ${JIN_TITLE}${nt?`<small>（称号を手に入れた）</small>`:""}</div><div class="s">${out.exp?`＋${out.exp} EXP（寄り道の満点のごほうびは1日1つ）`:"寄り道の満点のごほうびは、今日はもうもらったよ。明日また"}${nb?"　🎉 ベスト更新！":""}</div></div>`;
+  out.html=`<div class="get jinget"><div class="k">入試の陣　満点${first?"（初めて）":""}</div><div class="v">🏅 ${JIN_TITLE}${nt?`<small>（称号を手に入れた）</small>`:""}</div><div class="s">${out.exp?`経験値＋${out.exp}（寄り道の満点のごほうびは1日1つ）`:"寄り道の満点のごほうびは、今日はもうもらったよ。明日また"}${nb?"　🎉 ベスト更新！":""}</div></div>`;
   return out;
 }
 /* ===== スキルを増やす（SK1、D15。2026-11-17）：章ごとのスキル・ロック・強さの段の手に入れ方・店のスキル・進化の3段階・化ける地雷・解体新書・神スキル2つ ===== */
@@ -10709,7 +10760,7 @@ const SK1_EV={
  ogori:{q:["C10"],e:[{ogori:{i:0}},{ogori:{i:1}},{ogori:{i:2,first1:1}}],
   ds:[null,{get t(){return `経験値＋${CFG.sk.ogori[1]}％。ただし、まちがえるとHPが2減る。`}},{get t(){return `経験値＋${CFG.sk.ogori[2]}％。ただし、まちがえるとHPが2減る（そのプレイの最初のまちがいだけは1）。`}}]},
  tamura:{q:["A21"],e:[{tamura:{s:1,b:0}},{tamura:{s:1,b:1}},{tamura:{s:2,b:1}}],
-  ds:[null,"都道府県（公民の章は仕事の主体・省庁）と時代の問題の制限時間が1問1秒のびる。","都道府県（公民の章は仕事の主体・省庁）と時代の問題の制限時間が1問2秒のびる。"]},
+  ds:[null,{get t(){return skKmTxt("都道府県（公民の章は仕事の主体・省庁）と時代の問題の制限時間が1問1秒のびる。")}},{get t(){return skKmTxt("都道府県（公民の章は仕事の主体・省庁）と時代の問題の制限時間が1問2秒のびる。")}}]},   // UI5（D83 の T9）
  murasaki:{q:null,e:[{murasaki:{f:1/2}},{murasaki:{f:2/3}},{murasaki:{f:2/3,full:1}}],
   ds:[null,"まちがえてコンボがとぎれても、3分の2が残る。","まちがえてコンボがとぎれても、3分の2が残る。1プレイに1回は、全部残る。"]},
  sei:{q:null,e:[{sei:{}},{sei:{ok:1}},{sei:{ok:1,keep:1}}],
@@ -10758,6 +10809,8 @@ function skStarP(d,k){
 const skStarSt=(d,k)=>skStarP(d,k)>=CFG.sk.star.half?2:1;   // 星のお告げの段（星が半分ほど明るくなったら2段目）
 Object.entries(SK_GOD).forEach(([k,v])=>{SK[k]=v});
 
+// UI5（D83 の T9）：公民の章（単元ID が P で始まる章）が届いていないとき（塾内版で公民を隠しているあいだ・全国版）は、坂上田村麻呂の説明の「（公民の章は仕事の主体・省庁）」を出さない
+function skKmTxt(s){try{if(chList().some(c=>/^P/.test(c)))return s}catch(e){return s}return String(s).replace("（公民の章は仕事の主体・省庁）","")}
 /* --- 章のスキル（章のデータ skill）を SK に足す。SK_CH＝{単元ID:[key…]}、SKD＝{key:章のデータの行（ch 付き）} --- */
 const SK_CH={},SKD={};
 CFG.ch.forEach(c=>{if(!chHas(c.id,"skill"))return;SK_CH[c.id]=[];
@@ -10811,7 +10864,7 @@ function spOpenHtml(d){
   const chs=[...new Set(L.map(k=>SKD[k].ch))],cur=chCur(),fold=chs.length>1;
   const grp=ch=>{const G=L.filter(k=>SKD[k].ch===ch);if(!fold||ch===cur)return G.map(one).join("");
     return `<details class="ssfold skfold spfold" data-ch="${ch}"${SP_FOLD.has(ch)?" open":""}><summary><span><span style="white-space:nowrap">${chNo(ch)}</span>　<span style="white-space:nowrap">${SP_FOLD_T(G.length)}</span></span><span class="ssar">▶</span></summary><div class="sopts">${G.map(one).join("")}</div></details>`};
-  return `<div class="branch spopen"><h3>取得できるスキル<small>${L.length}個・今 ${h}ポイント</small></h3><div class="sopts">${chs.map(grp).join("")}</div></div>`}
+  return `<div class="branch spopen"><h3>取得できるスキル<small>${L.length}${tsuKo(L.length)}・今 ${h}ポイント</small></h3><div class="sopts">${chs.map(grp).join("")}</div></div>`}
 const SP_FOLD=new Set();   // UI2（T8）：取得できるスキルのたたんだ章のうち、開いた章
 const SP_FOLD_T=n=>`取得できるスキル　${n}${tsuKo(n)}`;   // UI2（T8）：たたんだ行の文（副塾長の確認を取る文）
 // 持っているカードに「徳政令で手放す」（ポイントで取得したスキルだけ・徳政令を持っているとき）
@@ -10857,9 +10910,9 @@ const spTokuShow=d=>!!(d.sp&&d.sp.f);   // 店に出る時：初めてポイン�
 const spTokuP=()=>skDisc(CFG.sp.toku);
 function spShopHtml(d,V){if(!spTokuShow(d))return "";const s=spR(d),it=SP_TOKU,p=spTokuP(),mx=wdMax(d),full=s.tk>=mx;
   return `<div class="trech skshophd">スキルポイント<small>ポイントで取得したスキルを、手放してポイントをもどす</small></div>
-   <div class="wdit sptoku"><div class="wdhd">${spTokuIcon(1)}<div><b>${it.nm}</b><small>${it.yomi}</small></div><span class="wdcnt">${s.tk?`${s.tk}個`:`${p}枚`}</span></div>
+   <div class="wdit sptoku"><div class="wdhd">${spTokuIcon(1)}<div><b>${it.nm}</b><small>${it.yomi}</small></div><span class="wdcnt">${s.tk?`${s.tk}${tsuKo(s.tk)}`:`${p}枚`}</span></div>
    <div class="wdef">${it.ef}</div><div class="wdfx">${it.fx}</div><details class="wdwhat"><summary>どんな物？</summary><div class="wdds">${it.ds}</div></details>
-   <div class="wdbtns">${full?`<span class="wdhave">これ以上は持てない（${mx}個まで）</span>`:`<button class="btn" data-sptoku="1" ${V<p?"disabled":""}>買う（${p}枚）</button>${V<p?`<small class="wdleft">あと${p-V}枚</small>`:""}`}</div></div>`}
+   <div class="wdbtns">${full?`<span class="wdhave">これ以上は持てない（${mx}${tsuKo(mx)}まで）</span>`:`<button class="btn" data-sptoku="1" ${V<p?"disabled":""}>買う（${p}枚）</button>${V<p?`<small class="wdleft">あと${p-V}枚</small>`:""}`}</div></div>`}
 function spShopBind(back){const b=app.querySelector("[data-sptoku]");if(!b)return;
   b.onclick=()=>{const p=spTokuP(),d=load(),w=wdR(d),s=spR(d);if(s.tk>=wdMax(d))return;const pl=wdPlan(w,p);if(!pl)return;
     wdConfirm(`<div class="treci">${spTokuIcon(1)}</div><b>${SP_TOKU.nm}を${p}枚で買う？</b><p>${pl.v?wdPlanLine(pl):`持っている和同開珎 ${w.n}枚 → 買ったあと ${w.n-p}枚`}</p>`,"買う",()=>wdNijiAsk(pl,()=>{
@@ -11251,7 +11304,7 @@ function skills(){
   const slotSk=own.filter(k=>SK[k].ty==="slot"),pas=own.filter(k=>SK[k].ty==="pas");
   const pct=Math.min(CFG.expCap,pas.reduce((t,k)=>t+(CFG.pct[k]||0),0)+skOgori(d));
   const card=k=>{const s=SK[k],on=eqd(d,k),ev=skEvo(k),st3=skStage(d,k),bk=skBake(k),nm=skName(d,k);
-    return `<div class="skc ${on||s.ty!=="slot"?"have":""} ${bk?"skbk"+st3:""}" data-sk="${k}"><div><span class="nm">${skNmCard(d,k)}</span>${ev?`<span class="skst s${st3}">${["","Ⅰ","Ⅱ","Ⅲ"][st3]}</span>`:""}${s.ty==="pas"?`<span class="ty pas">いつも効く</span>`:s.ty==="god"?`<span class="ty kami">★</span>`:on?`<span class="ty">装備中</span>`:""}${skRest(d,k)?`<span class="ty skrest">観測ではおやすみ</span>`:""}</div>
+    return `<div class="skc ${on||s.ty!=="slot"?"have":""} ${bk?"skbk"+st3:""}" data-sk="${k}"><div><span class="nm">${skNmCard(d,k)}</span>${ev?`<span class="skst s${st3}">${["","Ⅰ","Ⅱ","Ⅲ"][st3]}</span>`:""}${s.ty==="pas"?`<span class="ty pas">いつも効く</span>`:s.ty==="god"?`<span class="ty kami">★</span>`:on?`<span class="ty">付けている</span>`:""}${skRest(d,k)?`<span class="ty skrest">観測ではおやすみ</span>`:""}</div>
     <div class="ds">${skDs(d,k)}</div>${ev&&st3<3?`<div class="sknext">進化すると強くなる　<small>${skLeft(d,k)}</small></div>`:""}<div class="lr">${skLr(d,k)}</div>${skAwHtml(d,k)}${bk&&st3<3?`<div class="skhint">${SKD[k].hint}</div>`:""}${spBackBtn(d,k)}
     ${s.ty==="slot"?`<button class="btn ${on?"ghost":""}" data-eq="${k}" ${!on&&d.eq.length>=n?"disabled":""}>${on?"外す":d.eq.length>=n?"枠がいっぱい":"付ける"}</button>`:""}</div>`};
   const lock=k=>{const v=skRv(d,k),r=SKD[k];
@@ -11268,10 +11321,10 @@ function skills(){
   const lead="スキルは、レベルや地図の星座・★3の数で増えます。枠に付けたスキルだけが効きます（いつでも付けかえられます）。付けて使い続けると、スキルが進化します。";
   let h=`<div class="card"><div class="sshd"><div class="tag">スキル</div><button type="button" class="ssq" id="skQ" aria-label="スキルの説明">？</button></div>${skStarHtml(d)}${spBoxHtml(d)}
   <div class="slots">${Array.from({length:Math.max(3,n)},(_,i)=>i<n?`<span class="${d.eq[i]?"on":""} ${d.eq[i]&&skBake(d.eq[i])&&skStage(d,d.eq[i])===3?"sknj":""}">${d.eq[i]?skNmCard(d,d.eq[i]):"空き"}</span>`:`<span class="off">枠${i+1}<br>まだ</span>`).join("")}</div>
-  <div class="branch"><h3>枠に付けるスキル<small>${slotSk.length}個</small></h3><div class="sopts">${slotSk.length?slotSk.map(card).join(""):`<div class="skc secret"><div class="ds">まだありません</div></div>`}</div></div>
+  <div class="branch"><h3>枠に付けるスキル<small>${slotSk.length}${tsuKo(slotSk.length)}</small></h3><div class="sopts">${slotSk.length?slotSk.map(card).join(""):`<div class="skc secret"><div class="ds">まだありません</div></div>`}</div></div>
   ${spOpenHtml(d)}
   ${skLkBox(d)}
-  <div class="branch"><h3>いつも効くスキル<small>経験値 合計＋${pct}％（上限＋${CFG.expCap}％）</small></h3><div class="sopts">${pas.length?pas.map(card).join(""):`<div class="skc secret"><div class="ds">まだありません</div></div>`}</div></div>
+  <div class="branch"><h3>いつも効くスキル<small>経験値 合計＋${pct}％（${skOgori(d)>0?"付けているスキルもふくむ。":""}上限＋${CFG.expCap}％）</small></h3><div class="sopts">${pas.length?pas.map(card).join(""):`<div class="skc secret"><div class="ds">まだありません</div></div>`}</div></div>
   ${lockH?`<div class="branch sklock"><h3>まだ手に入れていないスキル<small>${skKaitai(d)?"解体新書で、中身が全部分かる":"レベルが1上がるたびに、1つ分かる"}</small></h3><div class="sopts">${lockH}</div></div>`:""}
   ${skNextHtml(d)}<div class="row"><button class="btn ghost" id="back">ホームへ</button></div></div>`;
   app.innerHTML=h;
@@ -11688,7 +11741,7 @@ const KO_UW=[
  {k:"U6",c:d=>Object.values(d.m||{}).some(x=>x&&x.m>=5),f:d=>!!(d.sz&&d.sz.named&&Object.keys(d.sz.named).length),
   t:["星座がいちばん美しく光る夜を、見たことある？","金の星だけで結ばれた星座は、どんな色に光るんだろう。"]},
  {k:"U7",c:d=>d.plays>=1&&typeof SK_GODS!=="undefined",f:d=>typeof SK_GODS!=="undefined"&&SK_GODS.some(x=>owns(d,x)),
-  t:["夜空には、まだだれも灯していない特別な星があるらしいよ。","スキルの画面のいちばん上に、暗い星が3つあるの、知ってる？"]}];
+  t:["夜空には、まだだれも光らせていない特別な星があるらしいよ。","スキルの画面のいちばん上に、暗い星が3つあるの、知ってる？"]}];
 const koUwCand=d=>typeof tuDay1==="function"&&tuDay1(d)?[]:KO_UW.filter(u=>u.c(d)&&!u.f(d));   // FT2（N4）：うわさ話は、その子の2日目から（1日目は候補なし＝話さない・予告もしない。31 の tuDay1）
 // 今日のうわさ（記録を書く）。候補がなければ null
 function koUwToday(d){
@@ -11744,7 +11797,7 @@ function koUwNow(d,early){
   return koRumor(d,{early:1});
 }
 // C：今日の復習の一言に、うわさの予告を添える（うわさの候補があるときだけ）
-function koUwPre(d,a){if(!a||!koUwCand(d).length)return a;return [a[0],a[1]+`<span class="kouwp">今日の観測を終えたら、うわさ話をしてあげるね。</span>`,a[2]]}
+function koUwPre(d,a){if(!a||!koUwCand(d).length)return a;if(NX.N1[1].includes(a[1]))return [a[0],"今日の観測、いってみよう！"+`<span class="kouwp">終えたら、うわさ話をしてあげるね。</span>`,a[2]];return [a[0],a[1]+`<span class="kouwp">今日の観測を終えたら、うわさ話をしてあげるね。</span>`,a[2]]}   // UI6（D83 の P9）：N1 に予告を足すときは2文
 
 // メニューの下のリンク「こよみの小話」（見聞の段のしくみ〈G3〉があるときだけ）
 const koLinkHtml=()=>typeof kbUnlocked==="function"?`<button class="reset" id="toKo">こよみの小話</button>`:"";
@@ -11752,7 +11805,7 @@ const koLinkHtml=()=>typeof kbUnlocked==="function"?`<button class="reset" id="t
 /* --- 夜空の見方（09 の skyView。つなぎ：guideSkyHtml(d) の前に koSkyHtml(d)。×と記録は 16 の guideSkyBind のまま） --- */
 function koSkyHtml(d){
   if(guideR(d).sky)return "";
-  return `<div class="gsky kosky" id="gSky"><button class="gx" id="gSkyX" aria-label="閉じる">×</button>${koHtml("normal","ここが夜空。星の1つ1つが、覚える言葉の1つ1つだよ。日をあけて何度も思い出せた言葉ほど★のランクが上がって、ここで星が灯るんだ。見方を教えるね。",{night:1})}${GUIDE_SKY}</div>`;
+  return `<div class="gsky kosky" id="gSky"><button class="gx" id="gSkyX" aria-label="閉じる">×</button>${koHtml("normal","ここが夜空だよ。下の見方を読んだら、星をタップしてみてね。",{night:1})}${GUIDE_SKY}</div>`;
 }
 
 /* --- 演出の箱（11 の playFx から。つなぎ：shift の前に koFxWrap）。挑戦できるようになった・新しい章・日本地図 --- */
@@ -11763,7 +11816,7 @@ function koFxWrap(f){
     const nm=CFG.ch.filter(c=>(f.chs||[]).includes(c.id)),one=nm.length===1;   // U6：章の名前に「・」があるので（原始・古代など）、章の名前で数える
     const c=one?nm[0]:null;
     const sky=String(f.s||"").replace(/^プリントで覚えたら、ここで確かめよう(<br>)?/,"");
-    return box("surprise",one&&c?`夜空に${koChName(c.id)}が届いたよ！ プリントで覚えたら、ここで確かめよう。`:`新しい章が${nm.length}つ届いたよ！ どの章も、挑戦できるようになった。プリントで覚えたら、ここで確かめよう。`,sky,one&&c&&chList().length>1?["go:sz:"+c.id,"行ってみる"]:null);   // RV1-3（4-7）：2つ目からの章に［行ってみる］（その章の夜空。星座のない章は章をえらぶ）
+    return box("surprise",one&&c?`夜空に${koChName(c.id)}が届いたよ！ プリントで覚えたら、ここで確かめよう。`:`新しい章が${nm.length}つ届いたよ！ どの章からでも挑戦できるんだ。`,sky,one&&c&&chList().length>1?["go:sz:"+c.id,"行ってみる"]:null);   // RV1-3（4-7）：2つ目からの章に［行ってみる］（その章の夜空。星座のない章は章をえらぶ）
   }
   if(f.k!=="open")return f;
   const chs=chList();
@@ -12664,7 +12717,7 @@ function kkTechoDotIn(root){const d=load();if(!kkTechoNew(d))return;const b=root
 /* --- 第1章のパッシブ2つの進化（％は上げない。範囲を広げるか、別の効き目。一覧の13-3） --- */
 const PAS1_EV={
  jihi:{q:["C3"],e:[{jihi:{fg:0,cb:0}},{jihi:{fg:1,cb:0}},{jihi:{fg:1,cb:1}}],
-  ds:["","まえにまちがえた問題か、★を上げる日が来た★4・お手入れの日が来た金の星に正解すると、経験値＋10％。","まえにまちがえた問題か、★を上げる日が来た★4・お手入れの日が来た金の星に正解すると、経験値＋10％。まえにまちがえた問題では、コンボも2つ進む。"]},
+  ds:["","前にまちがえた問題か、★を上げる日が来た★4・お手入れの日が来た金の星に正解すると、経験値＋10％。","前にまちがえた問題か、★を上げる日が来た★4・お手入れの日が来た金の星に正解すると、経験値＋10％。前にまちがえた問題では、コンボも2つ進む。"]},
  gakumon:{q:["A22"],e:[{gaku:{w:1}},{gaku:{w:2}},{gaku:{w:3}}],
   get ds(){const G=CFG.shizuku;return ["",`今日の観測を終えた日にたまる星のしずくが、${G.gaku[1]/10}割多くなる。`,`今日の観測を終えた日にたまる星のしずくが、${G.gaku[2]/10}割多くなり、1日にたまる上限も${G.gakuMax}増える。`]}}   // U10（⑥の続き）：経験値＋5％をやめ、星のしずくのスキルに（効き目は 29 の mgGaku）
 };
@@ -13926,7 +13979,7 @@ const SHK={
  shop:{w:"sr",f:"normal",L:["ここは店じゃ。和同開珎は、★が初めて上がったときと、金の星のお手入れで正解したとき、今日の観測を終えた日に落ちる。",
    "品物は和同開珎で買う。買った品物は、セットや上級編、試験官などを始めるときに『使う品物』を聞かれ、そこで選ぶ。",
    "品物を使えるのは、1回のプレイに{n}つじゃ。今日の観測・関ヶ原・入試の陣では使えぬ。試験官との勝負では1つまでじゃ。",
-   "1つの品物は、{max}個まで持てる。",
+   "1つの品物は、{max}つまで持てる。",
    "わしをつつけば、銭の数や、次に手が届く品物を報告する。"],v:d=>({n:wdUseN(d),max:wdMax(d)})},
  tana:{w:"sr",f:"normal",L:["ここは星祭りの棚じゃ。その時代の星座が完成すると、その時代の棚に品が2つ届く。",
    "品は和同開珎で買って、棚にかざる。かざった品には星が宿る。『星やどりの品』じゃ。",
@@ -13942,7 +13995,7 @@ const SHK={
    "金の★5になったカードは、金色に光るのですよ。",
    d=>opened(d,"f:zkdesc")?"カードをタップすると、問題と一言解説が読めるのですよ。":"★3の問題が{n}問になると、カードに問題と一言解説が付きます。"],v:()=>({n:CFG.road["f:zkdesc"]})},
  penta:{w:"sr",f:"normal",L:["これが、おぬしの成長の五角形じゃ。『覚える』『保つ』『見分ける』『並べる』『書く』の5つの軸で記録しておる。",
-   "五角形は、ランクが上がったときと、新しい章が届いたときに記録する。Lv20 からは{step}レベルごとじゃ。",
+   "五角形は、位が上がったときと、新しい章が届いたときに記録する。Lv20 からは{step}レベルごとじゃ。",
    "前の節目の形と重ねてあるから、どの軸がのびたかが分かる。"],v:()=>({step:typeof grStep==="function"?grStep():CFG.gr.step})},
  boss:{w:"ko",f:"normal",L:["ここは試験官との勝負だよ。歴史の人物が試験官になって、範囲の問題を出してくるんだ。",
    "挑戦できるのは、範囲の問題が全部★{need}以上になってから。試験官ごとに、問題の出し方がちがうよ。",
@@ -14000,7 +14053,7 @@ const SHK={
    "Lv{o4}で4択、Lv{o5}で5択になる。選択肢が増えると、もらえる経験値も増える。",
    "最大HPは、Lv{h}で1つずつ増える。",
    "レベルが1上がるたびに、スキルポイントのかけらが1つ入る。かけら{per}つで1ポイントじゃ。",
-   "ランクは、Lv{rk}で上がる。"],v:()=>({o4:CFG.opt4,o5:CFG.opt5,h:CFG.hpLv.join("・"),per:CFG.sp.per,rk:RANKS.slice(1).map(r=>r[0]).join("・")})},
+   "位は、Lv{rk}で上がる。"],v:()=>({o4:CFG.opt4,o5:CFG.opt5,h:CFG.hpLv.join("・"),per:CFG.sp.per,rk:RANKS.slice(1).map(r=>r[0]).join("・")})},
  ttl:{w:"sr",f:"report",L:["称号じゃな。セットを、制限時間内に満点で終えると手に入る。",
    "手に入れた称号は、ホームのレベルの下に並ぶ。まだの称号は、うすい字じゃ。",
    "満点のボーナスの経験値は、寄り道の満点を合わせて1日1つじゃ。"]},
@@ -14277,13 +14330,15 @@ function hmSub(name,html,bind){
 // 相談75（CS1）：章をえらぶの各行の印。ok＝基本の問題（Step1）を全部1回以上正解した章（上級編が開く条件と同じ advNeed===0）・adv＝上級編で満点を取ったことがある章（ホームの上級編のタイルと同じ d.best）。
 //   どちらも今までの記録を読むだけ（新しい記録は作らない）。初めて正解した印 kb.s と best は消えないので、★が下がっても印は消えない。D56 の今日のミックスの印（chMixToday）はやめた
 const chMarks=(d,c)=>({ok:chQ(c).length>0&&advNeed(d,c)===0,adv:!!(d.best&&d.best[recKey("ADV",c)])});
-const chMarksHtml=m=>m.ok||m.adv?`<span class="chmx">${m.ok?`<span class="chmk">✓ 基本の問題を全部正解</span>`:""}${m.ok&&m.adv?"　":""}${m.adv?`<span class="chmk">上級編 ★満点</span>`:""}</span>`:"";
+const chMarksHtml=m=>m.ok||m.adv?`<span class="chmx">${m.ok?`<span class="chmk">✓ 基本の問題を全部1回は正解</span>`:""}${m.ok&&m.adv?"　":""}${m.adv?`<span class="chmk">上級編 ★満点</span>`:""}</span>`:"";
+// UI5（D83 の 8 の5）：「新しい章」の札は、はじめに届いた章より後から届いた章だけ（記録 ch.seen の時刻。塾内版の1日目＝章がはじめから全部届いている子には出さない。体験版・全国版で章が届いたときは今のまま）
+const chNewTag=(d,c)=>{const S=(d.ch&&d.ch.seen)||{},t=S[c];if(!t)return true;return chList().some(x=>S[x]&&S[x]<t)};
 function chView(){
   const d=load(),CH=chCur();
   hmSub("章をえらぶ",`<div class="card hmsub chlist"><div class="tag">章をえらぶ</div><p class="lead">えらんだ章が『今の章』。新しい問題は、今の章から「今日の観測」に出ます。</p>
    <p class="chhlq">灯った星（★3以上）${typeof HL_Q==="string"?HL_Q:""}</p>
-   ${chList().slice().reverse().map(c=>{const q=chQ(c),mk=chMarks(d,c);   // CS1：印は chMarks（金の線 .mxok は基本の問題を全部正解した章だけ）
-     return `<button class="chbtn${c===CH?" now":""}${mk.ok?" mxok":""}" data-ch="${c}"><span class="tx"><b>${chFull(c)}${c===chNew()?"<em>新しい章</em>":""}</b>${hmGauge(c===CH?"いま学んでいる章":"灯った星（★3以上）",hmS3(d,q.map(x=>x.id)),q.length)}${chMarksHtml(mk)}</span></button>`}).join("")}</div>`,
+   ${chList().map(c=>{const q=chQ(c),mk=chMarks(d,c);   // UI5（D83 の 8 の5）：古い順（すばるが上）   // CS1：印は chMarks（金の線 .mxok は基本の問題を全部正解した章だけ）
+     return `<button class="chbtn${c===CH?" now":""}${mk.ok?" mxok":""}" data-ch="${c}"><span class="tx"><b>${chFull(c)}${c===chNew()&&chNewTag(d,c)?"<em>新しい章</em>":""}</b>${hmGauge(c===CH?"いま学んでいる章":"灯った星（★3以上）",hmS3(d,q.map(x=>x.id)),q.length)}${chMarksHtml(mk)}</span></button>`}).join("")}</div>`,
    ()=>app.querySelectorAll(".chbtn").forEach(b=>b.onclick=()=>chGo(b.dataset.ch)));
 }
 
@@ -14317,7 +14372,7 @@ function lvView(){
     <div class="pinfo"><div class="rank">${r[1]}</div>
     <div class="stats">HP <b>${maxHP(d)}</b>　選択肢 <b>${optN(L.lv)}択</b>${optN(L.lv)<5?`<span style="font-size:11px">（Lv${optN(L.lv)<4?CFG.opt4:CFG.opt5}で${optN(L.lv)+1}択）</span>`:""}</div>
     <div class="expbar"><i style="width:${L.rest/L.need*100}%"></i></div>
-    <div class="stats">次のレベルまで あと ${L.need-L.rest} EXP</div>${typeof kbMenuHtml==="function"?kbMenuHtml(d):""}</div></div>
+    <div class="stats">次のレベルまで 経験値 あと${L.need-L.rest}</div>${typeof kbMenuHtml==="function"?kbMenuHtml(d):""}</div></div>
     ${nextOpenHtml(d)}
     ${late("ttl")?`<div class="titles">${allT.map(t=>`<span class="ttag ${d.titles.includes(t)?"":"off"}">${d.titles.includes(t)?"🏅 ":""}${t}</span>`).join("")}</div>`:""}
     ${late("penta")?`<div class="row"><button class="btn ghost" id="toPenta">成長の五角形</button></div>`:""}`);
@@ -14457,7 +14512,7 @@ if(typeof moreView==="function"){const f=moreView;moreView=function(){const r=f.
   return r}}
 
 /* --- FB1（相談80 の F1）：ホームの見出しの帯の右に、丸いボタン［手引き］［記録］（ホームだけ。問題を解く画面には出さない＝body.hmhome のときだけ見せる。home.css でなく tebiki.css） --- */
-const FB_TXT={tb:"手引き",kr:"記録",tbA:"天文台の手引き",krA:"記録の書き出し・読みこみ"};
+const FB_TXT={tb:"手引き",kr:"控え",tbA:"天文台の手引き",krA:"記録の書き出し・読みこみ"};
 function fbHdBtns(){try{const h=document.querySelector("header");if(!h||h.querySelector(".fbhd"))return;
   h.insertAdjacentHTML("beforeend",`<span class="fbhd"><button type="button" class="fbhb" id="hdTebiki" aria-label="${FB_TXT.tbA}">${FB_TXT.tb}</button><button type="button" class="fbhb" id="hdData" aria-label="${FB_TXT.krA}">${FB_TXT.kr}</button></span>`);
   h.querySelector("#hdTebiki").addEventListener("click",()=>{if(!document.body.classList.contains("hmhome"))return;document.querySelectorAll("body>.dlg").forEach(x=>x.remove());tbView();window.scrollTo(0,0)});
@@ -14558,7 +14613,7 @@ function kjAdd(d,k,t,o){if(!kjOn()||!SK[k])return;const key=kjKey(k,t),kj=kjR(d)
   if(!KJ_IN&&!KJ_TM)KJ_TM=setTimeout(kjNow,0)}
 // 結果画面の外：待っている口上を、順に出す
 function kjNow(){KJ_TM=0;const seq=KJ_Q.splice(0).map(kjRun);const go=()=>{const e=seq.shift();if(e)e.run(go)};go()}
-const kjRun=it=>({run:done=>kjFx(it,done),kj:it.k});
+const kjRun=it=>{const e={kj:it.k};e.run=done=>kjFx(e.kjSay?Object.assign({},it,{say:e.kjSay}):it,done);return e};   // UI5（D83 の 8 の1）：e.kjSay（45 の spotFx が入れる W5・W5b・W6）があれば、口上の最後にこよみの吹き出し
 // 結果画面：演出の並び（11 の finish の fx）に入れる。もとの箱があれば置きかえ（k・t・v・s を受けつぐ）、なければスキルの演出の前（なければいちばん前）に
 function kjMerge(list){
   const d=load(),its=KJ_Q.splice(0);
@@ -14642,7 +14697,9 @@ function kjFx(it,done){
   const T=[],at=(ms,fn)=>T.push(setTimeout(fn,ms)),stop=()=>{T.forEach(clearTimeout);T.length=0};
   let st=0,gone=false;   // st：0＝口上と人物名・1＝技の名前・2＝説明・3＝タップで次へ
   const close=()=>{if(gone)return;gone=true;stop();el.remove();if(it.t==="star")KJ_STAR=it.k;done()};
-  const ready=()=>{if(st>=3||!el.isConnected)return;st=3;el.classList.add("ds");el.querySelector(".kjds").insertAdjacentHTML("beforeend",`<div class="tap fxnext">タップで次へ</div>`)};
+  const ready=()=>{if(st>=3||!el.isConnected)return;
+    if(it.say&&!el.querySelector(".kjsay")){el.classList.add("ds");el.querySelector(".kjds").insertAdjacentHTML("beforeend",`<div class="kjsay">${koHtml("joy",typeof spRuby==="function"?spRuby(it.say):esc(it.say))}</div>`);if(!low){T.push(setTimeout(ready,900));return}}   // UI5（D83 の 8 の1）：台詞だけの画面（W5・W6）のかわりに、タップの前にこよみの吹き出し
+    st=3;el.classList.add("ds");el.querySelector(".kjds").insertAdjacentHTML("beforeend",`<div class="tap fxnext">タップで次へ</div>`)};
   const showDs=()=>{if(st>=2)return;st=2;el.classList.add("ds");at(low?300:800,ready)};
   const goWaza=()=>{if(st>=1)return;st=1;stop();el.classList.add("go");
     if(bake){at(1400,()=>el.classList.add("crack"));at(2100,()=>el.classList.add("shatter"));at(2750,()=>el.classList.add("flash"));at(2950,()=>el.classList.add("ak"));at(4300,()=>el.classList.add("kira"))}
@@ -14968,7 +15025,7 @@ function amResult(d,why,c,n){
     if(d.clearDay[m]!==today){d.clearDay[m]=today;if(obBn(d)){out.exp=Math.round(n*CFG.clearS1);out.row="満点（"+nm+"）"}}   // RV1-2（D61 の2-8）
     const prev=d.best[m],nb=!!prev&&st.used<prev;if(!prev||st.used<prev)d.best[m]=Math.round(st.used);
     out.msg=nm+"、制限時間内に満点！";
-    s=`<div class="s">${out.exp?`満点！ ＋${out.exp} EXP（満点のボーナスは1日1回）`:"満点！ 満点のボーナスは、明日また"}${nb?"　🎉 ベスト更新！":""}</div>`;
+    s=`<div class="s">${out.exp?`満点！ 経験値＋${out.exp}（満点のボーナスは1日1回）`:"満点！ 満点のボーナスは、明日また"}${nb?"　🎉 ベスト更新！":""}</div>`;
   }
   out.html=`<div class="get amres"><div class="k">${nm}</div><div class="v">${Object.keys(by).length}つの章から${n}問</div><div class="amchs">${line}</div>${s}</div>`;
   return out;
@@ -15133,7 +15190,7 @@ function tgResult(d,why,c,n){
     if(d.clearDay[m]!==today){d.clearDay[m]=today;if(obBn(d)){out.exp=Math.round(n*CFG.clearS1);out.row="満点（"+nm+"）"}}   // RV1-2（D61 の2-8）
     const prev=d.best[m],nb=!!prev&&st.used<prev;if(!prev||st.used<prev)d.best[m]=Math.round(st.used);
     out.msg=nm+"、制限時間内に満点！";
-    s=`<div class="s">${out.exp?`満点！ ＋${out.exp} EXP（寄り道の満点のごほうびは1日1つ）`:"満点！ 寄り道の満点のごほうびは、今日はもうもらったよ。明日また"}${nb?"　🎉 ベスト更新！":""}</div>`;
+    s=`<div class="s">${out.exp?`満点！ 経験値＋${out.exp}（寄り道の満点のごほうびは1日1つ）`:"満点！ 寄り道の満点のごほうびは、今日はもうもらったよ。明日また"}${nb?"　🎉 ベスト更新！":""}</div>`;
   }
   out.html=`<div class="get tgres"><div class="k">${nm}</div><div class="v">${esc(chFull(o.ch))}　もう一歩のセット</div>${s}</div>`;
   return out;
@@ -15829,7 +15886,7 @@ const NEN_PAD=[7,8,9,4,5,6,1,2,3];
 function nenHtml(it,d){const q=it.q,o=nenCur(),tag=o?MNAME[st.mode]:NEN_NM;
   const head=`<div class="tag">${tag}<span class="nn tln">数字で答える</span></div>${o&&o.ta?"":stars(d,q.id)}<p class="lead" style="margin-bottom:4px">この出来事は何年？${o&&nenFast(o)?`（最後の数字を入れたら判定）`:""}</p><div class="q nenq">${q.q.replace(/（/,"<small>（").replace(/）$/,"）</small>")}</div>`;
   const body=`<div class="tkyrow"><div class="tlans tkyans" id="tlans"></div><span class="tkynen">年</span></div>
-  <div class="nenpad">${NEN_PAD.map(n=>`<button class="tkd" data-n="${n}">${n}</button>`).join("")}<button class="tlb nenbk" id="tlBack">⌫</button><button class="tkd" data-n="0">0</button><button class="tlb nenclr" id="tlClr">C</button></div>
+  <div class="nenpad">${NEN_PAD.map(n=>`<button class="tkd" data-n="${n}">${n}</button>`).join("")}<button class="tlb nenbk" id="tlBack">⌫</button><button class="tkd" data-n="0">0</button><button class="tlb nenclr" id="tlClr">全部消す</button></div>
   <div class="decide"><button class="btn" id="tlGo" disabled>こたえる</button></div>`;
   return [head,body]}
 function nenBind(it){
@@ -16088,7 +16145,7 @@ function spotFx(fx,o){
   if(typeof kjMerge==="function"&&typeof KJ_IN!=="undefined"&&KJ_IN&&KJ_Q.length&&!fx.kjDone){try{kjMerge(fx)}catch(e){}}
   fx.kjDone=1;
   for(let i=0;i<fx.length;i++){const f=fx[i];if(f&&f.run&&f.kj&&!f.spMain)f.spMain=1;
-    if(f&&f.run&&f.kj&&f.k==="open"&&!f.spSaid){f.spSaid=1;const w=spW5(d,f.kj);if(w)fx.splice(i+1,0,{run:done=>spSayOnly(w,done,fx),spFol:1,spSay:1})}}
+    if(f&&f.run&&f.kj&&f.k==="open"&&!f.spSaid){f.spSaid=1;const w=spW5(d,f.kj);if(w)f.kjSay=w}}   // UI5（D83 の 8 の1）：台詞だけの画面（W5・W5b・W6）はやめ、台詞は口上の最後（タップの前）にこよみの吹き出し（36 の kjRun・kjFx）
   // 4. 結果画面の枠（今回手に入ったもの）と、並べないカード
   const got=[];fx.forEach(f=>{if(f&&f.spMain){const g=spGot(f,d);if(g)got.push(g)}});
   spResult(fx,got,kbItems.filter(x=>x.tale).map(x=>x.tale));
@@ -16102,6 +16159,7 @@ function spotFx(fx,o){
   // NW3（相談76 の4）：レベルアップだけの回も、ほかの回と同じ全画面（v82 までは上の小さな帯 spToast＝1.5秒）
   for(let i=0;i<fx.length;i++){const f=fx[i];if(!f||f.run||f.html||!f.spMain||f.spKeep||!spBox(f))continue;
     fx[i]={run:done=>spShow(f,done,fx,N),spMain:1,spIdx:f.spIdx,k:f.k}}
+  if(N>1&&typeof spBarWrap==="function")spBarWrap(fx,N);   // UI5（D83 の T11）：星座の完成・スキルの口上にも ✦ と［まとめて飛ばす］
   // こよみ・しるべが話すだけの箱のボタン（［夜空を見る］など）は、あとに見せるものが残っていない最後の1つのときだけ（Gemini の指摘2）
   fx.forEach((f,i)=>{if(f&&f.spFol&&!f.run&&f.t&&/kobtns/.test(f.t)&&i<fx.length-1){const e=document.createElement("div");e.innerHTML=f.t;e.querySelectorAll(".kobtns").forEach(x=>x.remove());f.t=e.innerHTML}});
 }
@@ -16127,6 +16185,7 @@ function spGot(f,d){
   if(k==="skev")return["スキル",v.replace(/\s*Ⅱ$/,"")+(/Ⅱ$/.test(v)?"（Ⅱに進化）":"（進化）")];
   if(k==="sklk")return["連携",v];
   if(k==="skaw")return["スキル",v+"（目覚めた）"];
+  if(k==="szdone"&&f.shkCs){const cs=f.shkCs.map(x=>SZ.find(c=>c.key===x)).filter(Boolean);return["星座",`${cs.map(c=>c.no).join("・")}の星座が完成した`]}   // UI5（D83 の 8 の1）：1枚にまとめた星座の完成
   if(k==="szdone"||k==="szcomp"){const c=f.shkC&&SZ.find(x=>x.key===f.shkC);return["星座",c?(k==="szcomp"?`${c.name}（虹）`:`${c.no}の星座が完成した`):"星座"]}
   if(f.kk&&f.run)return["隠し要素",`新しく見つけた（${f.n}／${typeof KK_HID!=="undefined"?KK_HID.length:12}）`];
   if(k==="settitle"||k==="kktitle"||k==="tretitle")return["称号",v];
@@ -16254,6 +16313,29 @@ function spToast(f,done){
   requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add("in")));
   setTimeout(()=>{t.classList.remove("in");setTimeout(()=>{t.remove();done()},380)},1500)}
 
+/* --- UI5（D83。2026-12-04）：星座の完成を1枚に（8 の1）・星座の完成と口上に ✦ と［まとめて飛ばす］（T11） --- */
+// 8 の1：同じ回に星座が2つ以上完成したら1枚（見出し「星座が○つ完成した！」・番号と、明らかになっていれば名前）。09 の szCheck を包む（33 の印 shkC を付けたあと）。
+//   まとめた1枚は k:"szdone" のまま（shkC＝1つ目、shkCs＝全部）。虹（szcomp）は今のまま。止めるときは window.__szOneOff（確かめの道具）
+function szManyHtml(cs,d){const n=cs.length,col=n===2||n===4?2:3;
+  return `<div class="szfxk">星座が${n}${typeof tsuKo==="function"?tsuKo(n):"つ"}完成した！</div>
+  <div class="szmany" style="--szc:${col}">${cs.map(c=>`<div class="szm1"><div class="szfxsky">${szSVG(c,d,{mini:true})}</div><div class="szm1v">${c.no} ${d.sz.named[c.key]?c.name:"？？？座"}</div></div>`).join("")}</div>`}
+{const f=szCheck;szCheck=function(d){const fx=f.apply(this,arguments);if(window.__szOneOff||!Array.isArray(fx))return fx;
+  const D=fx.filter(x=>x&&x.k==="szdone");if(D.length<2)return fx;
+  const cs=D.map(x=>SZ.find(c=>c.key===x.shkC)).filter(Boolean);if(cs.length!==D.length)return fx;
+  const one=Object.assign({},D[0],{html:szManyHtml(cs,d),shkCs:cs.map(c=>c.key)}),i=fx.indexOf(D[0]),out=fx.filter(x=>!(x&&x.k==="szdone"));
+  out.splice(i,0,one);return out}}
+// T11：列の途中（✦ が2つ以上）の星座の完成（.fx.sz）とスキルの口上（.fx.kjfx）の上に、スポットライトと同じ ✦ と［まとめて飛ばす］の帯（演出の形は変えない）
+function spBarWrap(fx,N){for(let i=0;i<fx.length;i++){const f=fx[i];if(!f||!f.spMain||f.spKeep||f.spBarOn)continue;
+  if(f.run&&f.kj){const r=f.run;f.spBarOn=1;f.run=done=>spBarRun(f,done,fx,N,r)}
+  else if(!f.run&&f.html&&/^sz(done|comp)$/.test(f.k||"")){const g=f;fx[i]={run:done=>spBarRun(g,done,fx,N,dn=>spOne(g,dn)),spMain:1,spIdx:g.spIdx,k:g.k,spBarOn:1}}}}
+// 1つの箱を、今までの形（11 の playFx）で出して、閉じたら done
+function spOne(f,done){const L=[f,{run:()=>done()}];L.spDone=L.shkDone=L.kjDone=1;playFx(L)}
+function spBarRun(f,done,list,N,run){
+  const idx=f.spIdx||0,rest=list.filter(x=>x&&x.spMain&&!x.spKeep).length,b=document.createElement("div");b.className="nwbar kjbar";
+  b.innerHTML=`<div class="nwtop">${rest>=1?`<button class="nwskip" type="button">${SP_TXT.skip}</button>`:"<span></span>"}<div class="nwcnt${N>7?" sm":""}" aria-label="${idx+1}／${N}">${Array.from({length:N},(_,j)=>j<=idx?"<b>✦</b>":"✦").join("")}</div></div>`;
+  let gone=false;const fin=()=>{if(gone)return;gone=true;b.remove();document.body.classList.remove("nwbaron");done()};
+  const sk=b.querySelector(".nwskip");if(sk)sk.onclick=e=>{e.stopPropagation();spSkipAll(list);document.querySelectorAll("body>.fx.kjfx,body>.fx.sz").forEach(x=>x.remove());fin()};
+  document.body.appendChild(b);document.body.classList.add("nwbaron");run(fin)}
 /* --- マスター版の見本（master.js の「口上」タブから。本番では呼ばない） --- */
 function spDemo(kind,back){
   const L=kind==="lv"?[{k:"lv",cls:"lvfx",t:"レベルアップ！",v:"Lv 7 → Lv 8",s:"",spMain:1}]
@@ -16482,7 +16564,8 @@ function eqgTxt(key,d,k){return EQG_TXT[key].replace("{sk}",esc(skName(d,k))).re
 function eqgMask(tgt,html,face,o){
   eqgClear();o=o||{};
   const el=document.createElement("div");el.className="eqg"+(o.ring?"":" eqgnr")+(eqgLow()?" eqglow":"");el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
-  el.innerHTML=`${o.ring?`<div class="eqgring"></div>`:""}<div class="eqgko">${koHtml(face,html,{night:!!o.ring,cls:"eqgk"})}${o.tap?`<div class="tap kotap">タップで次へ</div>`:""}</div>`;
+  el.innerHTML=`${o.ring?`<div class="eqgring"></div>`:""}<div class="eqgko">${koHtml(face,html,{night:!!o.ring,cls:"eqgk"})}</div>`;
+  if(o.tap){const kb=el.querySelector(".kob");if(kb)kb.insertAdjacentHTML("beforeend",`<div class="tap kotap">タップで次へ</div>`)}   // UI5（D83 の T4）：吹き出しの中（下の帯に重ねない）
   document.body.appendChild(el);
   const ring=el.querySelector(".eqgring"),box=el.querySelector(".eqgko"),P=6;
   const place=()=>{if(!tgt.isConnected)return;const r=tgt.getBoundingClientRect(),H=window.innerHeight;
@@ -16570,7 +16653,7 @@ if(typeof shkNeed==="function"){const f=shkNeed;shkNeed=function(key){if(key==="
 const JC2_TXT={
  J1:"えらんだ章が『今の章』になるよ。新しい問題は、今の章から今日の観測に出てくるんだ。",
  S1:"制限時間のうちに満点を取ると、称号を授かるよ。HPが0になると、そこで挑戦終了なんだ。",
- A1:"上級編は、見分ける力をためす問題だよ。まちがい2つ・○×・1つ選ぶ・2つ選ぶ・並べかえ。全部合って正解なんだ。",
+ A1:"上級編は、まちがい2つ・○×・並べかえなどで、見分ける力をためす問題だよ。1問の中の答えが全部合って、はじめて正解なんだ。",
  B1:n=>`試験官は、歴史の人物なんだ。その範囲の問題が全部★${n}以上になると、勝負を受けてくれるよ。`,
  H1:"霧が深いね。あわてずに、1問ずつ確かめよう。",
  H2:"霧が晴れたね。今日は天下人モードだよ。",
@@ -16579,12 +16662,12 @@ const JC2_TXT={
  TE1:"うわさで聞いたことや、見つけたひみつが、ここに書きとめてあるよ。",
  R1:"おつかれさま。日をあけて、また思い出そうね。",
  R2:"今日も来てくれて、うれしいな。",
- K1:"これが今のおぬしじゃ。レベルと見聞と、授かった称号が、ここに並んでおる。",
+ K1:"これが今のおぬしじゃ。レベルと見聞と、今の章の称号が、ここに並んでおる。",
  I1:"品物は、この1回だけ効くのじゃ。使わずに始めてもよいぞ。",
- D1:"機種やブラウザを変えるときに使うのじゃ。下の文字をまるごと写して、LINEのKeepメモなどにしまっておくがよい。",
+ D1:"機種やブラウザを変えるときに使うのじゃ。下の文字をまるごとコピーして、LINEのKeepメモなどにしまっておくがよい。",
  D2:"控えの文字があれば、記録はもどせるぞ。あわてずに、下の説明のとおりにやるがよい。",
  KY1:"上級編で★3にしたテーマや出来事は、近畿の夜空で、その星が二重の輪で囲まれるのじゃ。星が暗いままでも、輪は出るぞ。",
- M1:"使い方を読み直したいときは、いちばん上の『天文台の手引き』をどうぞ。",
+ M1:"ときどき使うものを、ここにまとめてあるのです。記録の控えも、ここで取れますよ。",
  SR1:"星座の絵のもとになった、本物の資料なのです。出典も、ここに書いてありますよ。",
  TS1:"出来事を、起きた順に並べるのです。時代の流れが、つながって見えてきますよ。"};
 // だれが話すか・顔（Claude判断。こよみ normal・cheer・joy／しるべ normal・report／ふみ normal）
@@ -16704,6 +16787,7 @@ const FURI_W=[
  ["安土山下町中掟書", "あづちさんげちょうちゅうおきてがき"],
  ["螺鈿紫檀五絃琵琶", "らでんしたんのごげんびわ"],
  ["大日本帝国憲法", "だいにっぽんていこくけんぽう"],
+ ["洛中洛外図屏風", "らくちゅうらくがいずびょうぶ"],   // UI6（D83 の 8 の4・P18）
  ["坂上田村麻呂", "さかのうえのたむらまろ"],
  ["墨ぬり教科書", "すみぬりきょうかしょ"],
  ["大阪町奉行所", "おおさかまちぶぎょうしょ"],
@@ -16713,6 +16797,12 @@ const FURI_W=[
  ["自動式電気釜", "じどうしきでんきかま"],
  ["長崎県松浦市", "ながさきけんまつうらし"],
  ["鳥獣人物戯画", "ちょうじゅうじんぶつぎが"],
+ ["近松門左衛門", "ちかまつもんざえもん"],   // UI6（D83 の 8 の4・P18）
+ ["江田船山古墳", "えたふなやまこふん"],   // UI6（D83 の 8 の4・P18）
+ ["蒙古襲来絵詞", "もうこしゅうらいえことば"],   // UI6（D83 の 8 の4・P18）
+ ["冨嶽三十六景", "ふがくさんじゅうろっけい"],   // UI6（D83 の 8 の4・P18）
+ ["神奈川沖浪裏", "かながわおきなみうら"],   // UI6（D83 の 8 の4・P18）
+ ["生類憐みの令", "しょうるいあわれみのれい"],   // UI6（D83 の 8 の4・P18）
  ["与謝野晶子", "よさのあきこ"],
  ["人形浄瑠璃", "にんぎょうじょうるり"],
  ["千葉卓三郎", "ちばたくさぶろう"],
@@ -16739,6 +16829,22 @@ const FURI_W=[
  ["高村智恵子", "こうむらちえこ"],
  ["高松塚古墳", "たかまつづかこふん"],
  ["魏志倭人伝", "ぎしわじんでん"],
+ ["中大兄皇子", "なかのおおえのおうじ"],   // UI6（D83 の 8 の4・P18）
+ ["大海人皇子", "おおあまのおうじ"],   // UI6（D83 の 8 の4・P18）
+ ["阿倍仲麻呂", "あべのなかまろ"],   // UI6（D83 の 8 の4・P18）
+ ["八板金兵衛", "やいたきんべえ"],   // UI6（D83 の 8 の4・P18）
+ ["小早川秀秋", "こばやかわひであき"],   // UI6（D83 の 8 の4・P18）
+ ["大久保利通", "おおくぼとしみち"],   // UI6（D83 の 8 の4・P18）
+ ["北里柴三郎", "きたさとしばさぶろう"],   // UI6（D83 の 8 の4・P18）
+ ["一曜斎国輝", "いちようさいくにてる"],   // UI6（D83 の 8 の4・P18）
+ ["横山松三郎", "よこやままつさぶろう"],   // UI6（D83 の 8 の4・P18）
+ ["八幡製鉄所", "やはたせいてつしょ"],   // UI6（D83 の 8 の4・P18）
+ ["前方後円墳", "ぜんぽうこうえんふん"],   // UI6（D83 の 8 の4・P18）
+ ["産業奨励館", "さんぎょうしょうれいかん"],   // UI6（D83 の 8 の4・P18）
+ ["遮光器土偶", "しゃこうきどぐう"],   // UI6（D83 の 8 の4・P18）
+ ["金剛力士像", "こんごうりきしぞう"],   // UI6（D83 の 8 の4・P18）
+ ["坊っちゃん", "ぼっちゃん"],   // UI6（D83 の 8 の4・P18）
+ ["治安維持法", "ちあんいじほう"],   // UI6（D83 の 8 の4・P18）
  ["世界恐慌", "せかいきょうこう"],
  ["五十四帖", "ごじゅうよじょう"],
  ["伊能忠敬", "いのうただたか"],
@@ -16809,6 +16915,69 @@ const FURI_W=[
  ["鎌倉時代", "かまくらじだい"],
  ["陸奥宗光", "むつむねみつ"],
  ["首相官邸", "しゅしょうかんてい"],
+ ["聖徳太子", "しょうとくたいし"],   // UI6（D83 の 8 の4・P18）
+ ["小野妹子", "おののいもこ"],   // UI6（D83 の 8 の4・P18）
+ ["中臣鎌足", "なかとみのかまたり"],   // UI6（D83 の 8 の4・P18）
+ ["止利仏師", "とりぶっし"],   // UI6（D83 の 8 の4・P18）
+ ["清少納言", "せいしょうなごん"],   // UI6（D83 の 8 の4・P18）
+ ["藤原頼通", "ふじわらのよりみち"],   // UI6（D83 の 8 の4・P18）
+ ["北条政子", "ほうじょうまさこ"],   // UI6（D83 の 8 の4・P18）
+ ["北条義時", "ほうじょうよしとき"],   // UI6（D83 の 8 の4・P18）
+ ["北条時宗", "ほうじょうときむね"],   // UI6（D83 の 8 の4・P18）
+ ["竹崎季長", "たけざきすえなが"],   // UI6（D83 の 8 の4・P18）
+ ["足利尊氏", "あしかがたかうじ"],   // UI6（D83 の 8 の4・P18）
+ ["足利義満", "あしかがよしみつ"],   // UI6（D83 の 8 の4・P18）
+ ["足利義政", "あしかがよしまさ"],   // UI6（D83 の 8 の4・P18）
+ ["今川氏親", "いまがわうじちか"],   // UI6（D83 の 8 の4・P18）
+ ["今川義元", "いまがわよしもと"],   // UI6（D83 の 8 の4・P18）
+ ["織田信長", "おだのぶなが"],   // UI6（D83 の 8 の4・P18）
+ ["石田三成", "いしだみつなり"],   // UI6（D83 の 8 の4・P18）
+ ["狩野永徳", "かのうえいとく"],   // UI6（D83 の 8 の4・P18）
+ ["徳川家康", "とくがわいえやす"],   // UI6（D83 の 8 の4・P18）
+ ["徳川家光", "とくがわいえみつ"],   // UI6（D83 の 8 の4・P18）
+ ["天草四郎", "あまくさしろう"],   // UI6（D83 の 8 の4・P18）
+ ["徳川綱吉", "とくがわつなよし"],   // UI6（D83 の 8 の4・P18）
+ ["新井白石", "あらいはくせき"],   // UI6（D83 の 8 の4・P18）
+ ["松尾芭蕉", "まつおばしょう"],   // UI6（D83 の 8 の4・P18）
+ ["松平定信", "まつだいらさだのぶ"],   // UI6（D83 の 8 の4・P18）
+ ["水野忠邦", "みずのただくに"],   // UI6（D83 の 8 の4・P18）
+ ["本居宣長", "もとおりのりなが"],   // UI6（D83 の 8 の4・P18）
+ ["高橋至時", "たかはしよしとき"],   // UI6（D83 の 8 の4・P18）
+ ["平賀源内", "ひらがげんない"],   // UI6（D83 の 8 の4・P18）
+ ["葛飾北斎", "かつしかほくさい"],   // UI6（D83 の 8 の4・P18）
+ ["歌川広重", "うたがわひろしげ"],   // UI6（D83 の 8 の4・P18）
+ ["川原慶賀", "かわはらけいが"],   // UI6（D83 の 8 の4・P18）
+ ["徳川慶喜", "とくがわよしのぶ"],   // UI6（D83 の 8 の4・P18）
+ ["岩倉具視", "いわくらともみ"],   // UI6（D83 の 8 の4・P18）
+ ["福沢諭吉", "ふくざわゆきち"],   // UI6（D83 の 8 の4・P18）
+ ["田中正造", "たなかしょうぞう"],   // UI6（D83 の 8 の4・P18）
+ ["野口英世", "のぐちひでよ"],   // UI6（D83 の 8 の4・P18）
+ ["樋口一葉", "ひぐちいちよう"],   // UI6（D83 の 8 の4・P18）
+ ["夏目漱石", "なつめそうせき"],   // UI6（D83 の 8 の4・P18）
+ ["浮田一蕙", "うきたいっけい"],   // UI6（D83 の 8 の4・P18）
+ ["井上探景", "いのうえたんけい"],   // UI6（D83 の 8 の4・P18）
+ ["黒田清輝", "くろだせいき"],   // UI6（D83 の 8 の4・P18）
+ ["東条英機", "とうじょうひでき"],   // UI6（D83 の 8 の4・P18）
+ ["田中角栄", "たなかかくえい"],   // UI6（D83 の 8 の4・P18）
+ ["湯川秀樹", "ゆかわひでき"],   // UI6（D83 の 8 の4・P18）
+ ["安土桃山", "あづちももやま"],   // UI6（D83 の 8 の4・P18）
+ ["正徳の治", "しょうとくのち"],   // UI6（D83 の 8 の4・P18）
+ ["阿賀野川", "あがのがわ"],   // UI6（D83 の 8 の4・P18）
+ ["三内丸山", "さんないまるやま"],   // UI6（D83 の 8 の4・P18）
+ ["吉野ヶ里", "よしのがり"],   // UI6（D83 の 8 の4・P18）
+ ["大仙古墳", "だいせんこふん"],   // UI6（D83 の 8 の4・P18）
+ ["阿弥陀堂", "あみだどう"],   // UI6（D83 の 8 の4・P18）
+ ["男衾三郎", "おぶすまさぶろう"],   // UI6（D83 の 8 の4・P18）
+ ["女房装束", "にょうぼうしょうぞく"],   // UI6（D83 の 8 の4・P18）
+ ["兵農分離", "へいのうぶんり"],   // UI6（D83 の 8 の4・P18）
+ ["大政奉還", "たいせいほうかん"],   // UI6（D83 の 8 の4・P18）
+ ["廃藩置県", "はいはんちけん"],   // UI6（D83 の 8 の4・P18）
+ ["三国干渉", "さんごくかんしょう"],   // UI6（D83 の 8 の4・P18）
+ ["韓国併合", "かんこくへいごう"],   // UI6（D83 の 8 の4・P18）
+ ["帝国議会", "ていこくぎかい"],   // UI6（D83 の 8 の4・P18）
+ ["普通選挙", "ふつうせんきょ"],   // UI6（D83 の 8 の4・P18）
+ ["八艘飛び", "はっそうとび"],   // UI6（D83 の 8 の4・P18）
+ ["浮き彫り", "うきぼり"],   // UI6（D83 の 8 の4・P18）
  ["三審制", "さんしんせい"],
  ["信濃川", "しなのがわ"],
  ["儒学者", "じゅがくしゃ"],
@@ -16873,6 +17042,49 @@ const FURI_W=[
  ["電気釜", "でんきかま"],
  ["鞍作鳥", "くらつくりのとり"],
  ["須恵器", "すえき"],
+ ["紀貫之", "きのつらゆき"],   // UI6（D83 の 8 の4・P18）
+ ["平清盛", "たいらのきよもり"],   // UI6（D83 の 8 の4・P18）
+ ["源義朝", "みなもとのよしとも"],   // UI6（D83 の 8 の4・P18）
+ ["源義経", "みなもとのよしつね"],   // UI6（D83 の 8 の4・P18）
+ ["後鳥羽", "ごとば"],   // UI6（D83 の 8 の4・P18）
+ ["世阿弥", "ぜあみ"],   // UI6（D83 の 8 の4・P18）
+ ["観阿弥", "かんあみ"],   // UI6（D83 の 8 の4・P18）
+ ["小早川", "こばやかわ"],   // UI6（D83 の 8 の4・P18）
+ ["千利休", "せんのりきゅう"],   // UI6（D83 の 8 の4・P18）
+ ["竹内綱", "たけうちつな"],   // UI6（D83 の 8 の4・P18）
+ ["周恩来", "しゅうおんらい"],   // UI6（D83 の 8 の4・P18）
+ ["白村江", "はくすきのえ"],   // UI6（D83 の 8 の4・P18）
+ ["六波羅", "ろくはら"],   // UI6（D83 の 8 の4・P18）
+ ["安治川", "あじがわ"],   // UI6（D83 の 8 の4・P18）
+ ["水俣病", "みなまたびょう"],   // UI6（D83 の 8 の4・P18）
+ ["亀ヶ岡", "かめがおか"],   // UI6（D83 の 8 の4・P18）
+ ["藤原京", "ふじわらきょう"],   // UI6（D83 の 8 の4・P18）
+ ["中尊寺", "ちゅうそんじ"],   // UI6（D83 の 8 の4・P18）
+ ["伊能図", "いのうず"],   // UI6（D83 の 8 の4・P18）
+ ["鳳凰堂", "ほうおうどう"],   // UI6（D83 の 8 の4・P18）
+ ["寝殿造", "しんでんづくり"],   // UI6（D83 の 8 の4・P18）
+ ["蔵屋敷", "くらやしき"],   // UI6（D83 の 8 の4・P18）
+ ["記念碑", "きねんひ"],   // UI6（D83 の 8 の4・P18）
+ ["富本銭", "ふほんせん"],   // UI6（D83 の 8 の4・P18）
+ ["唐獅子", "からじし"],   // UI6（D83 の 8 の4・P18）
+ ["菊御作", "きくごさく"],   // UI6（D83 の 8 の4・P18）
+ ["浮世絵", "うきよえ"],   // UI6（D83 の 8 の4・P18）
+ ["水墨画", "すいぼくが"],   // UI6（D83 の 8 の4・P18）
+ ["水彩画", "すいさいが"],   // UI6（D83 の 8 の4・P18）
+ ["十字架", "じゅうじか"],   // UI6（D83 の 8 の4・P18）
+ ["十二単", "じゅうにひとえ"],   // UI6（D83 の 8 の4・P18）
+ ["歌舞伎", "かぶき"],   // UI6（D83 の 8 の4・P18）
+ ["折り鶴", "おりづる"],   // UI6（D83 の 8 の4・P18）
+ ["地球儀", "ちきゅうぎ"],   // UI6（D83 の 8 の4・P18）
+ ["遣隋使", "けんずいし"],   // UI6（D83 の 8 の4・P18）
+ ["下剋上", "げこくじょう"],   // UI6（D83 の 8 の4・P18）
+ ["土一揆", "つちいっき"],   // UI6（D83 の 8 の4・P18）
+ ["棄捐令", "きえんれい"],   // UI6（D83 の 8 の4・P18）
+ ["御誓文", "ごせいもん"],   // UI6（D83 の 8 の4・P18）
+ ["賠償金", "ばいしょうきん"],   // UI6（D83 の 8 の4・P18）
+ ["日独伊", "にちどくい"],   // UI6（D83 の 8 の4・P18）
+ ["核兵器", "かくへいき"],   // UI6（D83 の 8 の4・P18）
+ ["生成り", "きなり"],   // UI6（D83 の 8 の4・P18）
  ["見聞", "けんぶん"],
  ["副使", "ふくし"],
  ["寛政", "かんせい"],
@@ -16907,6 +17119,7 @@ const FURI_W=[
  ["四隻", "よんせき"],
  ["図鑑", "ずかん"],
  ["地雷", "じらい"],
+ ["遺跡", "いせき"],
  ["埴輪", "はにわ"],
  ["執権", "しっけん"],
  ["壁画", "へきが"],
@@ -17028,6 +17241,111 @@ const FURI_W=[
  ["駿河", "するが"],
  ["鬼道", "きどう"],
  ["鷹島", "たかしま"],
+ ["推古", "すいこ"],   // UI6（D83 の 8 の4・P18）
+ ["蘇我", "そが"],   // UI6（D83 の 8 の4・P18）
+ ["天武", "てんむ"],   // UI6（D83 の 8 の4・P18）
+ ["持統", "じとう"],   // UI6（D83 の 8 の4・P18）
+ ["聖武", "しょうむ"],   // UI6（D83 の 8 の4・P18）
+ ["行基", "ぎょうき"],   // UI6（D83 の 8 の4・P18）
+ ["桓武", "かんむ"],   // UI6（D83 の 8 の4・P18）
+ ["道長", "みちなが"],   // UI6（D83 の 8 の4・P18）
+ ["頼通", "よりみち"],   // UI6（D83 の 8 の4・P18）
+ ["義経", "よしつね"],   // UI6（D83 の 8 の4・P18）
+ ["北条", "ほうじょう"],   // UI6（D83 の 8 の4・P18）
+ ["尊氏", "たかうじ"],   // UI6（D83 の 8 の4・P18）
+ ["義満", "よしみつ"],   // UI6（D83 の 8 の4・P18）
+ ["義政", "よしまさ"],   // UI6（D83 の 8 の4・P18）
+ ["雪舟", "せっしゅう"],   // UI6（D83 の 8 の4・P18）
+ ["信長", "のぶなが"],   // UI6（D83 の 8 の4・P18）
+ ["土岐", "とき"],   // UI6（D83 の 8 の4・P18）
+ ["豊臣", "とよとみ"],   // UI6（D83 の 8 の4・P18）
+ ["三成", "みつなり"],   // UI6（D83 の 8 の4・P18）
+ ["家康", "いえやす"],   // UI6（D83 の 8 の4・P18）
+ ["家光", "いえみつ"],   // UI6（D83 の 8 の4・P18）
+ ["白石", "はくせき"],   // UI6（D83 の 8 の4・P18）
+ ["春海", "はるみ"],   // UI6（D83 の 8 の4・P18）
+ ["源内", "げんない"],   // UI6（D83 の 8 の4・P18）
+ ["北斎", "ほくさい"],   // UI6（D83 の 8 の4・P18）
+ ["広重", "ひろしげ"],   // UI6（D83 の 8 の4・P18）
+ ["原敬", "はらたかし"],   // UI6（D83 の 8 の4・P18）
+ ["飛鳥", "あすか"],   // UI6（D83 の 8 の4・P18）
+ ["安土", "あづち"],   // UI6（D83 の 8 の4・P18）
+ ["元禄", "げんろく"],   // UI6（D83 の 8 の4・P18）
+ ["正徳", "しょうとく"],   // UI6（D83 の 8 の4・P18）
+ ["斑鳩", "いかるが"],   // UI6（D83 の 8 の4・P18）
+ ["新羅", "しらぎ"],   // UI6（D83 の 8 の4・P18）
+ ["高麗", "こうらい"],   // UI6（D83 の 8 の4・P18）
+ ["鵯越", "ひよどりごえ"],   // UI6（D83 の 8 の4・P18）
+ ["朝鮮", "ちょうせん"],   // UI6（D83 の 8 の4・P18）
+ ["韓国", "かんこく"],   // UI6（D83 の 8 の4・P18）
+ ["樺太", "からふと"],   // UI6（D83 の 8 の4・P18）
+ ["田沼", "たぬま"],   // UI6（D83 の 8 の4・P18）
+ ["登呂", "とろ"],   // UI6（D83 の 8 の4・P18）
+ ["貝塚", "かいづか"],   // UI6（D83 の 8 の4・P18）
+ ["環濠", "かんごう"],   // UI6（D83 の 8 の4・P18）
+ ["高床", "たかゆか"],   // UI6（D83 の 8 の4・P18）
+ ["校倉", "あぜくら"],   // UI6（D83 の 8 の4・P18）
+ ["石塁", "せきるい"],   // UI6（D83 の 8 の4・P18）
+ ["防塁", "ぼうるい"],   // UI6（D83 の 8 の4・P18）
+ ["砲台", "ほうだい"],   // UI6（D83 の 8 の4・P18）
+ ["土偶", "どぐう"],   // UI6（D83 の 8 の4・P18）
+ ["銅鐸", "どうたく"],   // UI6（D83 の 8 の4・P18）
+ ["鳳凰", "ほうおう"],   // UI6（D83 の 8 の4・P18）
+ ["獅子", "しし"],   // UI6（D83 の 8 の4・P18）
+ ["屏風", "びょうぶ"],   // UI6（D83 の 8 の4・P18）
+ ["菊紋", "きくもん"],   // UI6（D83 の 8 の4・P18）
+ ["錦絵", "にしきえ"],   // UI6（D83 の 8 の4・P18）
+ ["真鍮", "しんちゅう"],   // UI6（D83 の 8 の4・P18）
+ ["踏絵", "ふみえ"],   // UI6（D83 の 8 の4・P18）
+ ["絵踏", "えぶみ"],   // UI6（D83 の 8 の4・P18）
+ ["南蛮", "なんばん"],   // UI6（D83 の 8 の4・P18）
+ ["檜扇", "ひおうぎ"],   // UI6（D83 の 8 の4・P18）
+ ["煙突", "えんとつ"],   // UI6（D83 の 8 の4・P18）
+ ["大砲", "たいほう"],   // UI6（D83 の 8 の4・P18）
+ ["吾輩", "わがはい"],   // UI6（D83 の 8 の4・P18）
+ ["勲章", "くんしょう"],   // UI6（D83 の 8 の4・P18）
+ ["稲作", "いなさく"],   // UI6（D83 の 8 の4・P18）
+ ["冠位", "かんい"],   // UI6（D83 の 8 の4・P18）
+ ["壬申", "じんしん"],   // UI6（D83 の 8 の4・P18）
+ ["即位", "そくい"],   // UI6（D83 の 8 の4・P18）
+ ["儀式", "ぎしき"],   // UI6（D83 の 8 の4・P18）
+ ["墾田", "こんでん"],   // UI6（D83 の 8 の4・P18）
+ ["戒律", "かいりつ"],   // UI6（D83 の 8 の4・P18）
+ ["摂関", "せっかん"],   // UI6（D83 の 8 の4・P18）
+ ["一揆", "いっき"],   // UI6（D83 の 8 の4・P18）
+ ["刀狩", "かたながり"],   // UI6（D83 の 8 の4・P18）
+ ["征服", "せいふく"],   // UI6（D83 の 8 の4・P18）
+ ["百姓", "ひゃくしょう"],   // UI6（D83 の 8 の4・P18）
+ ["親藩", "しんぱん"],   // UI6（D83 の 8 の4・P18）
+ ["譜代", "ふだい"],   // UI6（D83 の 8 の4・P18）
+ ["各藩", "かくはん"],   // UI6（D83 の 8 の4・P18）
+ ["年貢", "ねんぐ"],   // UI6（D83 の 8 の4・P18）
+ ["徴兵", "ちょうへい"],   // UI6（D83 の 8 の4・P18）
+ ["艦隊", "かんたい"],   // UI6（D83 の 8 の4・P18）
+ ["併合", "へいごう"],   // UI6（D83 の 8 の4・P18）
+ ["爆破", "ばくは"],   // UI6（D83 の 8 の4・P18）
+ ["脱退", "だったい"],   // UI6（D83 の 8 の4・P18）
+ ["空襲", "くうしゅう"],   // UI6（D83 の 8 の4・P18）
+ ["疎開", "そかい"],   // UI6（D83 の 8 の4・P18）
+ ["出陣", "しゅつじん"],   // UI6（D83 の 8 の4・P18）
+ ["爆弾", "ばくだん"],   // UI6（D83 の 8 の4・P18）
+ ["原爆", "げんばく"],   // UI6（D83 の 8 の4・P18）
+ ["財閥", "ざいばつ"],   // UI6（D83 の 8 の4・P18）
+ ["特需", "とくじゅ"],   // UI6（D83 の 8 の4・P18）
+ ["排水", "はいすい"],   // UI6（D83 の 8 の4・P18）
+ ["日韓", "にっかん"],   // UI6（D83 の 8 の4・P18）
+ ["儒学", "じゅがく"],   // UI6（D83 の 8 の4・P18）
+ ["随筆", "ずいひつ"],   // UI6（D83 の 8 の4・P18）
+ ["脚本", "きゃくほん"],   // UI6（D83 の 8 の4・P18）
+ ["宮廷", "きゅうてい"],   // UI6（D83 の 8 の4・P18）
+ ["昇格", "しょうかく"],   // UI6（D83 の 8 の4・P18）
+ ["獲得", "かくとく"],   // UI6（D83 の 8 の4・P18）
+ ["寝返", "ねがえ"],   // UI6（D83 の 8 の4・P18）
+ ["撮影", "さつえい"],   // UI6（D83 の 8 の4・P18）
+ ["噴火", "ふんか"],   // UI6（D83 の 8 の4・P18）
+ ["影響", "えいきょう"],   // UI6（D83 の 8 の4・P18）
+ ["豪華", "ごうか"],   // UI6（D83 の 8 の4・P18）
+ ["敷地", "しきち"],   // UI6（D83 の 8 の4・P18）
  ["僧", "そう"],
  ["剣", "けん"],
  ["唐", "とう"],
@@ -17062,35 +17380,67 @@ const FURI_W=[
  ["霧", "きり"],
  ["驕", "おご", "れ"],
  ["魏", "ぎ"],
- ["鷗", "おう"]
+ ["鷗", "おう"],
+ ["隋", "ずい"],   // UI6（D83 の 8 の4・P18）
+ ["堺", "さかい"],   // UI6（D83 の 8 の4・P18）
+ ["堀", "ほり"],   // UI6（D83 の 8 の4・P18）
+ ["杵", "きね"],   // UI6（D83 の 8 の4・P18）
+ ["臼", "うす"],   // UI6（D83 の 8 の4・P18）
+ ["炎", "ほのお"],   // UI6（D83 の 8 の4・P18）
+ ["菊", "きく"],   // UI6（D83 の 8 の4・P18）
+ ["紋", "もん"],   // UI6（D83 の 8 の4・P18）
+ ["扇", "おうぎ"],   // UI6（D83 の 8 の4・P18）
+ ["箔", "はく"],   // UI6（D83 の 8 の4・P18）
+ ["扉", "とびら"],   // UI6（D83 の 8 の4・P18）
+ ["惣", "そう"],   // UI6（D83 の 8 の4・P18）
+ ["藩", "はん"],   // UI6（D83 の 8 の4・P18）
 ];
 const FURI_TRE={"teppau": "てつはう", "erekiteru": "エレキテル", "fusetsu": "オランダ<ruby>風説書<rt>ふうせつがき</rt></ruby>", "senba": "<ruby>千歯<rt>せんば</rt></ruby>こき", "ichigoki": "1<ruby>号機関車<rt>ごうきかんしゃ</rt></ruby>", "myojo": "『<ruby>明星<rt>みょうじょう</rt></ruby>』1904年9月号", "seito": "『<ruby>青鞜<rt>せいとう</rt></ruby>』<ruby>創刊号<rt>そうかんごう</rt></ruby>", "koseki": "<ruby>鉱石<rt>こうせき</rt></ruby>ラジオ", "zerokei": "0<ruby>系新幹線<rt>けいしんかんせん</rt></ruby>", "iroha": "いろは<ruby>歌の手習い<rt>うたのてならい</rt></ruby>", "kojo": "『<ruby>荒城の月<rt>こうじょうのつき</rt></ruby>』の<ruby>楽譜<rt>がくふ</rt></ruby>"};
 function furiTre(t){if(FURI_TRE[t.k]!=null)return FURI_TRE[t.k];return t.yomi&&/[\u4e00-\u9fff]/.test(t.nm)?`<ruby>${t.nm}<rt>${t.yomi}</rt></ruby>`:t.nm}
-const FURI_NO=".q,.choices,.ansline,.yomi,.note,.why,[class^=\"tl\"],[class*=\" tl\"],[class^=\"nen\"],[class*=\" nen\"],.zgrid,[class^=\"kj\"],[class*=\" kj\"],.opttl,.opword,header,ruby,rt,script,style,textarea,input,select,svg,title";
+const FURI_NO=".q,.choices,.ansline,.yomi,.note,.why,.wlist,[class^=\"tl\"],[class*=\" tl\"],[class^=\"nen\"],[class*=\" nen\"],.zgrid,[class^=\"kj\"],[class*=\" kj\"],.opttl,.opword,.szpvr,.srcr,.srcl,header,ruby,rt,script,style,textarea,input,select,svg,title";
 const FURI_BLK=new Set("P,LI,BUTTON,SUMMARY,TD,TH,H1,H2,H3,DT,DD,LABEL,DIV".split(","));
 let FURI_RX=null;const FURI_BY={};
 function furiRx(){if(FURI_RX)return FURI_RX;
   FURI_RX=new RegExp(FURI_W.map(w=>{FURI_BY[w[0]]=w;return w[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(w[2]?(w[2].length>1&&!/^し/.test(w[2])?`(?=[${w[2]}])`:`(?=${w[2]})`):"")}).join("|"),"g");return FURI_RX}
 const FURI_DONE=new WeakMap();
-function furiBlk(el){while(el&&el!==document.body){if(FURI_BLK.has(el.tagName))return el;el=el.parentElement}return document.body}
+const FURI_BOX="button,.kot,.srt,.fmt,.skc,.srcc,.shk,.fx,.nwsp,.card";   // UI6（D83 の T7 の③）：数え直すのは、吹き出し・箱・カード・ボタンごと（その外は前と同じ段落ごと）
+function furiBlk(el){const b=el&&el.closest?el.closest(FURI_BOX):null;if(b)return b;while(el&&el!==document.body){if(FURI_BLK.has(el.tagName))return el;el=el.parentElement}return document.body}
 function furiText(tn){
   const p=tn.parentElement;if(!p||p.closest(FURI_NO))return;
   const s=tn.nodeValue;if(!s||!/[\u4e00-\u9fff]/.test(s))return;
-  const rx=furiRx();rx.lastIndex=0;let m,last=0,frag=null;const blk=furiBlk(p);let done=FURI_DONE.get(blk);
+  const rx=furiRx();rx.lastIndex=0;let m,last=0,frag=null;const blk=furiBlk(p);let done=FURI_DONE.get(blk);const seen=new Set();
   while((m=rx.exec(s))){const w=FURI_BY[m[0]];if(!w)continue;
-    if(!done){done=new Set();FURI_DONE.set(blk,done)}
-    if(!w[1]||done.has(w[0]))continue;   // 読みが "" の語（とばす）・この文でもう付けた語
-    done.add(w[0]);if(!frag)frag=document.createDocumentFragment();
+    if(!done){done=new Map();FURI_DONE.set(blk,done)}
+    const pv=done.get(w[0]);if(!w[1]||seen.has(w[0])||pv&&pv.isConnected&&blk.contains(pv))continue;   // UI6：付けたルビが箱から消えていたら（中身を描き直したとき）もう一度付ける   // 読みが "" の語（とばす）・この文でもう付けた語
+    if(s.startsWith("（"+w[1]+"）",m.index+m[0].length)){seen.add(w[0]);continue}   // UI5（D83 の T7②）：すぐあとに「（読み）」が書いてある語（和同開珎（わどうかいちん））には付けない
+    seen.add(w[0]);if(!frag)frag=document.createDocumentFragment();
     if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
-    const r=document.createElement("ruby");r.className="fu";r.appendChild(document.createTextNode(m[0]));const rt=document.createElement("rt");rt.textContent=w[1];r.appendChild(rt);frag.appendChild(r);
+    const r=document.createElement("ruby");r.className="fu";r.appendChild(document.createTextNode(m[0]));const rt=document.createElement("rt");rt.textContent=w[1];r.appendChild(rt);frag.appendChild(r);done.set(w[0],r);
     last=m.index+m[0].length}
   if(!frag)return;if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(frag,tn)}
 // このふりがな（ruby.fu）の読みだけをのぞいた字＝ふりがなを付ける前の textContent と同じ（ほかの部品が画面の字を見て決める所＝33 の初見の説明・41 の天文台・06 の帯・31 のチュートリアルが使う）
 function furiTxt(el){if(!el)return "";if(!el.querySelector||!el.querySelector("ruby.fu"))return el.textContent;const c=el.cloneNode(true);c.querySelectorAll("ruby.fu rt").forEach(x=>x.remove());return c.textContent}
 function furiRun(root){if(window.__furiOff||!root)return;
-  if(root.nodeType===3){furiText(root);return}
+  if(root.nodeType===3){furiNb(root).forEach(furiText);return}
   if(root.nodeType!==1||root.closest&&root.closest(FURI_NO))return;
-  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while((n=tw.nextNode()))L.push(n);L.forEach(furiText)}
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while((n=tw.nextNode()))L.push(n);L.forEach(x=>furiNb(x).forEach(furiText))}
+/* --- UI5（D83 の T8、UI2 の P10 の続き）：語の途中で行が分かれないように、人物名（スキルの人物 SK の who）・章の名前（「〇〇の章」）・「★3」「★3以上」を1つのかたまり（span.nb＝折り返さない）にする。
+   ふりがなと同じ所（FURI_NO の外）で、ふりがなを付ける前に。字は変えない（furiTxt・textContent は同じ）。止めるときは window.__furiOff か window.__nbOff --- */
+let FURI_NBRX=null;
+function furiNbRx(){if(FURI_NBRX)return FURI_NBRX;const W=new Set();
+  try{Object.keys(SK).forEach(k=>{const w=SK[k]&&SK[k].who;if(w&&w.length>=2&&/[\u4e00-\u9fff]/.test(w))W.add(w)})}catch(e){}
+  try{CFG.ch.forEach(c=>W.add((c.star||c.name)+"の章"))}catch(e){}
+  const a=[...W].sort((x,y)=>y.length-x.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  FURI_NBRX=new RegExp([...a,"★[0-9]+(?:以上)?"].join("|"),"g");return FURI_NBRX}
+function furiNb(tn){
+  const p=tn.parentElement,s=tn.nodeValue;if(window.__nbOff||!p||!s||p.closest(".nb")||p.closest(FURI_NO)||!/[★\u4e00-\u9fff]/.test(s))return [tn];
+  const rx=furiNbRx();rx.lastIndex=0;let m,last=0,frag=null;const out=[];
+  while((m=rx.exec(s))){if(m.index===0&&m[0].length===s.length&&p.childNodes.length===1&&p.tagName==="SPAN")break;   // すでに1語だけの span は包まない
+    if(!frag)frag=document.createDocumentFragment();
+    if(m.index>last){const t=document.createTextNode(s.slice(last,m.index));frag.appendChild(t);out.push(t)}
+    const sp=document.createElement("span");sp.className="nb";const t=document.createTextNode(m[0]);sp.appendChild(t);frag.appendChild(sp);out.push(t);last=m.index+m[0].length}
+  if(!frag)return [tn];if(last<s.length){const t=document.createTextNode(s.slice(last));frag.appendChild(t);out.push(t)}
+  p.replaceChild(frag,tn);return out}
 let FURI_OB=null;
 function furiOn(){if(FURI_OB||typeof MutationObserver==="undefined")return;
   FURI_OB=new MutationObserver(ms=>{if(window.__furiOff)return;FURI_OB.disconnect();
