@@ -2001,6 +2001,10 @@ body.hmhome:has(.mgear) .wrap{padding-top:24px}   /* マスター版だけ：⚙
 .home .dkday .dkck{flex:none}
 .home .dkday .dkck i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;opacity:.55;font-style:normal;font-size:13px;font-weight:700;line-height:1}
 .home .dkday .dkck i.on{background:#e8b923;border-color:#b8860b;color:#fff;opacity:1}
+/* OS1（相談83 の2-1）：観測を終えたあとの日課は、押せない平らな札（大きさと場所はそのまま。影・縁の色・押したときの動きなし。地はうすい灰色） */
+.home .dkday>.today.dkflat{background:#efede8;border:2px solid #e2ddd3;color:var(--ink);box-shadow:none;cursor:default;-webkit-tap-highlight-color:transparent}
+.home .dkday>.today.dkflat:active{transform:none;box-shadow:none}
+.home .dkday>.today.dkflat .dkh{opacity:.75}
 .home .dkmg{position:relative;border:2px solid #2a3470;cursor:pointer;font:inherit}
 .home .dkmg.pale{background:#f3efe8;border-color:var(--line);color:#6b645a}
 .home .dkmg.dark{background:#26306a;border-color:#141a3a;color:#fff;box-shadow:0 2px 0 #141a3a}
@@ -2101,6 +2105,21 @@ body.hmhome:has(.mgear) .wrap{padding-top:24px}   /* マスター版だけ：⚙
 
 /* --- 一覧の画面（章をえらぶ・セットで覚える・苦手・忘れかけ・上級編・試験官との勝負） --- */
 .hmsub .lead{margin-bottom:10px}
+/* OS1（相談84 の2-4）：星のおさらい：上の章のボタン・まちがえた問題の枠・小さな字・うすいセット・問題の画面の札・結果画面のすぐおさらい */
+.osach{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.osachb{min-height:36px;padding:4px 10px;border:1.5px solid var(--line);border-radius:18px;background:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.osachb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.osawf{margin:0 0 12px;padding:8px 10px;border:1.5px dashed var(--line);border-radius:10px}
+.osawh{display:block;font-size:13px;margin-bottom:6px}
+.osawb{display:flex;flex-wrap:wrap;gap:6px}
+.osawb .btn.osaw{flex:1 1 auto;min-height:40px;font-size:14px;padding:6px 10px}
+.osanote{margin:6px 0;font-size:12px;line-height:1.5;color:var(--sub)}
+.hmsub .mbtn.osano[disabled]{opacity:.45}
+.osaup{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#fff4d6;border:1px solid #d9a520;color:#7a5200;font-size:11px;font-weight:700;vertical-align:middle;white-space:nowrap}
+.btn.osasugu{font-size:13px;padding:6px 10px;min-height:36px}
+.obbar .btn.osasugu{width:100%;flex:none}
+.obbarsp.sgsp{height:170px}
+.row.osasgrow{margin-top:6px}
 .hmsub.chlist .chbtn{min-height:60px;padding:8px 12px;margin-top:8px;border-width:1.5px;border-radius:14px}
 .hmsub.chlist .chbtn .tx b{font-size:16px}
 .chbtn.now{border-color:var(--acc);background:var(--accbg)}
@@ -3250,6 +3269,7 @@ const CFG={
  ch:[{no:1,id:"H1",name:"原始・古代",panel:"近畿",star:"すばる"},{no:2,id:"H2",name:"中世",panel:"関東",star:"明月"},{no:3,id:"H3",name:"近世",panel:"中部",star:"天文方"},{no:4,id:"H4",name:"近代",panel:"北海道",star:"太陽"},{no:5,id:"H5",name:"昭和・戦争・戦後",panel:"中国",star:"ほうき星"},{no:6,id:"H7",name:"通史・年表",star:"北極星",none:["sz","boss","goji","tre","goods","skill","sj","map"],notr:1},{no:7,id:"H6",name:"文化史・学問史",panel:"沖縄・奄美",star:"織姫",none:["skill","sj"],notr:1}],
  // RV1-2（D59・D61・D62）：今日の観測と★の決まり。n 1回の問題数・nmin／nmax 1回の新しい問題（下限・上限。U50〈D64〉から下限はその日の観測を終えるまで・上限20）・nday 1日の新しい問題（U50〈D64〉から9999＝上限なし）・iv 次の日（★1〜★4）・gold 金の次の日（18 → そのあと36日ごと）・fix ひびが直ったあとの次の日・
  //  exp 経験値（s／a 日が来た問題の基本の問題／上級編・rs／ra 取り戻しの正解〈仮〉・done 観測を終えた日）・coin 銭（done 観測を終えた日・keep 金のお手入れ）・lock 結果画面のボタンを押せない時間（ミリ秒。D60 の4-1。仮＝RV1-3 が使う）
+ kuri:{s:1,a:2,mul:[1,0.5],cap:50,per:5,wmax:5},   // OS1（相談84 の2-6）：くり返しの対価（日が来ていない問題の正解。星のおさらい・まちがえた問題・星めぐりの行き先の上級編・通史・入試の陣）。s 基本の問題1問（×選択肢の倍率）・a 上級編・並べかえ1問・mul 同じ日の同じ問題の1回目・2回目の倍（3回目から0）・cap 1日の経験値の上限・per この数の正解ごとに和同開珎1枚・wmax 1日の和同開珎の上限
  ob:{n:20,nmin:2,nmax:20,nday:9999,iv:{1:1,2:2,3:4,4:7},gold:[18,36],fix:7,exp:{s:5,a:12,rs:2,ra:5,done:25},coin:{done:10,keep:1},lock:600,day4:4,y0:3,ps:14,pw:8,pd:18,wn:4,wg:3,wc:2,slow:{sec:[12,16,20],win:2,up:3,down:5}},   // 相談82（U64。仮）：slow＝読む時間の段（今日の観測だけ）。sec 段0・段1・段2の秒・直近 win 回の観測の時間切れが up 回以上で1段上げる・時間切れ0の観測が down 回続いたら1段戻す   // RV1-3（D60。仮）：day4 その日のプレイがこの回数終わった回の結果画面のこよみの一言（U50〈D64〉から「今日はここまで」〈N0〉はない）・y0 章をえらぶの案内は観測を終えた日が y0 日目から・ps 状態の一言（P・W）は使い始めて ps 日から、ps 日に1回まで、最近 ps 日で見る・pw ペースの週の線・pd 次の観測に新しい問題が入る日が来た問題の数・wn 週末だけ＝観測した日が wn 日以下・wg wg 日以上あいたことが wc 回以上
  road:{}                                      // 開く道筋の条件の数（下のROADで初期値を入れる）
 };
@@ -6105,10 +6125,10 @@ const GOD_HINT="やり残しを、すべて片づけよ";
 /* ===== 開く道筋（1本道。1回のプレイで1つだけ開く。U4〈v15〉から上級編は道筋の外＝下の ADV_OPEN） ===== */
 const ROAD=[
  ["sk:fukutsu","plays",1],   // RV1-2（D62 の7）：1番と6番を入れかえた（初めての子が最初にもらうのは鑑真）
+ ["f:sets","obd",1,"星のおさらい","好きな章の、出会った問題を何回でも練習できる。日をあけて解くと★も上がる。"],   // OS1（相談83 の2-4 の8）：［セットで覚える］→ 練習の場「星のおさらい」。鑑真の次・今日の観測を1回最後まで終えたら（v88 は5番目・★3の問題5問）
  ["sk:kikiwake","lv",3],
  ["f:map","s3",1,"日本地図","★3にした問題ごとに、近畿の夜空に星が1つ灯る。★5で金の星になる。"],
  ["sk:jihi","lv",4],
- ["f:sets","s3",5,"セットを選べる","語句・人物・時代など、章ごとのセットを選んで練習できる。"],
  ["sk:himiko","lv",6],
  ["sk:gakumon","lv",7],
  ["slot2","lv",8,"スキル枠2","スキルを2つ付けられる。"],
@@ -6127,7 +6147,7 @@ const ROAD=[
  ["f:kyushu","title",1,"九州のパネル","上級編の称号「見分けの達人」の記念に、地図の九州のパネルが完成する。"]
 ].map(([id,t,v,nm,ds])=>{CFG.road[id]=v;return{id,t,nm,ds,
   c:x=>t==="title"?x.titles.includes(ADV_TITLE):x[t]>=CFG.road[id],
-  get cl(){const v=CFG.road[id];return {lv:`Lv${v}になる`,s3:`★3の問題が${v}問になる`,a3:`上級編の★3が${v}テーマになる`,plays:`${v}回プレイする`,advPlays:`上級編を${v}回プレイする`,title:"上級編を時間内に満点"}[t]}}});
+  get cl(){const v=CFG.road[id];return {lv:`Lv${v}になる`,s3:`★3の問題が${v}問になる`,a3:`上級編の★3が${v}テーマになる`,plays:`${v}回プレイする`,obd:`今日の観測を${v}回最後まで終える`,advPlays:`上級編を${v}回プレイする`,title:"上級編を時間内に満点"}[t]}}});
 ["f:short","f:forecast","f:weak"].forEach(id=>{if(!(id in CFG.road))CFG.road[id]={"f:short":10,"f:forecast":15,"f:weak":35}[id]});   // RV1-2：道筋から外した3つ（開いた印は記録に残る）
 const roadName=r=>r.nm||SK[r.id.slice(3)].name;
 const roadDesc=r=>r.ds||SK[r.id.slice(3)].ds;
@@ -6188,6 +6208,7 @@ function load(){
   if(supR(d))save(d);   // 超上級（S1・S2、20_super.js）：記録 d.sup。スイッチ CFG.sup.on が 0 なら何もしない
   if(typeof sjR==="function"&&sjR(d))save(d);   // 知る人ぞ知る（SJ2、28_shiru.js）：置き場所のカードの問題が初めて金の★5になった話を開く（記録 d.sj。何かが開くまで作らない）
   if(obR(d))save(d);   // RV1-2（D59 の5）：今日の観測と★の記録 d.ob。ない記録は、ここで1回だけ v71 の★から切りかえる（d.m は残す）
+  if(!d.osa){d.osa=1;if(raw){if((d.ob.nd||0)>=1&&!opened(d,"f:sets"))d.open.push("f:sets");save(d)}}   // OS1（相談83 の2-4 の8）：前の版の記録で今日の観測を1回でも終えている子は、星のおさらいを開いた扱いに（演出なし。見た印 nw に入れないので、ホームのタイルに赤い点だけ）。d.osa＝見た印（1回だけ）
   chSel=d.ch.cur;   // 今の章（メニューで選んだ章）
   return d;
 }
@@ -6260,7 +6281,7 @@ function mUp(d,id,t=Date.now(),noUp){
   if(noUp)return{eff,now:eff,due,kiki:1};
   if(!due)return{eff,now:eff,due:false};
   const rec=eff<(q.h||0);
-  if(eff>=5){if(q.k){delete q.k;q.n=td+CFG.ob.fix}else{q.g=(q.g||0)+1;q.n=td+obGoldIv(q.g)}obWrite(d,id,t);return{eff,now:5,due:true,keep:1,rec}}
+  if(eff>=5){const ck=!!q.k;if(q.k){delete q.k;q.n=td+CFG.ob.fix}else{q.g=(q.g||0)+1;q.n=td+obGoldIv(q.g)}obWrite(d,id,t);return{eff,now:5,due:true,keep:1,rec:rec||ck,fix:ck}}   // OS1（2-8）：ひびを直した正解は取り戻しと同じ（rec）
   q.s=eff+1;
   if(q.s>=5){q.s=5;q.g=0;q.n=td+obGoldIv(0)}else q.n=td+CFG.ob.iv[q.s];
   const first=q.s>(q.h||0);if(first)q.h=q.s;
@@ -6313,7 +6334,7 @@ function obNext(d){const T=obT(d),G=typeof nxSky==="function"&&nxSky(d),sz=obSiz
   if(sz&&obDueN(d))return{k:"N2",go:"OB",lb:"続けて観測"};if(sz)return{k:"N4",go:"OB",lb:"もう1回 観測"};return{k:"N5"}}
 const s3Of=d=>Q.filter(q=>effM(d,q.id)>=3).length;
 const a3Of=d=>ADV.filter(a=>effM(d,a.id)>=3).length;
-function ctx(d){return{lv:levelOf(d.exp).lv,s3:s3Of(d),a3:a3Of(d),plays:d.plays,advPlays:d.advPlays,titles:d.titles}}
+function ctx(d){return{lv:levelOf(d.exp).lv,s3:s3Of(d),a3:a3Of(d),plays:d.plays,advPlays:d.advPlays,titles:d.titles,obd:(d.ob&&d.ob.nd)||0}}   // OS1：obd＝今日の観測を終えた日の数（d.ob.nd）
 const ALLIDS=[...Q.map(q=>q.id),...ADV.map(a=>a.id),...EV.map(e=>e.id)];
 const validId=id=>!!(QBY[id]||ADVBY[id]||EVBY[id]);
 // RV1-2（D59）：「今日の復習」は「今日の観測」になった。todayIds・todayCount・todayItems は前の名前のまま残す（呼んでいる所が多いため）：
@@ -6333,8 +6354,10 @@ const fmtT=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s
 function theme(lv){const r=rankOf(lv);document.documentElement.style.setProperty("--acc",r[2]);document.documentElement.style.setProperty("--accbg",r[3])}
 function stars(d,id){const e=effM(d,id),bl=stBlue(d,id);if(e===5)return `<span class="st ${isDull(d,id)?"dull":"gold"}">★★★★★</span>${bl?STB_DOT:""}${obTag(d,id)}`;   // 青い★（G3）
 // RV1-3（D60 の4-3）：今日の観測の金の問題の札（ひびの入った金は「ひび」、お手入れの日が来た金は「お手入れ」）
-function obTag(d,id){if(!st||st.mode!=="OB"||st.done)return "";const q=obQ(d,id);if(!q||q.s<5)return "";return q.k?`<span class="obtag crack">ひび</span>`:q.n<=obDay()?`<span class="obtag">お手入れ</span>`:""}
-  return `<span class="st${bl?" blue":""}">${"★".repeat(e)}<span class="off">${"☆".repeat(4-e)}</span></span>`}   // BD2（相談76 の1）：灯っていない★は「☆」（ふちだけ。色は今のまま）
+// OS1（相談84 の2-4 の4）：星のおさらい（まちがえた問題・すぐおさらいも）の日が来た問題に、日本語の札「★が上がる」（★5 の問題は上の obTag の札）
+function osaUpTag(d,id){if(!st||!st.osa||st.done)return "";const q=obQ(d,id);return q&&q.s<5&&q.n<=obDay()?`<span class="osaup">★が上がる</span>`:""}
+function obTag(d,id){if(!st||(st.mode!=="OB"&&!st.osa)||st.done)return "";const q=obQ(d,id);if(!q||q.s<5)return "";return q.k?`<span class="obtag crack">ひび</span>`:q.n<=obDay()?`<span class="obtag">お手入れ</span>`:""}
+  return `<span class="st${bl?" blue":""}">${"★".repeat(e)}<span class="off">${"☆".repeat(4-e)}</span></span>${osaUpTag(d,id)}`}   // BD2（相談76 の1）：灯っていない★は「☆」（ふちだけ。色は今のまま）
 const lvNow=d=>levelOf(d.exp).lv;
 const maxHP=d=>HK.maxHP?HK.maxHP(d):lvHP(lvNow(d))+skHP(d);   // SK1：大仏の進化・後鳥羽上皇の挙兵・田沼意次（23_skill.js）
 let st=null,tick=null,adv=null;
@@ -6502,7 +6525,7 @@ function menu(){
   let tiles="";   // RV1-2（RV1 の6 の1）：章ごとのミックス・10問ショート・苦手だけ・忘れかけだけ・今日の実りは、今日の観測に1本化した
   if(opened(d,"f:sets")){const nm=[...new Set(SK4.map(k=>SC[k].name))],n=SK4.reduce((t,k)=>t+(chParts(CH,k)||[0]).length,0);
     const setAll=SK4.length>0&&SK4.every(k=>{const P=chParts(CH,k);return P?P.every((r,i)=>!!d.best[recKey(k+(i+1),CH)]):!!d.best[recKey(k,CH)]});   // FB1（相談80 の⑤）：今の章の全部のセット（パートも）が★満点
-    tiles+=`<button class="hmtile hmgo${setAll?" cleared":""}" id="toSets"><span class="tx"><b>セットで覚える</b><span>${nm.join("・")}　${n}セット</span></span></button>`}
+    tiles+=`<button class="hmtile hmgo${setAll?" cleared":""}" id="toSets"><span class="tx"><b>星のおさらい</b><span>好きな章を、何回でも練習</span></span></button>`}
 
   // 上級編：超上級（の入り口か鍵）が見える章は「上級編」の画面へ。そうでなければ、タイルを押すとそのまま始まる。まだの子は、うすい色のタイル（押すと条件の文）
   if(opened(d,advId(CH))&&advReady(CH)){const AC=chAdv(CH),sub=`${advSub()}<br>★3以上 ${AC.filter(a=>effM(d,a.id)>=3).length}/${AC.length}テーマ`,b=d.best[recKey("ADV",CH)];
@@ -6537,9 +6560,9 @@ function menu(){
   </div>`;
   mbtnBind();
   const by=id=>document.getElementById(id),on=(id,f)=>{const b=by(id);if(b)b.onclick=f};
-  by("today").onclick=()=>obDone(d)&&!obSize(d)&&!obNxCh(d)?honGate("OB",()=>{},1):obGo();   // OB1（D67 の2-1 の3）：ほかの章に新しい問題があるときは関ヶ原でなく箱（obGo）   // RV1-2：今日の観測（10 の obGo）。SE1（D65 の2-1）：観測を終えて出せる問題がないときは、3段階の確認から関ヶ原へ（条件がそろわなければ何も起きない）
+  by("today").onclick=()=>obDone(d)&&!obSize(d)&&!obNxCh(d)?honGate("OB",()=>{},1):dkPre(d)?obGo():null;   // OS1（相談83 の2-1）：観測を終えた日・出せる問題がない日は、押しても問題は始まらない（関ヶ原の3段階の確認〈SE1〉だけは、条件がそろった日に今までどおり出る）   // OB1（D67 の2-1 の3）：ほかの章に新しい問題があるときは関ヶ原でなく箱（obGo）   // RV1-2：今日の観測（10 の obGo）。SE1（D65 の2-1）：観測を終えて出せる問題がないときは、3段階の確認から関ヶ原へ（条件がそろわなければ何も起きない）
   on("dkMeguri",dkGo);   // HM1（相談81 の1-3）：星めぐりは書いてある行き先へ直行（24 の dkGo）
-  on("toLv",lvView);on("toMore",moreView);on("toCh",chView);on("toSets",setsView);on("toWeak",weakView);on("toAdv",advView);on("toBoss",bossView);
+  on("toLv",lvView);on("toMore",moreView);on("toCh",chView);on("toSets",()=>osaView());on("toWeak",weakView);on("toAdv",advView);on("toBoss",bossView);
   app.querySelectorAll(".hmtiles [data-boss]").forEach(x=>x.onclick=()=>bossIntro(x.dataset.boss));   // U36：ホームの挑戦状の枠（12 の bossIntro → 26 の kkChalIntro）
   on("toAdvLock",()=>popup(advLockHtml(load(),chCur())));
   hmTabs("home");   // 下のタブ（#toMap・#toSkill・#toZukan・#toShop。34_home.js）
@@ -6693,7 +6716,7 @@ const obMarks=d=>{const T=obT(d);return `<span class="obmk" title="今日の観�
 //   右の色：観測の前＝うすい色（pale）・観測を終えたあと＝濃い色（dark）・星めぐりを1つしたあと＝白地に色の縁（calm）・行き先がない＝ボタンの形にしない（div.dkmg.end）
 //   大きな字はかたまり（span.dkw）ごとに折り返す（半分の幅で1行6字×2行まで）。小さな字は1行
 function dkDayHtml(d){const dn=obDone(d),pre=dkPre(d),x=dkDest(d),lb=a=>a.lb.map(t=>`<span class="dkw">${t}</span>`).join(a.sp);
-  const L=`<button class="today dkd${pre?"":" done"}" id="today"><span class="dkh">日課（毎日まずここ）</span><span class="dkb"><b class="k">今日の観測</b><span class="dkck"><i class="${dn?"on":""}">${dn?"✓":""}</i></span></span><span class="s">${pre?"5分くらい":dn?"今日の日課は<br>できたよ！":"今日の分はおしまい"}</span></button>`;
+  const L=`<${pre?"button":"div"} class="today dkd${pre?"":" done dkflat"}" id="today"${pre?"":' aria-disabled="true"'}><span class="dkh">${pre?"日課（毎日まずここ）":"日課"}</span><span class="dkb"><b class="k">今日の観測</b><span class="dkck"><i class="${dn?"on":""}">${dn?"✓":""}</i></span></span><span class="s">${pre?"5分くらい":dn?"今日の日課は<br>できたよ！":"今日の分はおしまい"}</span></${pre?"button":"div"}>`;
   const R=!x?`<div class="dkmg end"><span class="dkh">星めぐり（何回でも挑戦）</span><b class="dkbig"><span class="dkw">今日は</span><span class="dkw">ここまで</span></b><span class="s">また明日ね</span></div>`
     :`<button class="dkmg ${pre?"pale":dkS3(d)?"calm":"dark"}" id="dkMeguri" data-n="${x.n}"><span class="dkh">星めぐり（何回でも挑戦）</span><b class="dkbig">${lb(x)}</b><span class="s">${pre&&x.n?"観測のあとがおすすめ":x.s}</span></button>`;
   return `<div class="dkday">${L}${R}</div>`}
@@ -7221,7 +7244,8 @@ function szWaitHtml(d,before){
 /* ===== プレイ ===== */
 // RV1-2：今日の観測を始める（ホームの枠・チュートリアル・結果画面から）。obMain＝観測を終えた日に数える回（星をタップして1問だけ解くときなどは数えない）
 let obMainNext=false;
-let obDkNext=false;   // HM1（相談81 の2-3）：星めぐりから始めた観測（24 の dkGo・obAsk の箱）。start が st.mg に写す
+let obDkNext=false;
+let osaNext=null;   // OS1（相談84 の2-4）：星のおさらい（セット・まちがえた問題・すぐおさらい）から始めた回（34 の osaGo など）。start が st.osa に写す   // HM1（相談81 の2-3）：星めぐりから始めた観測（24 の dkGo・obAsk の箱）。start が st.mg に写す
 function obGo(){const d=load(),nc=obNxCh(d);if(nc)return obAsk(d,nc);obGo1()}   // OB1（D67 の2-1 の2）：今の章を出し切って、ほかの章に新しい問題があるときは、始める前に箱で聞く
 function obGo1(){const d=load(),it=GEN.OB(d);if(!it||!it.length)return menu();obMainNext=true;start("OB",it)}
 // OB1（D67 の2-1 の2。文は claude/部品/届け/OB1/文の一覧_案.md の1＝副塾長 2026-12-01 確定）：小さな箱（29 の mpAsk と同じ形。ボタンは縦。外をタップで閉じる）。
@@ -7242,8 +7266,9 @@ function start(mode,items){
   items=twinSep(items);   // 双子の問題を続けて出さない（K2、05_quiz.js）
   const d=load(),lv=lvNow(d);theme(lv);
   items=tilePick(d,mode,items);   // 文字タイル（M1、18_tile.js）
-  const ob=mode==="OB",timed=!ob;   // RV1-2（D62 の1）：今日の観測は♥なし・品物なし・1問ごとの秒（全体の制限時間はない）
-  const limit=ob?0:jinLimit(mode)||items.reduce((t,it)=>t+secOf(d,it),0);   // 入試の陣（N2、22_jin.js）は1回5分
+  const osa=osaNext;osaNext=null;   // OS1：星のおさらい（♥なし・品物なし・スキルなし・1問ごとの秒）
+  const ob=mode==="OB",timed=!ob&&!osa;   // RV1-2（D62 の1）：今日の観測は♥なし・品物なし・1問ごとの秒（全体の制限時間はない）
+  const limit=ob||osa?0:jinLimit(mode)||items.reduce((t,it)=>t+secOf(d,it),0);   // 入試の陣（N2、22_jin.js）は1回5分
   const obMain=ob&&obMainNext;obMainNext=false;
   const obDk=ob&&obDkNext;obDkNext=false;
   const nnB=ob?obT(d).nn:null;   // RV1-3（D60 の4-1）：この観測の前の、今日の新しい問題の数（新しい問題が20問に届いた回のこよみの一言）
@@ -7252,13 +7277,15 @@ function start(mode,items){
       used1:{kikiwake:false,mochizuki:false,fukutsu:false,himiko:false},mochi:false,kiki:false,wrongBefore:d.wrong.slice(),qStart:0,
       before:{s3:s3Of(d),a3:a3Of(d),m:Object.fromEntries(ALLIDS.map(id=>[id,effM(d,id)]))},newCards:[],golds:[],eraRes:[]};
   if(obDk)st.mg=1;   // HM1
+  st.kuri={v:0,c:0,n:0,q:{}};   // OS1（相談84 の2-6）：この回のくり返しの対価（v 経験値の合計〈丸めない〉・c 和同開珎に数える正解・n くり返しの正解の数・q 問題ごとの回数）。回の終わりに 11 の kuriFinish で今日の観測の記録に入れる
+  if(osa){st.osa=1;st.osaAll=!!osa.all;st.osaW=osa.w||0;st.osaAgain=osa.again||null}   // osaAll＝セットの全部の問題に出会っている回（ベストと称号）・osaW＝まちがえた問題（1）・すぐおさらい（2）・osaAgain＝結果画面の［もう一度］
   wdStart();   // 使う品物（15_shop.js）
   show();
-  if(ob){   // 1問ごとの秒：時間切れで［つぎへ］と［答えを見る（★が下がる）］（obTimeUp）
+  if(ob||osa){   // 1問ごとの秒：時間切れで［つぎへ］と［答えを見る（★が下がる）］（obTimeUp）
     let last=performance.now();
     tick=setInterval(()=>{
       const now=performance.now(),dt=(now-last)/1000;last=now;
-      if(!st||!st.ob||!st.running||(HK.freeze&&HK.freeze()))return;
+      if(!st||!(st.ob||st.osa)||!st.running||(HK.freeze&&HK.freeze()))return;
       st.qLeft-=dt;st.used+=dt;drawTimer();
       if(st.qLeft<=0)obTimeUp();
     },200);
@@ -7275,7 +7302,7 @@ function start(mode,items){
 }
 function drawTimer(){
   const t=document.getElementById("tbar");if(!t)return;
-  const L=st.ob?st.qLeft:st.left,M=st.ob?st.qLim:st.limit,r=Math.max(0,M?L/M:0);   // RV1-2：今日の観測は1問ごとの秒
+  const q1=st.ob||st.osa,L=q1?st.qLeft:st.left,M=q1?st.qLim:st.limit,r=Math.max(0,M?L/M:0);   // RV1-2：今日の観測は1問ごとの秒
   t.querySelector("i").style.width=r*100+"%";
   t.className="tbar"+(r<.15?" danger":r<.35?" warn":"");
   document.getElementById("tsec").textContent=fmtT(L);
@@ -7284,7 +7311,8 @@ const hearts=()=>Array.from({length:st.hpMax},(_,i)=>i<st.hp?"♥":`<span class=
 const comboMul0=c=>st.mochi?CFG.m2:c>=CFG.c2?CFG.m2:c>=CFG.c1?CFG.m1:1;
 const comboMul=c=>{const m=comboMul0(c);return c>=CFG.c2&&typeof lkCb==="function"&&lkCb()?Math.max(m,CFG.sk.lk.cb):m};   // LK1（D77 の2-3）：〈天下統一への道〉は10コンボから ×2.5（望月の栄華の発動中も）
 // CB1（相談74 の2-1）：「○コンボ」・5から「○コンボ　経験値×1.5」・10から（望月の栄華の発動中も）「○コンボ　経験値×2」。「経験値×…」は小さな字（base.css の .combo .cbx）。HTML なので #combo には innerHTML で入れる
-const comboTxt=()=>{if(st.combo<2)return "";const m=comboMul(st.combo);return `${st.combo}コンボ${m>1?`<span class="cbx">　経験値×${m}</span>`:""}`};
+const comboTxt=()=>{if(st.combo<2)return "";if(st.osa)return st.combo+"コンボ";   // OS1：おさらいは「○コンボ」だけ（くり返しの対価にはコンボの倍をかけないため）
+const m=comboMul(st.combo);return `${st.combo}コンボ${m>1?`<span class="cbx">　経験値×${m}</span>`:""}`};
 
 function show(){
   const d=load(),it=st.set[st.idx];
@@ -7295,6 +7323,7 @@ function show(){
   if(eqd(d,"kikiwake")&&canKiki)sb.push(`<button class="sbtn" id="skKiki" ${st.used1.kikiwake||!canKiki?"disabled":""}>聞き分け（1つ消す）</button>`);   // UI5（D83 の T6）：文字タイル・数字（暦の巻物 120 など）・○×・並べかえでは出さない
   if(owns(d,"mochizuki"))sb.push(`<button class="sbtn" id="skMochi" ${st.used1.mochizuki?"disabled":""}>${st.mochi?"★望月の栄華 発動中":"★望月の栄華（コンボ最大）"}</button>`);
   sb.push(...skBtns(d,it));   // SK1：源義経の八艘飛び（とばす）・化けた田沼意次の名前
+  if(st.osa)sb.length=0;   // OS1（2-4 の8）：おさらいではスキルのボタンを出さない
   let head,body;
   if(it.k==="s1"&&it.tile){[head,body]=tileHtml(it,d)}   // 文字タイル（M1、18_tile.js）
   else if(it.k==="s1"){
@@ -7309,14 +7338,15 @@ function show(){
     else body=`<div class="choices">${it.o.map((o,i)=>`<button class="ch txt" data-i="${i}"><b>${KANA[i]}</b><span>${o.t}</span></button>`).join("")}</div>${it.ty!==3?`<div class="decide"><button class="btn" id="decide" disabled>決定（2つ選ぶ）</button></div>`:""}`;
   }
   app.innerHTML=`<div class="bar"><span>${st.idx+1} / ${st.set.length}</span><div class="prog"><i style="width:${st.idx/st.set.length*100}%"></i></div><button class="quit" id="quit">やめる</button></div>
-  ${typeof lkBandHtml==="function"?lkBandHtml():""}
-  <div class="hud">${st.timed?`<span class="hp">${hearts()}</span>`:st.ob?`<span></span>`:`<span style="font-size:12px;color:var(--sub)">今日の観測（HPなし）</span>`}<span class="combo ${st.combo>=5?"big":""}" id="combo">${comboTxt()}</span></div>
-  ${st.timed||st.ob?`<div class="timer"><div class="tbar" id="tbar"><i></i></div><span class="tsec" id="tsec"></span></div>`:""}
+  ${!st.osa&&typeof lkBandHtml==="function"?lkBandHtml():""}
+  <div class="hud">${st.timed?`<span class="hp">${hearts()}</span>`:st.ob||st.osa?`<span></span>`:`<span style="font-size:12px;color:var(--sub)">今日の観測（HPなし）</span>`}<span class="combo ${st.combo>=5?"big":""}" id="combo">${comboTxt()}</span></div>
+  ${st.timed||st.ob||st.osa?`<div class="timer"><div class="tbar" id="tbar"><i></i></div><span class="tsec" id="tsec"></span></div>`:""}
   <div class="card">${head}${body}
   ${sb.length?`<div class="skillbar">${sb.join("")}</div>`:""}
   <div id="fb"></div></div>`;
-  if(st.ob){st.qLim=st.qLeft=secOf(d,it,false,1);if(it.skd&&it.skdT==null)it.skdT=1}   // RV1-2：1問ごとの秒（源義経でとばした問題は、最後に出るとき秒を最初から＝D62 の9-2）
-  if(st.timed||st.ob)drawTimer();
+  if(st.ob){st.qLim=st.qLeft=secOf(d,it,false,1);if(it.skd&&it.skdT==null)it.skdT=1}
+  else if(st.osa)st.qLim=st.qLeft=osaSec(d,it);   // OS1（2-4 の7）：今日の観測と同じ秒（12秒・★で縮む秒・読む時間の段。スキルの秒は入れない）   // RV1-2：1問ごとの秒（源義経でとばした問題は、最後に出るとき秒を最初から＝D62 の9-2）
+  if(st.timed||st.ob||st.osa)drawTimer();
   stTap();   // 問題の★をタップで「★のしくみ」（U3）
   st.running=true;st.qStart=performance.now();
   document.getElementById("quit").onclick=()=>{
@@ -7367,32 +7397,34 @@ function settle(d,it,ok,ids,dt,opt={}){
   const effs=ids.map(id=>effM(d,id,now)),eff=Math.round(effs.reduce((a,b)=>a+b,0)/effs.length);
   const reviewed=ids.some(id=>st.wrongBefore.includes(id)||d.wrong.includes(id));
   // RV1-2（D61 の2）：答える前のようす。nw＝初めて出た・due＝★を上げる日が来た・rec＝取り戻し（いちばん上の★より下から）・no＝日が来ていない
-  const td=obDay(now),qs=ids.map(id=>obQ(d,id)),kNw=qs.every(q=>!q),kDue=qs.some(q=>q&&q.n<=td),kRec=kDue&&qs.every(q=>!q||q.n>td||q.s<(q.h||0));
+  const td=obDay(now),qs=ids.map(id=>obQ(d,id)),kNw=qs.every(q=>!q),kDue=qs.some(q=>q&&q.n<=td),kRec=kDue&&qs.every(q=>!q||q.n>td||q.s<(q.h||0)||q.k);   // OS1（2-8）：ひびの金を直す正解も取り戻し
+  const osa=!!(st&&st.osa),kuriOn=!!st&&!st.boss&&(osa||["ADV","TSU","JIN"].includes(st.mode));   // OS1：くり返しの対価のモード（おさらい・星めぐりの行き先の上級編・通史・入試の陣。ホームのタイルからも）
+  if(osa&&kDue&&!st.kiki)st.osaDue=(st.osaDue||0)+1;   // OS1（2-4 の4）：日が来た問題を解いた回（観測が0問になったら観測を終えた日に）
   const wdB=wdBefore(d,ids,now);   // 和同開珎（15_shop.js）
   const pv={};ids.forEach(id=>pv[id]=[d.m[id]?{...d.m[id]}:null,effM(d,id,now)]);let sc=[];   // ★の変化（U3、17_hint.js の stInfo）
   if(ok){
     st.combo++;st.maxCombo=Math.max(st.maxCombo,st.combo);
-    skHit(d,it,notes);   // SK1：源頼朝の御恩・足利尊氏の再起・源義経の八艘飛び
+    if(!osa)skHit(d,it,notes);   // SK1：源頼朝の御恩・足利尊氏の再起・源義経の八艘飛び
     const isS1=it.k==="s1",om=isS1?CFG.optMul[it.tile?CFG.tile.opt:optOf(it.q,st.n)]:1,E=CFG.ob.exp;
     // RV1-2（D61 の2）：初めての問題は今までどおり（mexp・aexp の0）・日が来た問題は5／12・取り戻しは2／5・日が来ていない問題は0・解き直しの＋はなくした
     const base=st.kiki?0:kNw?(isS1?CFG.mexp[0]*om:CFG.aexp[0]):kDue?(kRec?(isS1?E.rs*om:E.ra):(isS1?E.s*om:E.a)):0;
-    if(!st.kiki&&!kNw&&!kDue)st.nodue++;
+    if(!st.kiki&&!kNw&&!kDue){if(kuriOn)kuriAdd(d,ids,isS1?CFG.kuri.s*om:CFG.kuri.a,now);else st.nodue++}   // OS1（2-5・2-6）：日が来ていない問題の正解はくり返しの対価（回の終わりに入れる）
     if(kRec&&!st.kiki)st.exp.rec=(st.exp.rec||0)+Math.round(base);
     const rev=0;
-    const pct=expPct(d,it,reviewed);
+    const pct=osa?0:expPct(d,it,reviewed);   // OS1：おさらいはスキルの％なし
     let v=(base+rev)*(1+pct);
-    if(pasJihiOn(d,it,reviewed)&&base>0)notes.push("行基の『菩薩の慈悲』 発動！");   // SK1-5
+    if(!osa&&pasJihiOn(d,it,reviewed)&&base>0)notes.push("行基の『菩薩の慈悲』 発動！");   // SK1-5
     // RV1-2（D62 の6）：聖徳太子の聞き分けを使った問題は、正解しても★・経験値・ごほうびは増えない
-    const cm=comboMul(st.combo);const before=v;v*=cm;
+    const cm=osa?comboMul0(st.combo):comboMul(st.combo);const before=v;v*=cm;   // OS1：おさらいの日が来た問題は観測と同じコンボの倍（連携の倍なし）
     if(dt>=1.2)d.calm=Math.min(100,d.calm+1);
     const critRate=(d.calm>=CFG.critCalm?(d.calm-50)/CFG.critDiv:0)+maskCrit(d)+skCrit(d);   // SK1：大塩平八郎の決起
     const fc=HK.crit?HK.crit():null;
-    if(v>0&&(fc===null?Math.random()<critRate:fc)){crit=true;v*=2}
+    if(!osa&&v>0&&(fc===null?Math.random()<critRate:fc)){crit=true;v*=2}   // OS1：おさらいはクリティカルなし
     if(!st.kiki)maskKokufuku(d,ids,st.wrongBefore,now);
     let lkUp=false,lkT="";
     ids.forEach(id=>{const r=mUp(d,id,now,st.kiki);if(r.up&&r.first)lkUp=true;if(r.gold){goldNew=true;st.golds.push(id)}if(r.gfirst)gFirst=true;if(r.hint4)hint4=true;if(r.up&&r.first&&!r.nw)st.fUps.push(id)});   // fUps：その★に初めて届いた問題（お金のスキル。D62 の4）
     sc=ids.map(id=>stInfo(d,id,pv[id][0],pv[id][1],true,st.kiki,now));
-    if(typeof lkSettle==="function"){const X=lkSettle(d,{base:base+rev,before,cm,cm0:comboMul0(st.combo),crit,pct,reviewed,up:lkUp});if(X){v=X.v;lkT=X.t}}   // LK1（D77 の2-3）：連携の専用の倍（上限 CFG.sk.lk.cap）
+    if(!osa&&typeof lkSettle==="function"){const X=lkSettle(d,{base:base+rev,before,cm,cm0:comboMul0(st.combo),crit,pct,reviewed,up:lkUp});if(X){v=X.v;lkT=X.t}}   // LK1（D77 の2-3）：連携の専用の倍（上限 CFG.sk.lk.cap）
     res0lk=lkT;
     let gb=gFirst?CFG.goldBonus:0;   // D61 の2-6：金の＋10 は、その問題で初めて金になったときだけ
     gain=Math.round(v)+gb;
@@ -7407,9 +7439,10 @@ function settle(d,it,ok,ids,dt,opt={}){
       if(st.mode==="R"||effM(d,id,now)>=1)d.wrong=d.wrong.filter(x=>x!==id)});
   }else{
     if(dt<1.0)d.calm=Math.max(0,d.calm-5);else d.calm=Math.max(0,d.calm-1);
-    skMiss(d,it,opt,notes);   // SK1：コンボ（鑑真の不屈・紫式部の長編・後醍醐天皇の新政・清少納言・卑弥呼）とHP（卑弥呼・品物の身代わり・驕り・田沼意次・立て直し）。Ⅰの段だけなら v22 までと同じ（23_skill.js）
-    (opt.downIds||ids).forEach(id=>{mDown(d,id,now);if(!d.wrong.includes(id))d.wrong.push(id)});
-    sc=(opt.downIds||ids).map(id=>stInfo(d,id,pv[id][0],pv[id][1],false,false,now));
+    if(!osa)skMiss(d,it,opt,notes);   // SK1：コンボ（鑑真の不屈・紫式部の長編・後醍醐天皇の新政・清少納言・卑弥呼）とHP（卑弥呼・品物の身代わり・驕り・田沼意次・立て直し）。Ⅰの段だけなら v22 までと同じ（23_skill.js）
+    const osaNd=osa&&!kDue;   // OS1（2-4 の5）：おさらいの日が来ていない問題は、まちがえても★と次に出る日を変えない（まちがえた問題の枠には入れる）
+    (opt.downIds||ids).forEach(id=>{if(!osaNd)mDown(d,id,now);if(!d.wrong.includes(id)){d.wrong.push(id);(st.wAdd=st.wAdd||[]).push(id)}osaWq(d,id,now)});   // OS1：wAdd＝この回で枠に入った問題（連打で打ち切られた回はもどす）・osaWq＝今日まちがえた順
+    sc=osaNd?[]:(opt.downIds||ids).map(id=>stInfo(d,id,pv[id][0],pv[id][1],false,false,now));
     d.maxWrong=Math.max(d.maxWrong,d.wrong.length);
   }
   renSettle(ok,dt);   // F2：連打の判定（速すぎるまちがいが続いたら HP 0。13_honnoji.js）
@@ -7454,8 +7487,8 @@ function judgeS1(q,b){
   const y=YOMI[q.a];
   let fb="";
   if(!ok){fb=`<div class="ansline">答え：<b>${q.a}</b>${y?`<span class="yomi">${y}</span>`:""}</div>`;
-    if(eqd(d,"sei")&&q.k.length)fb+=`<div class="sk">清少納言の『枕草子の観察眼』：まちがえやすい組　${q.a}⇔${q.k.join("・")}</div>`}
-  if(ok)fb+=skSeiOk(d,q);   // SK1：清少納言の観察眼Ⅱ
+    if(!st.osa&&eqd(d,"sei")&&q.k.length)fb+=`<div class="sk">清少納言の『枕草子の観察眼』：まちがえやすい組　${q.a}⇔${q.k.join("・")}</div>`}
+  if(ok&&!st.osa)fb+=skSeiOk(d,q);   // SK1：清少納言の観察眼Ⅱ（OS1：おさらいはスキルなし）
   if(q.note)fb+=`<div class="note">${q.note}</div>`;
   afterAnswer({k:"s1",q},ok,res,fb,true);   // U7（v30）：テンポアップは最初から（道筋の f:tempo はやめた）
 }
@@ -7500,6 +7533,7 @@ function judgeAdv(it){
    ［つぎへ］：答えを見せない・★は変えない・その日はもう出さない（新しい問題は新しいまま。1日20問の数には入れる）・コンボは切れる。
    ［答えを見る］：まちがえたのと同じ（★が1つ下がる・金はひび・まちがえた記録・田沼意次は取られる）。コンボは切れ、スキルでも守れない。どちらも「答えた問題」には数えない */
 function obTimeUp(){
+  if(st&&st.osa&&st.running)return osaTimeUp();   // OS1（2-4 の7）：おさらいの時間切れは答えを見せて［つぎへ］（★は変えない。34 の osaTimeUp）
   if(!st||!st.ob||!st.running)return;st.running=false;st.qLeft=0;drawTimer();
   const it=st.set[st.idx],cur=st,last=st.idx===st.set.length-1;
   app.querySelectorAll(".ch,.sbtn,.tlk,.tlp button").forEach(x=>x.disabled=true);
@@ -7571,31 +7605,33 @@ function finish(why){
   if(renBefore(why,()=>finish(why)))return;   // F2：連打のゲームオーバーは、結果画面の前に光秀の句（その日の3回目は本能寺の変。13_honnoji.js）
   clearInterval(tick);clearTimeout(adv);st.running=false;st.done=true;
   const d=load();
+  if(why==="over"&&st.ren&&st.wAdd){d.wrong=d.wrong.filter(x=>!st.wAdd.includes(x));const T=obT(d);if(T.wq)T.wq=T.wq.filter(x=>!st.wAdd.includes(x))}   // OS1（2-4 の10）：連打で打ち切られた回のまちがいは、まちがえた問題に入れない
   const answered=st.results,n=st.set.length,c=answered.filter(r=>r.ok).length;
   const missed=st.set.slice(answered.length);
   obSlowUp(d);   // 相談82（U64。2-2）：読む時間の段（今日の観測の回だけ。終わり方は問わない）
-  const OB=obFinish(d,why,n);   // RV1-2：今日の観測を終えた日（D62 の1-3）。経験値＋25・銭＋10（D61 の2-7・3-4）。スキル・運（skFinish）より前に決める
+  const OB=st.osa?osaObDone(d,why):obFinish(d,why,n);   // OS1（2-4 の4）：おさらいで日が来た問題を解いて、今日の観測に出せる問題が0問になったら、観測を終えた日に（34 の osaObDone）   // RV1-2：今日の観測を終えた日（D62 の1-3）。経験値＋25・銭＋10（D61 の2-7・3-4）。スキル・運（skFinish）より前に決める
   if(why==="time"){missed.forEach(it=>{const id=it.k==="s1"?it.q.id:it.id;if(id!=="T5"&&!SUPBY[id]&&!d.wrong.includes(id))d.wrong.push(id)});supMissed(d,missed)}   // 超上級の文は今日の復習に入れない（S1）
   d.maxWrong=Math.max(d.maxWrong,d.wrong.length);
   const before=lvNow(d);
   let gain=st.gain||0,bonus=0;
   const lost=why==="over"||why==="quit";
   if(lost)gain=0;
+  const KR=kuriFinish(d,lost);   // OS1（2-6）：くり返しの対価（経験値・和同開珎。上限は1日1つ。34 の kuriFinish）
   const perfect=why==="end"&&c===n;
   const HON=honResult(d,why,c,n);   // 本能寺：満点のボーナス・失敗のペナルティ／ふつうのセット：今日遊んだ記録
   const JIN=jinResult(d,why,c,n);   // 入試の陣（N2、22_jin.js）：満点のボーナス（1日1回）・ベストタイム・称号・初めての満点の演出。ほかのモードは何もしない
   let newTitle=null,newBest=false;
   const rk=recKey(st.mode,st.ch),tOf=titleOf(st.mode,st.ch);   // K2：章ごとの称号と記録のキー（第1章は v15 までと同じ）
-  if(perfect&&st.timed&&tOf){
+  if(perfect&&(st.timed||st.osaAll)&&tOf){   // OS1（2-4 の9）：おさらいは全部の問題に出会ったセットの、全部を解いた回だけ
     const today=new Date(Date.now()).toDateString();
-    if(d.clearDay[rk]!==today){if(obBn(d))bonus=st.mode==="ADV"||st.mode==="SUP"?CFG.clearAdv:Math.round(n*CFG.clearS1);d.clearDay[rk]=today}   // RV1-2（D61 の2-8）：寄り道の満点のボーナスは全部合わせて1日1つ
+    if(!st.osa&&d.clearDay[rk]!==today){if(obBn(d))bonus=st.mode==="ADV"||st.mode==="SUP"?CFG.clearAdv:Math.round(n*CFG.clearS1);d.clearDay[rk]=today}   // RV1-2（D61 の2-8）：寄り道の満点のボーナスは全部合わせて1日1つ
     const prev=d.best[rk];
     if(!prev||st.used<prev){d.best[rk]=Math.round(st.used);newBest=!!prev}
     const t=partTitleOk(d,st.mode,st.ch)?tOf:null;   // パート（E1-3）：全部のパートで満点を取ったら、セットの称号
     if(t&&!d.titles.includes(t)){d.titles.push(t);newTitle=t}
   }
-  d.exp+=gain+bonus+HON.exp+JIN.exp+OB.exp;
-  if(why!=="quit"){d.plays++;if(st.mode==="ADV")d.advPlays++;obT(d).pl++;if(typeof nxDone==="function")nxDone(d)}   // RV1-2：今日のプレイ数（D60 の K5）。RV1-3：行き先ごとの最後にした日・その日の寄り道（24 の nxDone）
+  d.exp+=gain+bonus+HON.exp+JIN.exp+OB.exp+KR.exp;
+  if(why!=="quit"){d.plays++;if(st.mode==="ADV")d.advPlays++;obT(d).pl++;if(!st.osa&&typeof nxDone==="function")nxDone(d)}   // OS1：おさらいは星めぐりの③に数えない   // RV1-2：今日のプレイ数（D60 の K5）。RV1-3：行き先ごとの最後にした日・その日の寄り道（24 の nxDone）
   const mkHtml=maskAfterPlay(d,st.mode,why,before);   // マスクデータ：節度・診断・ヒント
   const prevLast=d.last[rk];if(why==="end")d.last[rk]=[c,n];
   // スタースキル「藤原道長の望月」の隠しミッションは、CH4（案A）から 23_skill.js の skFinish（1つの章の問題がすべて★3以上の日に、今日の復習を0にする）
@@ -7617,17 +7653,18 @@ function finish(why){
     c/n>=.8?(st.mode==="SUP"?"あと少し！ "+SUP_MSG:st.mode==="ADV"?"あと少し！ まちがえた文の（　）を読んで、プリントで確かめよう。":st.set.every(it=>it.k==="s1"&&Q.includes(it.q))?"あと少し！ まちがえた問題は、明日また出てくるよ。":"あと少し！ まとめを読み直してから、もう一度ちょうせんしよう。"):st.mode==="SUP"?SUP_MSG:st.mode==="ADV"?"まちがえた文の（　）を読んで、プリントで確かめよう。":"まとめを読み直してから、もう一度ちょうせんしよう。";
   const wl=answered.filter(r=>!r.ok);
   const E=st.exp;
-  const rows=lost?"":[["基本",E.base],["取りもどし",E.rec||0],...bossExpRow(),["金の星",E.gold],["コンボ",E.combo],["クリティカル",E.crit],["スキル",E.skill],["満点",bonus],[HON.row,HON.exp],[JIN.row,JIN.exp],["今日の観測",OB.exp]].filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]>0?"+":""}${r[1]}</td></tr>`).join("")+(st.nodue?`<tr><td>日が来ていない問題</td><td>0</td></tr>`:"");   // RV1-2（D61 の6-4）
+  const rows=lost?"":[["基本",E.base],["取りもどし",E.rec||0],...bossExpRow(),["金の星",E.gold],["コンボ",E.combo],["クリティカル",E.crit],["スキル",E.skill],["満点",bonus],[HON.row,HON.exp],[JIN.row,JIN.exp],["くり返し",KR.exp],["今日の観測",OB.exp]].filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]>0?"+":""}${r[1]}</td></tr>`).join("")+(KR.n&&!KR.exp?`<tr><td>くり返し</td><td>0</td></tr>`:"")+(st.nodue?`<tr><td>日が来ていない問題</td><td>0</td></tr>`:"");   // OS1（2-6）：くり返しの行   // RV1-2（D61 の6-4）
   const cmp=opened(d,"f:compare")&&prevLast&&why==="end"?`<div class="cmp">前回 ${prevLast[0]}/${prevLast[1]}問 → 今回 <b>${c}/${n}問</b>${c>prevLast[0]?"　⤴ アップ！":""}</div>`:"";
   const eraT=opened(d,"f:erastat")?`<b style="font-size:13px">時代別の正答率（基本の問題・最近30問ずつ）</b><table class="erat">${ERAS.filter(e=>d.era[e]).map(e=>{const s=d.era[e],r=[...s].filter(x=>x==="1").length/s.length;return `<tr><td>${e}</td><td><div class="b"><i style="width:${r*100}%"></i></div></td><td>${Math.round(r*100)}％</td></tr>`}).join("")}</table>`:"";
   const wtxt=r=>r.it.k==="z"?supWtxt(r):r.it.k==="s1"?`${r.it.q.q}<br>→ <span class="a">${r.it.q.a}</span>${YOMI[r.it.q.a]?`<span class="y">${YOMI[r.it.q.a]}</span>`:""}<span class="yours">あなたの答え：${esc(r.v)}</span>`
     :`${tsuWrong(r)||`<span class="a">上級編（${ANAME[r.it.ty]}）</span>　${r.it.ty===5?"出来事の並べかえ":r.it.a.ttl}`}<span class="yours">あなたの答え：${esc(r.v)}</span>`;
-  const NX=st.mode==="OB"?obNext(d):null;   // RV1-3（D60 の3）：今日の観測の結果画面の次の一手
+  const NX=st.mode==="OB"?obNext(d):null;
+  const SG=osaSuguIds(d,why);   // OS1（2-4 の10）：結果画面の「まちがえた○問をすぐおさらい」（34 の osaSuguIds。出さない回は null）   // RV1-3（D60 の3）：今日の観測の結果画面の次の一手
   if(typeof tuResult==="function")tuResult(d,why);   // TU1（D34）：チュートリアルの子が最後まで終えた最初の結果画面は、⑤〜⑦だけ（こよみ・しるべのほかのせりふを止める。31_tutorial.js）
   if(typeof koCelPick==="function")koCelPick(d,why,{newTitle,szFx,JIN});   // U47（相談54）：お祝い・応援の一言を決める（24_koyomi.js。言うと決めたら st.koSaid。出す所は下の koCelHtml）
   const gday=koDayHtml(d,why)||guideDayHtml(d,why);   // 初日の一言（16_guide.js）
   app.innerHTML=`<div class="card"><div class="score"><div class="pt">${c}<small> / ${n}問</small></div>
-  <div class="msg">${msg}</div>${st.timed&&why!=="over"?`<div class="time">タイム ${fmtT(st.used)}（制限 ${fmtT(st.limit)}）${newBest?"　🎉 ベスト更新！":""}</div>`:""}
+  <div class="msg">${msg}</div>${st.osa&&st.osaAll&&why==="end"?`<div class="time">タイム ${fmtT(st.used)}${newBest?"　🎉 ベスト更新！":""}</div>`:""}${st.timed&&why!=="over"?`<div class="time">タイム ${fmtT(st.used)}（制限 ${fmtT(st.limit)}）${newBest?"　🎉 ベスト更新！":""}</div>`:""}
   ${st.maxCombo>=3?`<div class="time">最大 ${st.maxCombo} コンボ</div>`:""}</div>
   ${cmp}
   ${stSumHtml(d)}
@@ -7651,21 +7688,23 @@ function finish(why){
   ${typeof mgResultHtml==="function"?mgResultHtml(d):""}
   ${wdResultHtml(d)}
   ${st.newCards.length?`<div class="get"><div class="k">図鑑に追加！</div><div class="v" style="font-size:16px">${st.newCards.join("・")}</div></div>`:""}
-  ${lost?"":`<table class="exptbl">${rows}<tr class="sum"><td>獲得</td><td>経験値 +${gain+bonus+HON.exp+JIN.exp+OB.exp}</td></tr></table>`}
+  ${lost?"":`<table class="exptbl">${rows}<tr class="sum"><td>獲得</td><td>経験値 +${gain+bonus+HON.exp+JIN.exp+OB.exp+KR.exp}</td></tr></table>`}
+  ${st.osa&&!lost?`<p class="hint osanote">${KR.full?OSA_TXT.full():OSA_TXT.res}</p>`:""}
   ${eraT}
   ${!gday&&!lost&&st.mode!=="ADV"&&mastered<.8&&st.set.filter(it=>it.k==="s1"&&effM(d,it.q.id)===2).length/n>=.5?`<p class="hint">今日はここまででじゅうぶん！ 日をあけてもう一度正解すると、★が上がって図鑑のカードが手に入ります。</p>`:""}
-  ${!lost&&st.mode!=="R"&&st.mode!=="OB"&&st.mode!=="HON"&&st.mode!=="JIN"&&!st.boss&&mastered>=.8?`<p class="hint">このセットはほとんど覚えたので、もらえる経験値が少なくなっています。数日あけて復習するか、次のStepに進もう。</p>`:""}
+  ${!lost&&st.mode!=="R"&&st.mode!=="OB"&&st.mode!=="HON"&&st.mode!=="JIN"&&!st.boss&&!st.osa&&mastered>=.8?`<p class="hint">このセットはほとんど覚えたので、もらえる経験値が少なくなっています。数日あけて復習するか、次のStepに進もう。</p>`:""}
   ${wl.length?`<b style="font-size:14px">まちがえた問題</b><ul class="wlist">${wl.map(r=>`<li>${wtxt(r)}</li>`).join("")}</ul>`:""}
   ${why==="time"&&missed.length?`<p style="font-size:13px;color:var(--ng);margin-top:6px">時間内に解けなかった問題：${missed.length}問（${st.mode==="SUP"?"次の超上級で先に出します":"★はそのまま"}）</p>`:""}
   ${typeof srNodueHtml==="function"?srNodueHtml(d):""}${typeof srTmr==="function"?srTmr(grTomorrowHtml(d),d):grTomorrowHtml(d)}
-  ${NX?`<div class="obbarsp"></div><div class="obbar" id="obBar">${NX.go?`<div class="obnxw"><span class="gp">👇 次はここ！</span><button class="btn obnx" id="obNx" disabled>${NX.lb}${NX.nw?`<em class="nxnew">はじめて</em>`:""}</button></div>`:""}<button class="btn ghost obhome" id="home" disabled>ホームへ</button></div>`
-    :`<div class="row">${st.mode!=="R"?`<button class="btn ghost" id="again">もう一度</button>`:""}<button class="btn ghost" id="home">ホームへ</button></div>`}</div>`;
+  ${NX?`<div class="obbarsp"></div><div class="obbar" id="obBar">${NX.go?`<div class="obnxw"><span class="gp">👇 次はここ！</span><button class="btn obnx" id="obNx" disabled>${NX.lb}${NX.nw?`<em class="nxnew">はじめて</em>`:""}</button></div>`:""}<button class="btn ghost obhome" id="home" disabled>ホームへ</button>${SG?`<button class="btn ghost osasugu" id="osaSugu">${OSA_TXT.sugu(SG.length)}</button>`:""}</div>`
+    :`<div class="row">${st.mode!=="R"?`<button class="btn ghost" id="again">もう一度</button>`:""}<button class="btn ghost" id="home">ホームへ</button></div>${SG?`<div class="row osasgrow"><button class="btn ghost osasugu" id="osaSugu">${OSA_TXT.sugu(SG.length)}</button></div>`:""}`}</div>`;
+  {const sb=document.getElementById("osaSugu");if(sb)sb.onclick=()=>osaSuguGo(SG);const sp=app.querySelector(".obbarsp"),bar=app.querySelector(".obbar");if(sp&&SG&&bar){sp.classList.add("sgsp");sp.style.height=Math.max(170,bar.offsetHeight+8)+"px"}}   // OS1（2-4 の10）：すぐおさらい
   // RV1-4：「このセットはほとんど覚えたので…」は今日の観測（"OB"。もとの今日の復習 "R"）では出さない（観測は日が来た問題と新しい問題だけなので、経験値は減らない）
   // RV1-3（D60 の4-1）：今日の観測の結果画面は、大きい［次の一手］と小さい［ホームへ］だけ（［もう一度］はなくした）。ボタンの行は画面の下に固定。出てから CFG.ob.lock ミリ秒は押せない
   if(NX){const nb=document.getElementById("obNx");if(nb)nb.onclick=()=>obGoTo(NX.go,NX);
     setTimeout(()=>app.querySelectorAll("#obBar .btn").forEach(b=>b.disabled=false),+CFG.ob.lock||0)}
   const ag=document.getElementById("again");
-  if(ag){const m=st.mode,sc=st.ch;if(!GEN[m])ag.remove();else ag.onclick=()=>honGate(m,()=>wdAsk(m,()=>chWith(sc,()=>start(m,GEN[m](load())))))}   // wdAsk：使う品物を聞く（v10）。RV1-3：ほかの章の上級編から来たときも、その章でもう一度（02 の chWith）
+  if(ag){const m=st.mode,sc=st.ch,oa=st.osaAgain;if(oa)ag.onclick=oa;else if(!GEN[m])ag.remove();else ag.onclick=()=>honGate(m,()=>wdAsk(m,()=>chWith(sc,()=>start(m,GEN[m](load())))))}   // wdAsk：使う品物を聞く（v10）。RV1-3：ほかの章の上級編から来たときも、その章でもう一度（02 の chWith）
   bossAgain();
   document.getElementById("home").onclick=menu;
   app.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>skyView(+b.dataset.sz));
@@ -9076,7 +9115,7 @@ function wdIcon(k){
 /* --- もらう（settle から） --- */
 // settle の最初に呼ぶ：答える前の★と、忘れかけかどうか
 // RV1-2：h＝これまでに届いたいちばん上の★（D61 の3-1）・due＝★を上げる日が来ていた（金のお手入れ）
-function wdBefore(d,ids,now){return ids.map(id=>{const q=obQ(d,id);return{id,e:effM(d,id,now),h:q?(q.h||0):0,f:isForget(d,id,now),due:!!q&&q.n<=obDay(now)}})}
+function wdBefore(d,ids,now){return ids.map(id=>{const q=obQ(d,id);return{id,e:effM(d,id,now),h:q?(q.h||0):0,f:isForget(d,id,now),due:!!q&&q.n<=obDay(now),k:!!(q&&q.k)}})}   // OS1（2-8）：k＝ひびの入った金
 // settle の save(d) の前に呼ぶ：正解で★が上がった・忘れかけを正解したら、和同開珎が落ちる
 function wdSettle(d,ok,b,notes){
   if(!ok||!st||st.kiki||(d.plays||0)<CFG.wd.from)return;   // RV1-2（D62 の6）：聖徳太子を使った問題はごほうびなし
@@ -9086,10 +9125,10 @@ function wdSettle(d,ok,b,notes){
   b.forEach(x=>{if(w.ids.includes(x.id))return;
     const e=effM(d,x.id,now);let v=0,up=false;
     if(e>x.h){v+=e===5?CFG.wd.gold:CFG.wd.up;nU++;up=true}   // RV1-2（D61 の3-1）：その★に初めて届いたときだけ（忘れかけの＋2 はなくした）
-    else if(x.due&&x.e===5&&e===5)v+=CFG.ob.coin.keep;   // D61 の3-3：金のお手入れ（1問1日1回）
+    else if(x.due&&x.e===5&&e===5&&!x.k)v+=CFG.ob.coin.keep;   // OS1（2-8）：ひびを直した正解は、お手入れの銭なし   // D61 の3-3：金のお手入れ（1問1日1回）
     if(v||x.f){g+=v;w.ids.push(x.id);lkEv.push({id:x.id,f:!!x.f,up,gf:up&&e===5})}});   // gf：初めて金になった（D63 の2：小村寿太郎が数える）
-  g=skCoin(d,g,nU,notes);   // SK1：田沼意次（23_skill.js）
-  g=lkCoin(d,g,lkEv,notes);   // SK1-5：小村寿太郎の関税自主権・運で銀や金の銭が落ちる（27_luck.js。田沼意次の3倍には入れない）
+  if(!st.osa)g=skCoin(d,g,nU,notes);   // OS1：おさらいはスキルの銭なし   // SK1：田沼意次（23_skill.js）
+  if(!st.osa)g=lkCoin(d,g,lkEv,notes);   // SK1-5：小村寿太郎の関税自主権・運で銀や金の銭が落ちる（27_luck.js。田沼意次の3倍には入れない）
   if(st.tnDebt&&g){const x=Math.min(g,st.tnDebt);g-=x;st.tnDebt-=x}   // RV1-2（D62 の3-3）：田沼意次で足りなかった分は、このプレイでもらう銭から引く
   if(!g)return;
   w.got+=g;if(w.auto)w.n+=g;else w.drop+=g;
@@ -9323,7 +9362,7 @@ function shopView(back,tab,keep){
    :wdTab==="skill"?SKH
    :wdTab==="keep"?`${goal}${row("kitora")}<div class="trech wdbighd">高額の品物<small>一度手に入れれば、ずっと使える</small></div>${WDBIG_K.map(big).join("")}`
    :`${goal}<p class="wdhow1">プレイを始めるときに「使う品物」を聞かれます。名前をおすと、説明が開きます。</p>
-   <details class="wdhow"><summary>使い方</summary><div class="wdsteps">使い方：①ここで買う → ②セットや上級編、試験官などをおすと「使う品物」を聞かれる → ③選ぶと、そのプレイで効く（1回に${N}${tsuKo(N)}${N>1?"まで":""}）</div>
+   <details class="wdhow"><summary>使い方</summary><div class="wdsteps">使い方：①ここで買う → ②上級編や試験官などをおすと「使う品物」を聞かれる → ③選ぶと、そのプレイで効く（1回に${N}${tsuKo(N)}${N>1?"まで":""}）</div>
    <p class="lead">和同開珎は、★が初めて上がったときと、金の星のお手入れで正解したとき、今日の観測を終えた日に手に入ります。品物は1回のプレイに${N}${tsuKo(N)}まで使えます${N>1?"（同じ品物は1つまで）":""}（今日の観測・入試の陣・関ヶ原では使えません。試験官は1つまで）。${WDUP_K.some(t=>w.up[t])?"和同開珎が足りないときは、銀・金の銭を両替して買えます。":""}</p></details>
    ${WD_GRP.map(grp).join("")}`;
   app.innerHTML=`<div class="card wdshop"><div class="wdhead"><b class="wdttl">店</b><div class="wdsum">${WDUP_K.some(t=>w.up[t])?`合わせて 和同開珎 <b>${V}</b>枚ぶん<br>`:""}これまでに手に入れた和同開珎 ${w.got}枚</div></div>
@@ -9787,7 +9826,7 @@ function nwMenu(d){
   d.open.filter(id=>!d.nw.includes(id)).forEach(id=>{const ac=advCh1(id);
     if(ac&&ac!==chCur()){chs[ac]=1;return}
     (id.startsWith("sk:")?["#toSkill"]:ac?[id.startsWith("f:sup")?'.mbtn[data-k="SUP"]':'.mbtn[data-k="ADV"]']:NW_BTN[id]||[]).forEach(s=>(sel[s]=sel[s]||[]).push(id))});
-  Object.keys(chs).forEach(ch=>{const b=app.querySelector(`.chbtn[data-ch="${ch}"]`);if(b){b.classList.add("isnew");b.insertAdjacentHTML("beforeend",NW_DOT);const nb=b.querySelector(".tx>b");if(nb&&!nb.querySelector(".chnwl"))nb.insertAdjacentHTML("beforeend",`<em class="chnwl">新しく挑戦できる</em>`)}});   // UI6（D83 の P17）：赤い点の意味の札
+  Object.keys(chs).forEach(ch=>{const b=app.querySelector(`.chbtn[data-ch="${ch}"]`);if(b){b.classList.add("isnew");b.insertAdjacentHTML("beforeend",NW_DOT);const nb=b.querySelector(".tx>b");if(nb&&!nb.querySelector(".chnwl"))nb.insertAdjacentHTML("beforeend",`<em class="chnwl">上級編に挑戦できる</em>`)}});   // UI6（D83 の P17）：赤い点の意味の札。OS1（相談83 の2-3）：「新しく挑戦できる」→「上級編に挑戦できる」
   Object.entries(sel).forEach(([s,ids])=>{const b=app.querySelector(s);if(!b||b.disabled)return;
     b.classList.add("isnew");b.insertAdjacentHTML("beforeend",NW_DOT);
     if(s!=="#toSkill")b.addEventListener("click",()=>nwSee(ids),true)});
@@ -11284,7 +11323,7 @@ function skFinish(d,why,before){
     // 1. 進化（付けているスキル）
     const eb=skFind(d,"evoBoost"),ebN=[];   // SK1-3：田中角栄の列島改造
     const skHalf=why!=="over"&&(!st||st.results.filter(r=>!r.to&&!r.see).length*2>=st.set.length);   // RV1-2（D63 の3）：半分以上に答えて終えたプレイだけ数える。RD1（副塾長 2026-12-02「over は数えない」）：経験値0 で終わる回（"over"）は数えない
-    d.eq.filter(skEvo).forEach(k=>{if(!skHalf||(st&&st.ob&&skRest(d,k)))return;const e=skEv(d,k),s0=e.s;   // RV1-2（D62 の2-5）：おやすみのスキルは、今日の観測では進化の回数を進めない
+    d.eq.filter(skEvo).forEach(k=>{if(!skHalf||(st&&st.osa)||(st&&st.ob&&skRest(d,k)))return;const e=skEv(d,k),s0=e.s;   // RV1-2（D62 の2-5）：おやすみのスキルは、今日の観測では進化の回数を進めない
       if(e.s===1){if(e.dd!==today){e.dd=today;e.dc=0}if(e.dc<skPerDay(k)){e.dc++;e.n++;if(eb&&eb.k!==k){e.n+=eb.p.n;ebN.push(k)}}if(e.n>=skNeed2(k)){e.s=2;e.days=[]}}
       else if(e.s===2){if(!e.days.includes(today))e.days.push(today);if(e.days.length>=skNeed3(k)&&skQOk(d,k))e.s=3}
       if(e.s>s0){const nm=skName(d,k),mk=["","Ⅰ","Ⅱ","Ⅲ"][e.s];
@@ -11302,13 +11341,13 @@ function skFinish(d,why,before){
       html.push(`<div class="get skget"><div class="k">新しく手に入れた！</div><div class="v">スキル「${SK[k].name}」</div><div class="s">${skDs(d,k,1)}</div></div>`);
       fx.push({k:"skget",cls:"",t:"新しく手に入れた！",v:`スキル「${SK[k].name}」`,s:skDs(d,k,1)})}}));
     // 3. 徳川吉宗の上米：その日の最初のプレイで★が上がった問題があれば
-    const first=S.fd!==today;S.fd=today;
+    const osa=!!(st&&st.osa),first=!osa&&S.fd!==today;if(!osa)S.fd=today;   // OS1：おさらいは「その日の最初のプレイ」に数えない
     const ys=skFind(d,"dayCoin");
     if(ys&&first&&st&&(st.fUps||[]).length){   // RV1-2（D62 の4）：その★に初めて届いた問題const w=wdR(d);w.n+=ys.p.n;w.got+=ys.p.n;
       html.push(`<div class="skline">${SK[ys.k].name}：その日の最初のプレイで★が初めて上がったので、和同開珎＋${ys.p.n}</div>`)}
     // SK1-2：大久保利通の殖産興業（★が上がった問題が th 問以上なら）
     const oc=skFind(d,"upCoin");
-    if(oc&&st&&st.before){const nU=new Set(st.fUps||[]).size;   // RV1-2（D62 の4）
+    if(oc&&st&&st.before&&!st.osa){const nU=new Set(st.fUps||[]).size;   // RV1-2（D62 の4）
       if(nU>=oc.p.th){const w=wdR(d);w.n+=oc.p.n;w.got+=oc.p.n;html.push(`<div class="skline">${SK[oc.k].name}：★が初めて上がった問題が${nU}問あったので、和同開珎＋${oc.p.n}</div>`)}}
     // SK1-3：佐藤栄作の沖縄返還（品物を使ったプレイを、まちがい miss 問までで最後まで終えると、使って減った品物が1つもどる。1日 n 回）
     const ib=skFind(d,"itemBack");
@@ -11932,7 +11971,7 @@ function koFxWrap(f){
   }
   const r=ROAD.find(r=>!r.id.startsWith("sk:")&&r.nm===f.v);
   const L={"f:map":["surprise","日本地図が見られるようになったよ！ ★3にした問題が、夜空の星になって光るんだ。"],
-    "f:sets":["joy","セットを選んで挑戦できるようになったよ。苦手なセットを、集中して確かめよう。"],
+    "f:sets":["joy","星のおさらいができるようになったよ。出会った問題を、好きな章から何回でも練習しよう。"],   // OS1（2-7 の4）
 };   // RV1-3（RV1-T No 185・186）：10問ショート・苦手だけ・忘れかけだけはなくなった
   if(r&&L[r.id]){const d=load();koR(d).f[r.id.slice(2)]=Date.now();save(d);return box(L[r.id][0],L[r.id][1])}
   return f;
@@ -12295,6 +12334,7 @@ function dkGo(){const d=load(),x=dkDest(d);if(!x)return;const g=x.go;
   if(g==="OB1"){obDkNext=true;obGo1();obDkNext=false;return}   // 10 の start が st.mg に写す
   if(g==="NX")return obAsk(d,x.ch,1);
   if(g==="BOSS")return bossIntro(x.id);
+  if(g==="ADV")nwSee([advId(chCur())]);   // OS1（相談83 の2-2）：ホームのタイルから入ったときと同じに「見た」（17 の nwMenu の印）
   honGate(g,()=>wdAsk(g,()=>start(g,GEN[g](load()))))}   // 上級編・通史の並べかえ・入試の陣：ホームのタイル（06 の mbtnBind）と同じ始め方
 // 羅針盤の台詞（決定の1-6）：観測の前＝先頭に K1／観測を終えた日＝先頭に K2（行き先がない日は出さない）・次に K3
 function dkUse(d,first){if(dkPre(d))return first?["normal",DK_K1]:null;if(!obDone(d))return null;
@@ -14124,7 +14164,7 @@ const SHK={
    "地方をタップすると、『夜空を見る』と『この章に挑戦する』を選べるよ。",
    "海の上の小窓には、最近星が光った星座が映っているよ。小窓をタップしても、その夜空に行けるんだ。"],v:()=>{const c=chOf(chCur()).panel?chCur():chList().filter(x=>chOf(x).panel).pop()||chList()[0];return{ch:chNo(c),panel:chOf(c).panel}}},   // TK1：地図のパネルのない章（通史 H7 など）が今の章のとき
  shop:{w:"sr",f:"normal",L:["ここは店じゃ。和同開珎は、★が初めて上がったときと、金の星のお手入れで正解したとき、今日の観測を終えた日に落ちる。",
-   "品物は和同開珎で買う。買った品物は、セットや上級編、試験官などを始めるときに『使う品物』を聞かれ、そこで選ぶ。",
+   "品物は和同開珎で買う。買った品物は、上級編や試験官などを始めるときに『使う品物』を聞かれ、そこで選ぶ。",   // OS1（2-7 の7）：星のおさらいでは品物を使わない
    "品物を使えるのは、1回のプレイに{n}つじゃ。今日の観測・関ヶ原・入試の陣では使えぬ。試験官との勝負では1つまでじゃ。",
    "1つの品物は、{max}つまで持てる。",
    "わしをつつけば、銭の数や、次に手が届く品物を報告する。"],v:d=>({n:wdUseN(d),max:wdMax(d)})},
@@ -14489,16 +14529,78 @@ function chView(){
    ()=>app.querySelectorAll(".chbtn").forEach(b=>b.onclick=()=>chGo(b.dataset.ch)));
 }
 
-/* --- セットで覚える：今の章のセット（パートのある章はパートごと。data-k は A・C・B・D・A1…＝v39 までのボタンと同じ） --- */
+/* --- 星のおさらい（OS1。相談83→相談84 の 2-4＝claude/部品/届け/相談83/日課と星のおさらい_決定.md。もとの［セットで覚える］）---
+   章は画面の上で選ぶ（今の章＝観測の章 ch.cur は変えない。選んだ章はページを開いているあいだだけ osaCh に覚える）。章のボタンは出会った問題のある章だけ・1章だけのうちは出さない。
+   出会った問題＝今日の観測の記録 d.ob.q がある問題。セット（パートのある章はパートごと）は出会った問題だけを出す。出会った問題がないセットは、うすい色で押せない。
+   日が来た問題は今日の観測と同じ決まり（★・経験値〈コンボの倍〉・和同開珎・見聞）。日が来ていない問題は★と次に出る日を変えず、正解はくり返しの対価（10 の settle の kuriAdd → 11 の finish の kuriFinish）。
+   回（10 の st.osa）：♥なし・品物なし・スキルなし（ボタン・効き目・進化の数え）・クリティカルなし・1問ごとの秒（osaSec）。
+   ベストタイム・★満点の印・セットの称号は、そのセットの全部の問題に出会ってから、セットの全部を出した回（st.osaAll）の全問正解だけ（11 の finish）。
+   まちがえた問題の枠（osaWrong）：d.wrong の基本の問題。今日まちがえた問題（新しい順。obT の wq）を先に、残りは★の低い順・同じ★なら古い順。1回 CFG.kuri 外の20問まで。
+   画面は chWith で選んだ章を今の章として描く（40 のもう一歩・43 の暦の巻物 120 の枠も、選んだ章の下に出る）。 */
+const OSA_TXT={tile:"好きな章を、何回でも練習",pale:"今日の観測で出会うと練習できる",all:"全部の問題に出会うと、タイムと満点の印がつくよ",
+ res:"日をあけて解いた問題は★が上がるよ。同じ日のくり返しは★が変わらないよ。",full:()=>`くり返しの経験値は、今日の分（${CFG.kuri.cap}）がいっぱいになったよ。続きは［今日の観測］や星めぐりで！`,
+ met:(k,n)=>`出会った問題 ${k}／${n}問`,wh:"まちがえた問題",w0:"まちがえた問題はないよ",wall:n=>`全部の章 ${n}問`,wch:(c,n)=>`${chNo(c)} ${n}問`,sugu:n=>`まちがえた${n}問をすぐおさらい`};
+const OSA_WMAX=20;   // まちがえた問題・すぐおさらいの1回の問題の数（決定の 2-4 の10）
+let osaCh=null;
+const osaMet=(d,id)=>!!obQ(d,id);
+const osaChs=d=>chList().filter(c=>chQ(c).some(q=>osaMet(d,q.id)));   // 出会った問題のある章
+function osaPick(d){const L=osaChs(d);return osaCh&&L.includes(osaCh)?osaCh:L.includes(chCur())?chCur():L[0]||chCur()}
+// ホームの［星のおさらい］・章のボタンから。setsView（40・43 が包む）を、選んだ章を今の章として描く
+function osaView(c){const d=load(),ch=c&&osaChs(d).includes(c)?c:osaPick(d);osaCh=ch;return chWith(ch,()=>setsView())}
+// 1問の秒：今日の観測と同じ（もとの秒〈文字タイルは tileSec〉を読む時間の段の秒まで上げ、★の倍率）。スキルの秒（坂上田村麻呂など）は入れない
+const osaSec=(d,it)=>{if(it.k!=="s1")return secOf(d,it);const b0=CFG.sec[it.q.s],v=obSlowSec(d),b=(it.tile?tileSec(it.q):b0)+(v>b0?v-b0:0),m=secStar(d,it);return Math.max(2,m===1?b:Math.ceil(b*m-1e-9))};
+function osaGo(k,ch){const d=load(),Q=setQ(k,ch),M=Q.filter(q=>osaMet(d,q.id));if(!M.length)return;
+  honGate(k,()=>{osaNext={all:M.length===Q.length,again:()=>osaGo(k,ch)};chWith(ch,()=>start(k,shuffle(M).map(q=>({k:"s1",q}))))})}   // 2-4 の11（暫定）：同じセットの2回目は、条件がそろう日だけ関ヶ原の3段階の確認（v88 の［セットで覚える］と同じ）
+// まちがえた問題（2-4 の10）：d.wrong の基本の問題。今日まちがえた問題を先頭（新しい順）に、残りは★の低い順・同じ★なら古い順
+function osaWq(d,id,t){if(!QBY[id])return;const T=obT(d,t);T.wq=(T.wq||[]).filter(x=>x!==id);T.wq.push(id)}
+function osaWrong(d,ch){const L=chList(),ok=id=>QBY[id]&&L.includes(QBY[id].ch)&&osaMet(d,id)&&(!ch||QBY[id].ch===ch),W=d.wrong.filter(ok),T=obT(d);
+  const today=(T.wq||[]).filter(id=>W.includes(id)).reverse(),rest=W.filter(id=>!today.includes(id)).map((id,i)=>[id,obQ(d,id).s,i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+  return [...today,...rest]}
+function osaWGo(ch){const d=load(),ids=osaWrong(d,ch).slice(0,OSA_WMAX);if(!ids.length)return;osaNext={w:1,again:()=>osaWGo(ch)};start("OSW",ids.map(id=>({k:"s1",q:QBY[id]})))}
+// すぐおさらい（2-4 の10）：今日の観測・星めぐりの行き先（上級編・通史・入試の陣）の回で、まちがえた基本の問題（その回のうちに正解したものはのぞく）。連打で打ち切られた回・試験官・関ヶ原・とちゅうでやめた回は出さない
+function osaSuguIds(d,why){if(!st||st.osa||st.boss||st.ren||why==="quit"||!opened(d,"f:sets")||!(st.ob||["ADV","TSU","JIN"].includes(st.mode)))return null;
+  const R=st.results.filter(r=>r.it&&r.it.k==="s1"&&QBY[r.it.q.id]),ok=new Set(R.filter(r=>r.ok).map(r=>r.it.q.id)),ids=[...new Set(R.filter(r=>!r.ok).map(r=>r.it.q.id))].filter(id=>!ok.has(id));
+  return ids.length?ids.slice(0,OSA_WMAX):null}
+function osaSuguGo(ids){if(!ids||!ids.length)return;osaNext={w:2,again:()=>osaSuguGo(ids)};start("OSW",shuffle(ids.slice()).map(id=>({k:"s1",q:QBY[id]})))}
+// 時間切れ：答えを見せて［つぎへ］（★と次に出る日は変えない。まちがいに数える）
+function osaTimeUp(){st.running=false;st.qLeft=0;drawTimer();
+  const it=st.set[st.idx],cur=st,last=st.idx===st.set.length-1,q=it.q,y=YOMI[q.a];
+  app.querySelectorAll(".ch,.sbtn,.tlk,.tlp button").forEach(x=>{x.disabled=true;if(x.dataset&&x.dataset.v===q.a)x.classList.add("correct")});
+  st.combo=0;st.results.push({it,ok:false,v:"",to:1});
+  const next=()=>{if(cur.done||st!==cur)return;st.idx++;st.idx<st.set.length?show():finish("end")};
+  const fb=document.getElementById("fb");
+  fb.innerHTML=`<div class="fb ng"><div class="big">時間切れ</div><div class="ansline">答え：<b>${q.a}</b>${y?`<span class="yomi">${y}</span>`:""}</div>${q.note?`<div class="note">${q.note}</div>`:""}</div><div class="row"><button class="btn" id="obNx">${last?"結果を見る":"つぎへ"}</button></div>`;
+  fbPlace();document.getElementById("obNx").onclick=next;
+  const cb=document.getElementById("combo");if(cb){cb.innerHTML=comboTxt();cb.className="combo"}}
+// くり返しの対価（2-5・2-6）：日が来ていない問題の正解を、この回の st.kuri にためる。同じ日の同じ問題は、今日の観測の記録の分（obT の kq）と合わせて1回目そのまま・2回目半分・3回目から0
+function kuriAdd(d,ids,base,t){const K=st.kuri;if(!K)return;const key=ids.join(","),T=obT(d,t),c=((T.kq||{})[key]||0)+(K.q[key]||0),m=(CFG.kuri.mul||[])[c]||0;
+  K.q[key]=(K.q[key]||0)+(m>0?1:0);K.n++;if(m>0){K.v+=base*m;K.c++}}
+// 回の終わり（11 の finish）：経験値は回の合計を四捨五入し1日の上限まで・和同開珎は1日の数え（kn）が CFG.kuri.per ごとに1枚・1日 wmax まで。とちゅうでやめた回・打ち切られた回は何も入れない（回数も進めない）
+function kuriFinish(d,lost){const o={exp:0,coin:0,n:0,full:false},K=st&&st.kuri;if(!K||lost||!K.n)return o;const C=CFG.kuri,T=obT(d);o.n=K.n;
+  T.kq=T.kq||{};Object.keys(K.q).forEach(k=>{T.kq[k]=(T.kq[k]||0)+K.q[k]});
+  const e=Math.round(K.v),x=Math.max(0,Math.min(e,C.cap-(T.kx||0)));T.kx=(T.kx||0)+x;o.exp=x;
+  const n0=T.kn||0;T.kn=n0+K.c;const g=Math.floor(T.kn/C.per)-Math.floor(n0/C.per),cw=Math.max(0,Math.min(g,C.wmax-(T.kw||0)));T.kw=(T.kw||0)+cw;o.coin=cw;
+  if(cw){const w=wdR(d);w.got+=cw;if(w.auto)w.n+=cw;else w.drop+=cw;st.wdGain=(st.wdGain||0)+cw}
+  o.full=(T.kx||0)>=C.cap;return o}
+// 2-4 の4：おさらいで日が来た問題を解いて、今日の観測に出せる問題が0問になったら、その時点で今日の観測を終えた日に（＋25・＋10・観測を終えた日の数）
+function osaObDone(d,why){const out={exp:0,coin:0,first:false};if(!st||!st.osa||!st.osaDue||(why==="over"&&st.ren))return out;const T=obT(d);if(T.done||obSize(d))return out;
+  T.done=1;d.ob.nd=(d.ob.nd||0)+1;out.first=true;out.exp=CFG.ob.exp.done;st.obFirst=true;
+  const w=wdR(d),c=CFG.ob.coin.done;if(c){w.got+=c;if(w.auto)w.n+=c;else w.drop+=c;st.wdGain=(st.wdGain||0)+c}out.coin=c;return out}
 function setsView(){
   const d=load(),CH=chCur(),QC=chQ(CH),SC=chSecs(CH),SK4=["A","C","B","D"].filter(k=>SC[k]),multi=chList().length>1;
-  const sids=s=>QC.filter(q=>q.s===s).map(q=>q.id),g=ids=>hmGauge("灯った星",hmS3(d,ids),ids.length);
+  const g=ids=>hmGauge("灯った星",hmS3(d,ids),ids.length),L=osaChs(d);let part=0;
+  const row=(m,no,name,sub0,ids)=>{const k=ids.filter(id=>osaMet(d,id)).length,s0=sub0?sub0+"<br>":"";if(k&&k<ids.length)part=1;   // OS1：出会った問題の数
+    return mItem(d,CH,m,no,name,s0+(!k?OSA_TXT.pale:k<ids.length?OSA_TXT.met(k,ids.length):`${ids.length}問`),g(ids),k?"osab":"osab osano",!k)};
   const rows=SK4.map(k=>{const P=chParts(CH,k);   // セットのパート（E1-3）
-    if(!P)return mItem(d,CH,k,LAB[k],SC[k].name,`${sids(k).length}問・${mLimit(d,GEN[k](d))}以内`,g(sids(k)));
-    return P.map((r,i)=>{const m=k+(i+1),ids=setQ(m,CH).map(q=>q.id);return mItem(d,CH,m,LAB[k]+(i+1),`${SC[k].name}　${r[2]}`,`${r[3]}<br>${ids.length}問・${mLimit(d,GEN[m](d))}以内`,g(ids))}).join("")}).join("");
-  hmSub("セットで覚える",`<div class="card hmsub"><div class="tag">${multi?chNo(CH)+"　":""}セットで覚える</div><div class="ttl">${chOf(CH).name}</div>
-   <p class="lead">金色のゲージは「灯った星」。そのセットで★3以上になった問題の数です。<br>制限時間内に満点を取ると、称号を授かる。HPが0になると、そこで挑戦終了。</p>
-   <div class="menu">${rows}</div></div>`,mbtnBind);
+    if(!P)return row(k,LAB[k],SC[k].name,"",setQ(k,CH).map(q=>q.id));
+    return P.map((r,i)=>{const m=k+(i+1);return row(m,LAB[k]+(i+1),`${SC[k].name}　${r[2]}`,r[3],setQ(m,CH).map(q=>q.id))}).join("")}).join("");
+  const chb=L.length>1?`<div class="osach">${L.map(c=>`<button type="button" class="osachb${c===CH?" on":""}" data-och="${c}">${chNo(c)}</button>`).join("")}</div>`:"";   // OS1（2-4 の2）：章のボタン（出会った問題のある章が2つから）
+  const wa=osaWrong(d).length,wc=osaWrong(d,CH).length;   // OS1（2-4 の10）：まちがえた問題の枠（章のボタンの下）
+  const wf=`<div class="osawf"><b class="osawh">${OSA_TXT.wh}</b>${wa?`<div class="osawb"><button type="button" class="btn ghost osaw" data-w="">${OSA_TXT.wall(wa)}</button>${wc&&wc!==wa?`<button type="button" class="btn ghost osaw" data-w="${CH}">${OSA_TXT.wch(CH,wc)}</button>`:""}</div>`:`<p class="osanote">${OSA_TXT.w0}</p>`}</div>`;
+  hmSub("星のおさらい",`<div class="card hmsub osacard">${chb}${wf}<div class="tag">${multi?chNo(CH)+"　":""}星のおさらい</div><div class="ttl">${chOf(CH).name}</div>
+   <p class="lead">金色のゲージは「灯った星」。そのセットで★3以上になった問題の数です。</p>${part?`<p class="osanote">${OSA_TXT.all}</p>`:""}
+   <div class="menu">${rows}</div></div>`,()=>{app.querySelectorAll(".osacard .mbtn[data-k]").forEach(b=>b.onclick=()=>{if(!b.disabled)osaGo(b.dataset.k,CH)});
+     app.querySelectorAll(".osachb").forEach(b=>b.onclick=()=>osaView(b.dataset.och));app.querySelectorAll(".osaw").forEach(b=>b.onclick=()=>osaWGo(b.dataset.w||null))});
 }
 
 /* --- 苦手・忘れかけ：苦手だけ・忘れかけだけ（全部の章から。v39 までと同じ）・予報（予報が開いた子だけ。D36 の7の2） --- */
@@ -16129,7 +16231,7 @@ function nenLog(d){if(!HK.nenLog||!st.nenT)return;const n=nenR(d);n.lg=(n.lg||[]
 // SE1（D65 の2-5）：挑戦できるのは、今日の観測を終えた日が CFG.nen.ob 日（d.ob.nd）から。もう遊んだことのある子（記録 d.nen がある・寄り道の記録に年号120 がある）は待たない。マスター版 HK.nenKey で鍵を外す
 const nenPlayed=d=>!!d.nen||!!(d.ko&&d.ko.nx&&d.ko.nx.yl&&d.ko.nx.yl.NEN!=null);
 const nenUnl=d=>!!(HK.nenKey&&HK.nenKey())||((d.ob&&d.ob.nd)||0)>=(+CFG.nen.ob||0)||nenPlayed(d);
-const NEN_OPKO="暦の巻物には、大事なできごとの年が120も書いてあるんだ！ 北極星の章の［セットで覚える］から挑戦できるよ。";
+const NEN_OPKO="暦の巻物には、大事なできごとの年が120も書いてあるんだ！ 北極星の章の［星のおさらい］から挑戦できるよ。";   // OS1（2-7 の7）
 // 挑戦できるようになった日の演出（11 の finish から。結果画面の演出の箱の列に足す。1回だけ＝d.fxSeen.nenop。遊んだことのある子には出さない）
 function nenOpenFx(d,fx){if(!nenOn()||!chList().includes("H7")||!nenUnl(d)||nenPlayed(d)||d.fxSeen&&d.fxSeen.nenop)return;
   fx.push(nenOpFx())}
@@ -16800,7 +16902,7 @@ if(typeof shkNeed==="function"){const f=shkNeed;shkNeed=function(key){if(key==="
 /* --- 一言（確定の文。〔　〕の数はアプリの値） --- */
 const JC2_TXT={
  J1:"えらんだ章が『今の章』になるよ。新しい問題は、今の章から今日の観測に出てくるんだ。",
- S1:"制限時間のうちに満点を取ると、称号を授かるよ。HPが0になると、そこで挑戦終了なんだ。",
+ S1:"ここでは、出会った問題を何回でも練習できるよ。日をあけた問題は★が上がるし、くり返しでも経験値と和同開珎が少しもらえるんだ。",   // OS1（2-7 の5）：星のおさらいの一言
  A1:"上級編は、まちがい2つ・○×・並べかえなどで、見分ける力をためす問題だよ。1問の中の答えが全部合って、はじめて正解なんだ。",
  B1:n=>`試験官は、歴史の人物なんだ。その範囲の問題が全部★${n}以上になると、勝負を受けてくれるよ。`,
  H1:"霧が深いね。あわてずに、1問ずつ確かめよう。",
@@ -16825,7 +16927,6 @@ const JC2_WHO={J1:["ko","normal"],S1:["ko","cheer"],A1:["ko","normal"],B1:["ko",
 // 本文から外す説明（今の本文と1文字も同じ所だけ外す。見つからなければ何もしない）
 const JC2_CUT={
  J1:()=>`<p class="lead">えらんだ章が『今の章』。新しい問題は、今の章から「今日の観測」に出ます。</p>`,
- S1:()=>`<br>制限時間内に満点を取ると、称号を授かる。HPが0になると、そこで挑戦終了。`,
  A1:()=>`<p class="lead">まちがい2つ・○×・1つ選ぶ・2つ選ぶ・並べかえ。全部合って正解。</p>`,
  B1:()=>`<p class="lead">歴史の人物が、試験官として立ちはだかる。その範囲の問題が全部★${CFG.boss.need}以上になると挑戦できる。</p>`};
 const JC2_CUTT={
@@ -16855,7 +16956,7 @@ function jc2Pic(el,face){try{const c=el&&el.querySelector(".card"),b=c&&c.queryS
 
 /* --- 一覧の画面（34 の hmSub）：章をえらぶ J1・セットで覚える S1・上級編 A1・試験官との勝負 B1・通史の並べかえ TS1・入試の陣 JN1・年号120 NE1 --- */
 function jc2SubId(name,html){
-  if(name==="章をえらぶ")return "J1";if(name==="セットで覚える")return "S1";if(name==="上級編")return "A1";if(name==="試験官との勝負")return "B1";
+  if(name==="章をえらぶ")return "J1";if(name==="星のおさらい")return "S1";if(name==="上級編")return "A1";if(name==="試験官との勝負")return "B1";
   if(name==="通史の並べかえ")return "TS1";if(name==="入試の陣")return "JN1";
   if(/class="card hmsub nencard/.test(String(html)))return "NE1";   // 年号120 の入口（名前は相談78 で変わるかもしれないので、カードで見分ける）
   return null}
