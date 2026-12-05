@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PW1（2026-12-05）：インストールできる形（GitHub の置き場 /tenmondai/ の manifest.webmanifest・icons/。ホーム画面から全画面で開く。service worker は使わない） -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="灯暦の天文台">
 <title>灯暦の天文台 社会</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14539,7 +14544,7 @@ function chView(){
    画面は chWith で選んだ章を今の章として描く（40 のもう一歩・43 の暦の巻物 120 の枠も、選んだ章の下に出る）。 */
 const OSA_TXT={tile:"好きな章を、何回でも練習",pale:"今日の観測で出会うと練習できる",all:"全部の問題に出会うと、タイムと満点の印がつくよ",
  res:"日をあけて解いた問題は★が上がるよ。同じ日のくり返しは★が変わらないよ。",full:()=>`くり返しの経験値は、今日の分（${CFG.kuri.cap}）がいっぱいになったよ。続きは［今日の観測］や星めぐりで！`,
- met:(k,n)=>`出会った問題 ${k}／${n}問`,wh:"まちがえた問題",w0:"まちがえた問題はないよ",wall:n=>`全部の章 ${n}問`,wch:(c,n)=>`${chNo(c)} ${n}問`,sugu:n=>`まちがえた${n}問をすぐおさらい`};
+ met:(k,n)=>`出会った問題 ${k}／${n}問`,wh:"まちがえた基本の問題",w0:"まちがえた基本の問題はないよ",wall:n=>`全部の章 ${n}問`,wch:(c,n)=>`${chNo(c)} ${n}問`,sugu:n=>`まちがえた${n}問をすぐおさらい`};
 const OSA_WMAX=20;   // まちがえた問題・すぐおさらいの1回の問題の数（決定の 2-4 の10）
 let osaCh=null;
 const osaMet=(d,id)=>!!obQ(d,id);

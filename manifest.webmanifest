@@ -1,0 +1,18 @@
+{
+  "id": "/tenmondai/",
+  "name": "灯暦の天文台",
+  "short_name": "灯暦の天文台",
+  "description": "思い出すたび、星がともる。社会の復習アプリ",
+  "lang": "ja",
+  "start_url": "/tenmondai/",
+  "scope": "/tenmondai/",
+  "display": "standalone",
+  "background_color": "#0a1230",
+  "theme_color": "#0a1230",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
