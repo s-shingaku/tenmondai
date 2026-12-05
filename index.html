@@ -353,7 +353,7 @@ ruby{white-space:nowrap}
 .dlg .card{max-width:400px;width:100%;max-height:86vh;overflow:auto}
 .dlg ol{padding-left:20px;font-size:14px}
 .dlg h4{font-size:14px;margin:10px 0 4px}
-textarea{width:100%;font:12px/1.4 monospace;border:1.5px solid var(--ink);border-radius:10px;padding:8px;height:110px;resize:vertical}
+textarea{width:100%;font:16px/1.4 monospace;border:1.5px solid var(--ink);border-radius:10px;padding:8px;height:110px;resize:vertical}
 .fx{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(20,15,5,.6);padding:24px}
 .fx .box{background:#fff;border-radius:18px;border:2px solid var(--gold);padding:20px 18px;text-align:center;max-width:340px;width:100%;animation:fxin .45s cubic-bezier(.2,1.4,.4,1)}
 .fx .box .k{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.12em}
@@ -745,6 +745,7 @@ html.hon-mode body.lowfx::after{animation:none}
 .kjseki .skipaper{position:absolute;left:calc(var(--u)*22);width:calc(var(--u)*56);top:calc(var(--u)*22);height:min(calc(var(--u)*100),calc(100% - var(--u)*22 - 150px));background:linear-gradient(90deg,#e9dfc8,#f4ecda 18%,#efe6d2 50%,#f4ecda 82%,#e3d7bd);box-shadow:0 calc(var(--u)*3) calc(var(--u)*6) #000a;transform:scaleY(0);transform-origin:top;animation:skiopen .65s 1.75s cubic-bezier(.2,.8,.3,1) forwards}
 .kjseki .skivt{position:absolute;right:calc(var(--u)*7);top:calc(var(--u)*7);writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;font-family:"KjBoku","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:calc(var(--u)*8.6);line-height:1.6;color:var(--sumi);letter-spacing:.08em}
 .kjseki .skivt i{font-style:normal;opacity:0;animation:skiink .25s forwards}
+.kjseki .skivt{text-wrap:wrap}   /* IP2：書状の行は <br> で決めてある。WebKit（iPhone の Safari 26 から）の text-wrap:pretty は縦書きの行も組み直し、3行が4行になって紙からはみ出すので、ここだけやめる */
 .kjseki .skifrom{position:absolute;left:calc(var(--u)*7);bottom:calc(var(--u)*7);writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;font-family:"KjBoku","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:calc(var(--u)*6);line-height:1;color:var(--sumi);opacity:0;animation:skifade .3s forwards}
 .kjseki .skiin{position:absolute;left:calc(var(--u)*5.5);bottom:calc(var(--u)*24);width:calc(var(--u)*10);height:calc(var(--u)*10);border:calc(var(--u)*.7) solid var(--shu);color:var(--shu);border-radius:calc(var(--u)*1);font-family:"KjBoku","Hiragino Mincho ProN","Yu Mincho",serif;font-size:calc(var(--u)*3.8);line-height:1.05;display:grid;place-items:center;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;opacity:0;transform:scale(1.8) rotate(-8deg);animation:skistamp .3s forwards}
 /* ② 陣幕と違い鎌 */
@@ -2905,6 +2906,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .nwhead rt{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-weight:700;text-shadow:none}
 .nwh{display:inline-block;opacity:0;filter:blur(6px);animation:nwink .5s ease forwards}
 ruby.nwh{display:ruby}   /* ふりがなの付く語は inline-block にしない（ふりがなが横に並んでしまう） */
+/* IP2（相談89 の①）：見出しのふりがなは ruby をやめ、語を span.nwfr（data-rt＝読み）にして、読みを ::before で字の上に置く（iPhone〈WebKit〉で ruby の読みが字に重なったため）。
+   上のすき間は語の margin-top（読みのある行だけ高くなる＝見出しが2行になっても、読みが上の行に重ならない）。読みは語と同じに浮かぶ（先に見えない） */
+.nwfr{position:relative;margin-top:.55em}
+.nwfr::before{content:attr(data-rt);position:absolute;left:50%;bottom:calc(100% - .1em);transform:translateX(-50%);white-space:nowrap;font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-weight:700;font-size:.5em;line-height:1;letter-spacing:0;text-shadow:none}
 @keyframes nwink{to{opacity:1;filter:blur(0)}}
 @keyframes nwup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .nwnm{position:relative;margin:14px auto 0;max-width:330px;background:linear-gradient(160deg,rgba(27,37,80,.92),rgba(37,50,110,.92));border:1.5px solid #ffe08a;border-radius:14px;padding:12px 14px;box-shadow:0 0 24px rgba(255,214,102,.35),inset 0 0 0 4px rgba(255,224,138,.08);opacity:0;animation:nwup .45s var(--nwnm,1.45s) ease forwards}
@@ -2932,9 +2937,10 @@ ruby.nwh{display:ruby}   /* ふりがなの付く語は inline-block にしな�
 /* こよみ（札のすぐ下。夜の吹き出し） */
 .nwsay{display:flex;align-items:flex-end;gap:4px;margin:16px auto 0;max-width:360px;text-align:left;opacity:0;animation:nwup .4s var(--nwnm,1.45s) ease forwards;animation-delay:calc(var(--nwnm,1.45s) + 500ms)}
 .nwsay img{width:72px;height:100px;flex:none;filter:drop-shadow(0 0 1px #8fa4e8) drop-shadow(0 0 1px #8fa4e8)}
-.nwbub{flex:1;background:#1b2550;border:2px solid #8fa4e8;border-radius:16px;padding:8px 12px 20px;min-height:88px;position:relative;color:#e8eeff}
+.nwbub{flex:1;min-width:0;background:#1b2550;border:2px solid #8fa4e8;border-radius:16px;padding:8px 12px 20px;min-height:88px;position:relative;color:#e8eeff}
 .nwn{font-size:11px;color:#c9d4ff;font-weight:700;letter-spacing:.2em}
 .nwt{font-size:15px;line-height:1.75;margin-top:2px}
+.nwsp .nwbub{overflow-wrap:anywhere}   /* IP2（相談89 の②）：iPhone（WebKit）は auto-phrase がなく、1字ずつの span の文に折り返せる所がないと見なしたので（base.css の auto-phrase は残す） */
 .nwk{opacity:0;animation:nwk .01s forwards}
 ruby.nwk rt,ruby.nwh rt{opacity:0;animation:inherit}
 @keyframes nwk{to{opacity:1}}
@@ -16474,9 +16480,12 @@ function spStars(n){let h="";for(let i=0;i<n;i++){const b=Math.random()<.15;h+=`
 function spRuby(t){t=String(t==null?"":t);if(typeof furiRun!=="function"||window.__furiOff||!/[一-鿿]/.test(t))return esc(t);
   const p=document.createElement("div");p.style.display="none";p.textContent=t;document.body.appendChild(p);try{furiRun(p)}catch(e){}const h=p.innerHTML;p.remove();return h}
 // 1字ずつ浮かぶ形（ruby は1つ）。cls＝1字の class、t0＝始まり（ms）、dt＝1字の間（ms）。返す n＝字の数
+// IP2（相談89 の①）：見出し（cls "nwh"）の ruby は、iPhone（WebKit）で読みが字に重なるので、span.nwfr（data-rt＝読み。読みは spot.css の ::before で上に置く）にする。字・読み・数は変えない
+function spFr(y){const one=r=>{const rt=r.querySelector("rt"),z=document.createElement("span");z.className="nwfr";z.dataset.rt=rt?rt.textContent:"";r.querySelectorAll("rt,rp").forEach(e=>e.remove());z.textContent=r.textContent;return z};
+  if(y.nodeType!==1)return y;if(y.tagName==="RUBY")return one(y);y.querySelectorAll("ruby").forEach(r=>r.replaceWith(one(r)));return y}
 function spUnits(html,cls,t0,dt){const p=document.createElement("div");p.innerHTML=html;let n=0,out="";
   p.childNodes.forEach(x=>{if(x.nodeType===3)[...x.nodeValue].forEach(c=>{out+=c===" "?" ":`<span class="${cls}" style="animation-delay:${t0+n*dt}ms">${esc(c)}</span>`;n++});
-    else{const y=x.cloneNode(true);if(y.classList)y.classList.add(cls);if(y.style)y.style.animationDelay=(t0+n*dt)+"ms";out+=y.outerHTML;n+=((x.firstChild&&x.firstChild.nodeType===3?x.firstChild.nodeValue:x.textContent)||"").length||1}});   // ruby は ruby に印を付ける（span で包むと、読みだけ先に見えることがある）
+    else{let y=x.cloneNode(true);if(cls==="nwh")y=spFr(y);if(y.classList)y.classList.add(cls);if(y.style)y.style.animationDelay=(t0+n*dt)+"ms";out+=y.outerHTML;n+=((x.firstChild&&x.firstChild.nodeType===3?x.firstChild.nodeValue:x.textContent)||"").length||1}});   // ruby は ruby に印を付ける（span で包むと、読みだけ先に見えることがある）
   return {html:out,n}}
 // 札の説明：1文目と、2文目から（［くわしく ▼］の中）
 function spSplit(s){s=String(s==null?"":s);if(/</.test(s))return [s,""];const i=s.indexOf("。");if(i<0||i===s.length-1)return [s,""];return [s.slice(0,i+1),s.slice(i+1)]}
