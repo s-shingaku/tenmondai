@@ -11742,7 +11742,7 @@ function skLkFinish(d,why,html,fx){
 function skLkEqNew(d){if(!skLkOpen(d,2))return null;const L=skLk(d);if(!L)return null;skR(d);const S=d.sk;S.lk=S.lk||{};if(S.lk[L.no])return null;S.lk[L.no]=Date.now();return L}
 // 全画面（スポットライト。止めている版では今の演出の箱）。ほかの重なり（EQ1 の案内・初見の説明・演出）が閉じてから。出せなかったら記録を戻す（結果画面で見つける）
 function skLkEqFx(L){const f={k:"sklk",cls:"",t:"新しい連携を見つけた！",v:`〈${L.nm}〉${skLkWho(L)}`,s:L.t,lkEf:`効き目：${skLkEf(L,true)}`};
-  const busy=()=>(typeof EQG!=="undefined"&&EQG)||!!document.querySelector(".nwsp,.fx,.dlg,.tu,.shk.shkin,.kjnw");
+  const busy=()=>(typeof EQG!=="undefined"&&EQG)||!!document.querySelector(".nwsp,.fx,.dlg,.tu,.kjnw");   // LK3（相談93）：画面の中の初見の説明の吹き出し（.shk.shkin）は待たない＝全画面はその上に出て、閉じると吹き出しが残る。暗い地の初見の説明（.fx.shkfx）・EQ1 の幕・.dlg・.tu・.nwsp・関ヶ原の演出は今までどおり待つ
   let n=0;const go=()=>{if(busy()){if(++n<200)return setTimeout(go,300);const d=load();if(d.sk&&d.sk.lk){delete d.sk.lk[L.no];save(d)}return}
     if(typeof spotOn==="function"&&spotOn()&&typeof spRun==="function")spRun([f]);else if(typeof playFx==="function")playFx([{k:"sklk",cls:"",t:f.t,v:f.v,s:`${f.s}（${f.lkEf.replace("\n","・")}）`}])};
   setTimeout(go,120)}
@@ -16872,7 +16872,9 @@ function brBreaks(s){const out=new Set();if(!s||s.length<2)return out;
   const pts=[...new Set([0,...out,...sp,s.length])].sort((x,y)=>x-y);
   for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];if(b-a<=12)continue;
     cand.forEach(([i,A,B])=>{if(i>a&&i<b&&base(i,A,B)){const x=brA(i),y=brK(s[i]);if((y==="H"&&x!=="H")||x==="A"||(y==="H"&&(A.length<2||B.length<2)))return;out.add(i)}})}
+  out.forEach(i=>{if(BR_OPN.test(s[i-1]||"")||BR_CLS.test(s[i]||""))out.delete(i)});   // LK3（相談93）：始めの括弧の後ろと、終わりの括弧・句読点の前には、どの決まりでも入れない
   return out}
+const BR_OPN=/[「（『［〈《【(\[｛{“‘]/,BR_CLS=/[」）』］〉》】、。！？)\]｝}”’，．,.!?]/;   // LK3：<wbr> を入れない所（BR_OPN の字の後ろ・BR_CLS の字の前）
 // spUnits のための形：子のならび（字・ruby など）のうち、前に <wbr> を入れる番号の Set
 function brUnitsBr(units){if(!BR_ON)return null;const s=units.map(u=>u||"\u2029").join("");const b=brBreaks(s),r=new Set();let p=0;units.forEach((u,j)=>{if(j&&b.has(p))r.add(j);p+=(u||"\u2029").length});return r}
 // 1つの所（el）の中の字に <wbr> を入れる
