@@ -328,6 +328,8 @@ ruby{white-space:nowrap}
 .ch.txt.wrong::after{align-self:center}
 /* UI5（D83 の T8。UI2 の P10 の続き）：語の区切りで折り返す（auto-phrase。対応しているブラウザだけ）を、しるべの吹き出し・全画面の演出の字・小話・星座の形の意味・ホームの帯の字にも（グリッドの中のカードなどには付けない＝横にはみ出さないように） */
 .srb,.nwsp .nws,.nwsp .nwv,.nwsp .nwbub,.nwsp .nwmore,.kotale,.szcap,.hmlv .stats,.kbband .kbns{word-break:auto-phrase;overflow-wrap:break-word}
+/* BR1（相談90）：auto-phrase のないブラウザ（iPhone の Safari など）だけ、45 の BR1 が <html> に class "brx" を付け、上の P10・UI5 の所に語の区切りの <wbr> を入れる。そこは <wbr> と空白・句読点のあとでだけ折り返す（keep-all。長すぎる語は上の overflow-wrap で画面の中に）。text-wrap はふつうの wrap に（WebKit の pretty は <wbr> の入った行で、行の終わりの字を次の行の頭にも描くことがあり〈★のしくみの「→」〉、1字ずつの台詞では閉じかっこ・句点の前で分かれた）。auto-phrase のあるブラウザは brx が付かず、今のまま */
+html.brx p,html.brx li,html.brx .q,html.brx .lead,html.brx .ch,html.brx .fb,html.brx .note,html.brx .why,html.brx .oxrow .tx,html.brx .kob,html.brx .opbub,html.brx .tu,html.brx .fx,html.brx .dlg .card,html.brx .erat td:first-child,html.brx .srb,html.brx .nwsp .nws,html.brx .nwsp .nwv,html.brx .nwsp .nwbub,html.brx .nwsp .nwmore,html.brx .kotale,html.brx .szcap,html.brx .hmlv .stats,html.brx .kbband .kbns{word-break:keep-all;text-wrap:wrap}
 /* 地図 */
 .mapbox{background:#dfeef5;border-radius:14px;border:1.5px solid var(--ink);overflow:hidden}
 .mapbox svg{display:block;width:100%;height:auto}
@@ -1915,6 +1917,8 @@ body.opopen{overflow:hidden}
 .krask .krp{font-size:13px;line-height:1.7;margin:0}
 .krask .krwarn{font-size:13px;line-height:1.6;margin:8px 0 0;color:var(--ng);font-weight:700}
 .krv .krlast{font-size:12px;color:var(--sub);margin:6px 0 0}
+/* BR1（相談90）：auto-phrase のないブラウザ（html.brx）では、見出し「書き出し（今の記録）」を途中で割らない（入らなければ見出しごと次の行へ） */
+html.brx .krv>b{white-space:nowrap}
 .krv .krfl{border-left:3px solid var(--gold);padding-left:8px}
 .krprev{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .krprev .btn{width:100%;font-size:14px}
@@ -16484,8 +16488,9 @@ function spRuby(t){t=String(t==null?"":t);if(typeof furiRun!=="function"||window
 function spFr(y){const one=r=>{const rt=r.querySelector("rt"),z=document.createElement("span");z.className="nwfr";z.dataset.rt=rt?rt.textContent:"";r.querySelectorAll("rt,rp").forEach(e=>e.remove());z.textContent=r.textContent;return z};
   if(y.nodeType!==1)return y;if(y.tagName==="RUBY")return one(y);y.querySelectorAll("ruby").forEach(r=>r.replaceWith(one(r)));return y}
 function spUnits(html,cls,t0,dt){const p=document.createElement("div");p.innerHTML=html;let n=0,out="";
-  p.childNodes.forEach(x=>{if(x.nodeType===3)[...x.nodeValue].forEach(c=>{out+=c===" "?" ":`<span class="${cls}" style="animation-delay:${t0+n*dt}ms">${esc(c)}</span>`;n++});
-    else{let y=x.cloneNode(true);if(cls==="nwh")y=spFr(y);if(y.classList)y.classList.add(cls);if(y.style)y.style.animationDelay=(t0+n*dt)+"ms";out+=y.outerHTML;n+=((x.firstChild&&x.firstChild.nodeType===3?x.firstChild.nodeValue:x.textContent)||"").length||1}});   // ruby は ruby に印を付ける（span で包むと、読みだけ先に見えることがある）
+  let u=0;const wb=typeof brUnitsBr==="function"?brUnitsBr([...p.childNodes].flatMap(x=>x.nodeType===3?[...x.nodeValue]:[x.nodeType===1?brTxt(x):""])):null;   // BR1：auto-phrase のないブラウザだけ、語の区切りの span の間に <wbr>
+  p.childNodes.forEach(x=>{if(x.nodeType===3)[...x.nodeValue].forEach(c=>{if(wb&&wb.has(u))out+="<wbr>";u++;out+=c===" "?" ":`<span class="${cls}" style="animation-delay:${t0+n*dt}ms">${esc(c)}</span>`;n++});
+    else{if(wb&&wb.has(u))out+="<wbr>";u++;let y=x.cloneNode(true);if(cls==="nwh")y=spFr(y);if(y.classList)y.classList.add(cls);if(y.style)y.style.animationDelay=(t0+n*dt)+"ms";out+=y.outerHTML;n+=((x.firstChild&&x.firstChild.nodeType===3?x.firstChild.nodeValue:x.textContent)||"").length||1}});   // ruby は ruby に印を付ける（span で包むと、読みだけ先に見えることがある）
   return {html:out,n}}
 // 札の説明：1文目と、2文目から（［くわしく ▼］の中）
 function spSplit(s){s=String(s==null?"":s);if(/</.test(s))return [s,""];const i=s.indexOf("。");if(i<0||i===s.length-1)return [s,""];return [s.slice(0,i+1),s.slice(i+1)]}
@@ -16790,6 +16795,86 @@ const NK_ROWS=[["①",25],["",25],["②",25],["",25],["③",20]];   // ①50・�
   el.classList.add("nkS");
   sk.insertAdjacentHTML("afterbegin",`<div class="nkF"><div class="nkP"><div class="nkrows">${rows}</div><i class="nkshine"></i></div><i class="nkrod l"></i><i class="nkrod r"></i></div>`);
   return r}}
+/* --- BR1（相談90、2026-12-06）：word-break:auto-phrase のないブラウザ（iPhone の Safari＝WebKit など）でも、語の区切りで折り返す。
+   auto-phrase に対応しているブラウザ（Xperia の Chrome など）と、Intl.Segmenter のないブラウザは何もしない（今のまま）。
+   対応していないブラウザだけ、<html> に class "brx" を付け（base.css の BR1 の行で、P10・UI5 の auto-phrase の所を word-break:keep-all に）、
+   その所の字に、Intl.Segmenter（ja・word）の語の区切りから決めた折り返してよい所に <wbr> を入れる（字・ふりがな・記録・しくみは変えない。textContent・furiTxt は同じ）。
+   折り返してよい所：ひらがなのあとの漢字・カタカナ・英数字・開きかっこの前、句読点・閉じかっこ・全角の空白のあと、助詞（は・が・を…）のあとのひらがなの語の前、長い漢字・カタカナの語の中の語の区切り。
+   助詞・送りがな・句読点・閉じかっこ・小さい字・のばす音は前の語につなぐ。数と単位・記号（★など）のあとは分けない。ふりがな（ruby）と span.nb の中には入れない。
+   1つのかたまりが 12字より長いときは、その中の語の区切りでも折り返してよい（長すぎる語は今の overflow-wrap で画面の中に収める）。
+   全画面の演出の1字ずつの文（spUnits）は span の間に <wbr>（下の brUnitsBr）。止めるときは window.__brOff=1、auto-phrase のあるブラウザで試すときは window.__brForce=1（どちらも読み込みの前に） --- */
+const BR_SEL="p,li,.q,.lead,.ch,.fb,.note,.why,.oxrow .tx,.kob,.opbub,.tu,.fx,.dlg .card,.erat td:first-child,.srb,.nwsp .nws,.nwsp .nwv,.nwsp .nwbub,.nwsp .nwmore,.kotale,.szcap,.hmlv .stats,.kbband .kbns";   // base.css の P10・UI5 で auto-phrase を付けている所（同じ並び）
+const BR_ON=(()=>{try{if(window.__brOff||typeof Intl==="undefined"||typeof Intl.Segmenter!=="function")return false;if(window.__brForce)return true;return !(window.CSS&&CSS.supports&&CSS.supports("word-break","auto-phrase"))}catch(e){return false}})();
+let BR_SEG=null;
+const BR_P=new Set("は,が,を,に,へ,で,と,も,や,て,から,まで,より,ので,のに,けど,ね,よ".split(","));   // このあとに、ひらがなの語（2字以上）が来たら分けてよい
+function brK(c){if(!c)return "";if(c===" "||c==="　"||c==="\n"||c==="\t")return "S";if(c==="\u2029")return "Z";
+  if(/[ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶーゝゞヽヾ々〻]/.test(c))return "C";
+  if(/[、。，．,.!！?？」』）)】〉》］\]｝}”’…‥・：:；;〜～％%]/.test(c))return "C";
+  if(/[「『（(【〈《［\[｛{“‘]/.test(c))return "O";
+  if(/[぀-ゟ]/.test(c))return "H";if(/[゠-ヿｦ-ﾟ]/.test(c))return "K";if(/[一-鿿㐀-䶿〆]/.test(c))return "J";
+  if(/[0-9A-Za-z０-９Ａ-Ｚａ-ｚ]/.test(c))return "A";return "X"}
+// 折り返してよい所（文字の位置 i＝i 字目の前）の Set
+function brBreaks(s){const out=new Set();if(!s||s.length<2)return out;
+  if(!BR_SEG)BR_SEG=new Intl.Segmenter("ja",{granularity:"word"});
+  const seg=[...BR_SEG.segment(s)].map(x=>({i:x.index,t:x.segment}));const cand=[];
+  for(let j=1;j<seg.length;j++)cand.push([seg[j].i,seg[j-1].t,seg[j].t]);
+  const brA=i=>{let q=i-1;while(q>0&&/[ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶーゝゞヽヾ々〻]/.test(s[q]))q--;const k=brK(s[q]);return k==="C"&&q===i-1?"C":k==="C"?"H":k};   // 小さい字・のばす音・々のあとは、その前の字の種類で
+  const run=(i,k)=>{let a=i,b=i;while(a>0&&brK(s[a-1])===k)a--;while(b<s.length&&brK(s[b])===k)b++;return [a,b]};
+  const base=(i,A,B)=>{const a=brK(s[i-1]),b=brK(s[i]);if(s[i-1]==="　"&&b!=="S"&&b!=="Z"&&b!=="C")return 1;if(a==="S"||b==="S"||a==="Z"||b==="Z")return 0;if(b==="C"||a==="O"||a==="X"||b==="X")return 0;return 1};
+  const ok=(i,A,B)=>{if(!base(i,A,B))return 0;const a=brA(i),b=brK(s[i]);
+    if(a==="C")return b==="H"&&/[」』）)】〉》］\]｝}”’]/.test(s[i-1])?0:1;   // 句読点・閉じかっこのあと（閉じかっこのあとの助詞は前につなぐ）
+    if(a==="S")return 1;   // 全角の空白のあと
+    if(b==="O")return 1;   // 開きかっこの前
+    if(a==="A")return 0;   // 数と単位・英数字のあとは分けない
+    if(b==="H")return BR_P.has(A)&&B.length>=2&&!BR_P.has(B)&&brK(B[0])==="H"?1:0;   // 送りがな・助詞は前につなぐ。助詞のあとのひらがなの語の前だけ
+    if(a==="H")return 1;   // ひらがなのあとの漢字・カタカナ・英数字の前
+    if((a==="J"&&b==="J")||(a==="K"&&b==="K")){const [x,y]=run(i,a);return y-x>=(a==="J"?5:6)&&i-x>=2&&y-i>=2?1:0}   // 長い漢字・カタカナの語だけ、中の語の区切りで
+    return 0};
+  cand.forEach(([i,A,B])=>{if(ok(i,A,B))out.add(i)});
+  // 12字より長いかたまり（空白でも区切る）は、中の語の区切りでも（漢字・カタカナ・英数字のあとの送りがな・助詞の前と、英数字のあと、ひらがなの1字の語の前後はのぞく）
+  const sp=[];for(let q=0;q<s.length;q++)if(/[\s　\u2029]/.test(s[q]))sp.push(q,q+1);
+  const pts=[...new Set([0,...out,...sp,s.length])].sort((x,y)=>x-y);
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];if(b-a<=12)continue;
+    cand.forEach(([i,A,B])=>{if(i>a&&i<b&&base(i,A,B)){const x=brA(i),y=brK(s[i]);if((y==="H"&&x!=="H")||x==="A"||(y==="H"&&(A.length<2||B.length<2)))return;out.add(i)}})}
+  return out}
+// spUnits のための形：子のならび（字・ruby など）のうち、前に <wbr> を入れる番号の Set
+function brUnitsBr(units){if(!BR_ON)return null;const s=units.map(u=>u||"\u2029").join("");const b=brBreaks(s),r=new Set();let p=0;units.forEach((u,j)=>{if(j&&b.has(p))r.add(j);p+=(u||"\u2029").length});return r}
+// 1つの所（el）の中の字に <wbr> を入れる
+const BR_SKIP="rt,rp,script,style,textarea,input,select,option,svg,[contenteditable]";
+function brTxt(x){const c=x.cloneNode(true);c.querySelectorAll&&c.querySelectorAll("rt,rp").forEach(y=>y.remove());return c.textContent||""}
+function brRun(el){if(!BR_ON||!el||!el.isConnected)return;
+  const parts=[];let s="";const dc=new Map();
+  const inl=e=>{if(dc.has(e))return dc.get(e);let d="inline";try{d=getComputedStyle(e).display}catch(x){}const v=/^(inline|ruby|ruby-base|contents)$/.test(d);dc.set(e,v);return v};
+  const walk=n=>{for(let c=n.firstChild;c;c=c.nextSibling){
+    if(c.nodeType===3){if(c.nodeValue){parts.push({n:c,i:s.length});s+=c.nodeValue}continue}
+    if(c.nodeType!==1)continue;const t=c.tagName;
+    if(t==="BR"){s+="\u2029";continue}if(t==="WBR")continue;
+    if(c.matches(BR_SKIP)){if(!c.matches("rt,rp"))s+="\u2029";continue}
+    if(c!==el&&c.matches(BR_SEL)){s+="\u2029";continue}   // 中の別の所は、その所で
+    if(c.matches("ruby,.nb")){const x=brTxt(c);parts.push({n:c,i:s.length,a:1});s+=x;continue}   // ふりがな・人物名などは1つのかたまり（中に入れない）
+    const b=!inl(c);if(b)s+="\u2029";walk(c);if(b)s+="\u2029"}};
+  walk(el);if(!/[぀-ヿ一-鿿]/.test(s))return;
+  const br=brBreaks(s);if(!br.size)return;
+  const at=[...br].sort((x,y)=>y-x);   // うしろから
+  at.forEach(i=>{let k=parts.length-1;while(k>=0&&parts[k].i>i)k--;if(k<0)return;const p=parts[k];
+    if(p.a){if(p.i!==i)return;ins(p.n);return}
+    const off=i-p.i;if(off<0||off>p.n.nodeValue.length)return;
+    if(off===0){ins(p.n);return}if(off===p.n.nodeValue.length)return;
+    const r=p.n.splitText(off);r.parentNode.insertBefore(document.createElement("wbr"),r)});
+  function ins(n){let x=n;while(x.parentElement&&x.parentElement!==el&&!x.previousSibling&&inl(x.parentElement)&&!x.parentElement.matches("ruby,.nb"))x=x.parentElement;   // その語で始まる span などの前に
+    const pv=x.previousSibling;if(pv&&pv.nodeType===1&&pv.tagName==="WBR")return;if(!pv&&x.parentElement===el&&x===el.firstChild)return;x.parentNode.insertBefore(document.createElement("wbr"),x)}}
+function brAll(root){if(!BR_ON)return;root=root||document.body;if(!root)return;const L=new Set();
+  if(root.nodeType===1){if(root.matches(BR_SEL))L.add(root);root.querySelectorAll(BR_SEL).forEach(e=>L.add(e));const c=root.parentElement&&root.parentElement.closest(BR_SEL);if(c)L.add(c)}
+  L.forEach(e=>{try{brRun(e)}catch(x){console.error("BR1",x)}})}
+let BR_OB=null;
+function brOn(){if(!BR_ON||BR_OB||typeof MutationObserver==="undefined")return;   // ふりがな（44 の MutationObserver）のあとに動くよう、読み込みのあとで作る
+  BR_OB=new MutationObserver(ms=>{BR_OB.disconnect();const L=new Set();
+    try{ms.forEach(m=>{const t=m.target;if(m.type==="characterData"){const e=t.parentElement&&t.parentElement.closest(BR_SEL);if(e)L.add(e);return}
+      m.addedNodes.forEach(x=>{if(!x.isConnected)return;if(x.nodeType===3){const e=x.parentElement&&x.parentElement.closest(BR_SEL);if(e)L.add(e)}else if(x.nodeType===1&&x.tagName!=="WBR"){if(x.matches(BR_SEL))L.add(x);x.querySelectorAll(BR_SEL).forEach(e=>L.add(e));const e=x.parentElement&&x.parentElement.closest(BR_SEL);if(e)L.add(e)}})});
+      L.forEach(e=>{try{brRun(e)}catch(x){console.error("BR1",x)}})}catch(e){console.error("BR1",e)}
+    BR_OB.observe(document.body,{childList:true,subtree:true,characterData:true})});
+  BR_OB.observe(document.body,{childList:true,subtree:true,characterData:true});queueMicrotask(()=>brAll());setTimeout(()=>brAll(),0)}
+if(BR_ON){document.documentElement.classList.add("brx");queueMicrotask(brOn)}
 /* ===== EQ1 スキルを自分で付ける案内（相談72、2026-12-02） ===== */
 // 決まり：claude/部品/届け/相談72/スキルを自分で付ける案内_決定.md（副塾長 2026-12-02 15:53「おすすめで」。文 K1〜K3 は2 のまま）。
 //   ・枠のスキルは、どれも自動では付けない（04 の openRoad・23 の skGet の1行に eqAutoOn() を足した。付けるのはいつも子ども自身）。
