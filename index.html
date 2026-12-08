@@ -425,10 +425,11 @@ header h1 small{display:block;font-size:11px;color:var(--sub);font-weight:500}
 .ch[disabled]{cursor:default}
 .ch .why{display:block;font-size:12px;color:var(--ng);margin-top:2px}
 .ch.correct .why{color:var(--ok)}
-.ox{display:grid;gap:8px}
+.ox{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .oxrow{border:1.5px solid var(--ink);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}
 .oxrow .lb{flex:none;font-weight:700;font-size:16px;width:20px}
-.oxrow .tx{flex:1;font-size:15px;line-height:1.5}
+.oxrow .tx{flex:1;min-width:0;font-size:15px;line-height:1.5}
+html.brx .oxrow .tx x-brnw{display:inline-block;white-space:normal}
 .oxrow .tx .why{display:block;font-size:12px;margin-top:2px}
 .oxb{flex:none;display:flex;gap:6px}
 .oxb button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:20px;font-weight:700;cursor:pointer}
