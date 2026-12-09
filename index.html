@@ -3521,6 +3521,19 @@ ruby.nwk rt,ruby.nwh rt{opacity:0;animation:inherit}
 /* 絵だけ（関ヶ原の3段階の確認・観測の箱）：文の左にこよみ（<b> の ::before。箱の子の並びは変えない） */
 .card>b[data-jcface]{display:block;position:relative;min-height:64px;padding-left:56px;text-align:left}   /* FB1（相談80 の①）：flex だと文・<br>・ruby が別々の横並びになり2列に分かれたので、<b> は1つのかたまりのまま折り返す */
 .card>b[data-jcface]::before{content:"";position:absolute;left:0;top:50%;width:46px;height:64px;margin-top:-32px;background:var(--jcimg) center/contain no-repeat}
+/* ===== 今日の暦と世阿弥の言葉2つ（KG1、相談102）。48_kyo.js ===== */
+/* ①今日の暦：オープニングのこよみの吹き出し（30 の .opbub と同じ形。2文と小さな字が入るように幅を広げ、字を少し小さく。置き場所は 30 の opBubFit） */
+.op .opbub.opkyo{width:min(330px,92vw);font-size:14px;line-height:1.55;padding:8px 12px 6px}
+.op .opbub.opkyo .kynt{display:block;margin-top:5px;padding-top:4px;border-top:1px dashed #c9b58a;font-size:11px;font-weight:500;line-height:1.45;color:#5a4a36}
+.op .opbub.opkyo.low{width:min(344px,95.5vw);font-size:13px;line-height:1.46;padding:6px 11px 4px}
+.op .opbub.opkyo.low .kynt{margin-top:3px;padding-top:3px}
+/* ②世阿弥の言葉A：ひみつの手帳の最初の行（口上と同じ形：原文 → 下に小さく訳と出典） */
+.kktecho .kysm{margin:6px 0 2px;padding:6px 10px 5px;border:1px solid #d8c48e;border-radius:8px;background:#fffdf6;text-align:center}
+.kktecho .kysm .kysm1{display:block;font-size:17px;font-weight:700;letter-spacing:.18em;color:#5b3a1e}
+.kktecho .kysm .kysm2{display:block;margin-top:2px;font-size:11px;font-weight:500;line-height:1.5;color:var(--sub)}
+/* ③世阿弥の言葉B：答え合わせの帯（ひびを初めて直したとき）。出典は吹き出しの外に小さく */
+.fb .stl.kysmb{color:#6b4a12;border:1px solid #d4a400;background:#fffbe9;font-weight:700}
+.fb .kysmsrc{margin:2px 8px 0 0;text-align:right;font-size:11px;font-weight:500;color:var(--sub)}
 /* ===== ふりがな（UI3、P8・T11）：44_furi.js が付ける ruby.fu と、星祭りの棚の品の名前 ===== */
 ruby.fu rt,.treit b rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
 ruby.fu{ruby-position:over}
@@ -3603,7 +3616,7 @@ const CFG={
  sup:{on:0,n:8,time:25},                     // 超上級（S1・S2、D13）：on＝本番で見せるか（1月下旬の S4 で 1 に。0 のあいだは入り口・知らせ・見聞・入試の陣に出さない）・1回の問題数・1問の秒数
  tsu:{n:6},                                   // 通史の並べかえ（N1、v21）：1回の問題数（1問は並べかえと同じ秒数）
  // 相談82（U64。仮）：sk.tamura＝坂上田村麻呂『征夷の遠征』Ⅰ・Ⅱ・Ⅲで、今日の観測の1問にのびる秒
- sk:{reveal:1,ev2:10,perDay:3,ev3:5,bake:{ev2:30,ev3:20,perDay:5},tamura:[3,5,8],shop:60,kaitai:500,disc:20,ogori:[10,12,15],ev2rest:5,god:{days:20,gold:5,chs:3},star:{half:0.5,fx:4000,tri:3500},bakeFx:4500,
+ sk:{reveal:1,ev2:10,perDay:3,ev3:5,bake:{ev2:30,ev3:10,perDay:5,bk:16},tamura:[3,5,8],shop:60,kaitai:500,disc:20,ogori:[10,12,15],ev2rest:5,god:{days:20,gold:5,chs:3},star:{half:0.5,fx:4000,tri:3500},bakeFx:4500,
   lk:{kb2:100,kb3:250,st2:3,st3:5,hp:1,exp:15,exp2:5,mul:1.5,cb:2.5,cap:5},tk:{hp:1},kg:{sec:1,hp:1},aw:{tsuda:5,sei:3,mitsu:10}},   // スキル（SK1、D15）：1レベルで分かる項目・Ⅱまでのプレイ回数・1日に数える回数・Ⅲまでの日数・化ける地雷の回数と日数・店のスキルの値段・解体新書の値段・楽市楽座の値引き（％）・平清盛の驕りⅠⅡⅢの％・神スキルの隠しミッション（続ける日数・金の★5の数・章の数）・化ける演出（ミリ秒）
   // ↑ lk・tk・kg・aw（Y1、D18。U6 で 23 から移した。どれも仮＝T3）：連携＝見聞の数（G3 の段がないとき）・G3 の段（どれかの章）・最大HP・3人の経験値％／ボスの特効の最大HP／関ヶ原の東軍（家康）の1問の秒・西軍（三成）の最大HP／目覚め＝津田梅子のコンボ・清少納言の回数・三成の1プレイの枚数
  jin:{n:20,time:300,adv:4,sort:3,sup:1,clear:100,fx:2800},   // 入試の陣（N2・N3、v23）：1回の問題数・制限時間（秒）・上級編（型1〜4から）・並べかえ・超上級（見えるときだけ。上級編の分と入れかえ）の問題数・満点のボーナス（EXP、1日1回）・初めての満点の演出（ミリ秒、3000まで）
@@ -5085,13 +5098,15 @@ chPart("H3","skill",{list:[
       "クリティカルが出やすくなる（＋8％）。"],
   lr:"大阪町奉行所の元役人で陽明学を学び、1837年、ききんで苦しむ人々を救おうと兵をあげた。"},
  {k:"tanuma",nm:"田沼意次の『わいろの噂』",who:"田沼意次",waza:"わいろの噂",kj:"打",yomi:"わいろのうわさ",nm3:"田沼意次の『株仲間の商い』",waza3:"株仲間の商い",yomi3:"かぶなかまのあきない",lv:"mine",how:{t:"s3",n:10},q:["C20","C21"],
-  bake:1,   // 化ける地雷：進化の回数・日数は CFG.sk.bake、Ⅲの条件は q の問題が金の★5
-  e:[{tanuma:{up:1,loss:6,hp:-1,mul:1}},{tanuma:{up:1,loss:4,hp:-1,mul:1}},{tanuma:{up:0,loss:0,hp:1,mul:2}}],   // RV1-2（D63 の1）
+  bake:1,   // 化ける地雷：進化の回数・日数は CFG.sk.bake。見えるⅢは日数だけ、化けるのは見えるⅢのあと付けて終えたプレイ CFG.sk.bake.bk 回＋q の問題が金の★5（TN1・相談103）
+  e:[{tanuma:{up:1,loss:6,hp:-1,mul:1}},{tanuma:{up:1,loss:4,hp:-1,mul:1}},{tanuma:{up:1,loss:2,hp:-1,mul:1}},{tanuma:{up:0,loss:0,hp:1,mul:2}}],   // RV1-2（D63 の1）。TN1：Ⅰ・Ⅱ・見えるⅢ（取られる2枚）・化けた の4つ
   ds:["★が初めて上がった問題の和同開珎が、1問につき＋1。ただし、まちがえるたびに和同開珎を6枚取られる（足りなければ、このプレイでもらう分から引く）。最大HP−1（HPは♥の勝負だけ）。",
       "★が初めて上がった問題の和同開珎が、1問につき＋1。ただし、まちがえるたびに和同開珎を4枚取られる（足りなければ、このプレイでもらう分から引く）。最大HP−1（HPは♥の勝負だけ）。",
+      "★が初めて上がった問題の和同開珎が、1問につき＋1。ただし、まちがえるたびに和同開珎を2枚取られる（足りなければ、このプレイでもらう分から引く）。最大HP−1（HPは♥の勝負だけ）。",
       "最大HP＋1（HPは♥の勝負だけ）。問題に正解してもらう和同開珎が2倍。まちがえても取られない。"],
   lr:"老中として、商人に株仲間をつくることをすすめて税を取ったが、わいろが広がったと批判された。",
   hint:"……その評判には、別の見方もある。",
+  hint3:"……その評判には、まだ別の見方もあるようだ。",   // TN1（相談103 の1 の8）：見えるⅢだけ
   lr3:"老中として株仲間を認めて商人の力を生かし、俵物の輸出をさかんにして、幕府の収入を増やそうとした。近年は、その政治を見直す見方もある。"},
  // SK1-5（2026-11-19、「claude/問題/スキル_一覧_案.md」の13〈確定〉）：いつも効くスキル（パッシブ。ty "pas"・ポイント3＝sp:3）。e の kakoi は 27_luck.js（r：1＝試験官との勝負と入試の陣・2＝HPのあるすべてのプレイ、next：次の日も）
  {k:"kakoimai",nm:"松平定信の『寛政の囲い米』",who:"松平定信",waza:"寛政の囲い米",kj:"集",yomi:"かんせいのかこいまい",lv:"pas",ty:"pas",sp:3,how:{t:"half"},q:["C22"],
@@ -11358,7 +11373,7 @@ function spBind(){
       const d2=load();skR(d2);if(!spGet(d2,k))return;save(d2);skills();
       popup(`<div class="trecard"><div class="trek">スキルを取得した！</div><div class="trecn">${skNmCard(d2,k)}</div><div class="wdef">${skDs(d2,k,1)}</div><p class="treds">${eqd(d2,k)?"枠に付けた。付けているあいだ効く。":"スキルの画面で、枠に付けると効く。"}</p><p class="treds">のこりのスキルポイント ${spHave(d2)}</p></div>`)})});
   app.querySelectorAll("[data-spback]").forEach(b=>b.onclick=()=>{const k=b.dataset.spback,d=load();if(!spPaid(d,k)||!d.sp.tk)return;
-    const c=d.sp.pd[k],st3=skStage(d,k),bk=skBake(k)&&st3===3,h=spHave(d);
+    const c=d.sp.pd[k],st3=skStage(d,k),bk=skBk(d,k),h=spHave(d);
     spAsk(`<div class="treci">${spTokuIcon(1)}</div><div class="spaskk">${SP_TOKU.nm}を使う？</div><b>${skName(d,k)}を手放す</b>
       <p>スキルポイント ${h} → <b>${h+c}</b>（${c}ポイントもどる）</p><p>手放したスキルは「取得できる」にもどる。もう一度ポイントで取得できる。</p>
       ${st3>1||(d.sk.ev[k]&&d.sk.ev[k].n)?`<p class="spwarn">今の段（${["","Ⅰ","Ⅱ","Ⅲ"][st3]}）と、進化までの回数・日数は消える。もう一度取得すると、Ⅰからやり直し。</p>`:""}
@@ -11385,10 +11400,11 @@ function spShopBind(back){const b=app.querySelector("[data-sptoku]");if(!b)retur
       popup(`<div class="trecard"><div class="trek">${SP_TOKU.nm}を手に入れた！</div><div class="treci">${spTokuIcon(1)}</div><div class="trecn">${SP_TOKU.nm}</div><div class="trecy">${SP_TOKU.yomi}</div><div class="wdef">${SP_TOKU.ef}</div><p class="treds">スキルの画面の、ポイントで取得したスキルのカードで使う。</p></div>`)}))}}
 
 /* --- 記録 d.sk：ev＝{key:{s:段1〜3, n:Ⅱまでに数えたプレイ, dd:数えた日, dc:その日に数えた数, days:[Ⅱのあと付けて挑戦した日]}}、rv＝{key:分かった項目の数0〜3}、
-   lv＝ロックの中身を分けたレベル、fd＝その日の最初のプレイを終えた日、rz＝今日の復習を0にした日の並び、bake＝田沼意次が化けた演出を見た時刻 --- */
+   lv＝ロックの中身を分けたレベル、fd＝その日の最初のプレイを終えた日、rz＝今日の復習を0にした日の並び、bake＝田沼意次が化けた演出を見た時刻
+   TN1（相談103）：化ける地雷（田沼意次）の ev に t3＝見えるⅢに上がった印・bn＝見えるⅢのあと付けて終えたプレイの数・bk＝化けた時刻（足す形） --- */
 function skR(d){
   spR(d);   // SP1：スキルポイントの記録 d.sp（足す形で読む）
-  if(d.sk&&typeof d.sk==="object"){const s=d.sk;s.ev=s.ev||{};s.rv=s.rv||{};s.rz=s.rz||[];s.st=s.st||{};if(s.lv==null)s.lv=lvNow(d);skTriR(d);return s}
+  if(d.sk&&typeof d.sk==="object"){const s=d.sk;s.ev=s.ev||{};s.rv=s.rv||{};s.rz=s.rz||[];s.st=s.st||{};if(s.lv==null)s.lv=lvNow(d);skTriR(d);skBkR(d);return s}
   d.sk={ev:{},rv:{},lv:1,fd:"",rz:[],bake:0,st:{}};
   // 前の版の記録・新しい記録とも：今のレベルまでに分かっているはずの分（Lv−1）を、まとめて分かった形で始める（Claude判断）
   const L=lvNow(d);skReveal(d,(L-1)*CFG.sk.reveal);d.sk.lv=L;
@@ -11399,16 +11415,22 @@ function skR(d){
 function skTriR(d){const s=d.sk;if(!s.tri&&skStarAll(d)){s.tri=Date.now();if(!d.titles.includes(SK_STAR_TITLE))d.titles.push(SK_STAR_TITLE)}}
 const skToday=()=>new Date(Date.now()).toDateString();
 const skStage=(d,k)=>{const e=d.sk&&d.sk.ev[k];return e&&e.s||1};
+// TN1（相談103 の1 の7）：化けた印。見えるⅢ（e.s 3・e.t3）と化けたあと（e.bk）を分ける。t3 のないⅢは前の版で化けた子（下の skBkR が bk を付ける）
+const skBk=(d,k)=>{const e=d&&d.sk&&d.sk.ev&&d.sk.ev[k];return !!(e&&e.s===3&&SKD[k]&&SKD[k].bake&&(e.bk||!e.t3))};
+const skIx=(d,k)=>skStage(d,k)-1+(skBk(d,k)?1:0);   // その段の働き・説明の番号（化けた田沼意次は4つ目）
+const sk3n=(d,k)=>SKD[k]&&SKD[k].bake?skBk(d,k):skStage(d,k)===3;   // Ⅲの名前・技・読み・人物の説明を使うか（化ける地雷は化けたあとだけ）
+// 前の版の記録：Ⅲ（化けた子）に化けた印を付ける（相談103 の1 の10。Ⅱの子は e.days をそのまま使う＝skFinish）
+function skBkR(d){const ev=d.sk&&d.sk.ev||{};Object.keys(ev).forEach(k=>{const e=ev[k];if(e&&e.s===3&&SKD[k]&&SKD[k].bake&&!e.t3&&!e.bk)e.bk=d.sk.bake||1})}
 const skEvo=k=>!!(SK1_EV[k]||SKD[k]||PAS1_EV[k]);   // 進化するスキル（枠に付けるスキルと、いつも効くスキル〈SK1-5 から。第1章の2つは 27 の PAS1_EV〉。スタースキルは進化しない）
 const skEvRow=k=>SK1_EV[k]||SKD[k]||PAS1_EV[k];
-const skName=(d,k)=>SKD[k]&&SKD[k].nm3&&skStage(d,k)===3?SKD[k].nm3:SK[k].name;
+const skName=(d,k)=>SKD[k]&&SKD[k].nm3&&sk3n(d,k)?SKD[k].nm3:SK[k].name;
 // SN1（D40）：人物名・技の名前。文の中は SK[k].name（「藤原道長の『望月の栄華』」）、『』で囲む所は skNmPlain、カードの見出しは skNmCard
 const skWho=k=>{const s=SK[k];if(!s)return "";if(s.who)return s.who;const i=String(s.name).indexOf("の");return i>0?s.name.slice(0,i):""};
-const skWaza=(d,k)=>{const s=SK[k];if(!s)return "";if(d&&SKD[k]&&SKD[k].waza3&&skStage(d,k)===3)return SKD[k].waza3;if(s.waza)return s.waza;const i=String(s.name).indexOf("の");return String(s.name).slice(i+1).replace(/[『』]/g,"")};
+const skWaza=(d,k)=>{const s=SK[k];if(!s)return "";if(d&&SKD[k]&&SKD[k].waza3&&sk3n(d,k))return SKD[k].waza3;if(s.waza)return s.waza;const i=String(s.name).indexOf("の");return String(s.name).slice(i+1).replace(/[『』]/g,"")};
 const skNmPlain=(d,k)=>{const w=skWho(k);return (w?w+"の":"")+skWaza(d,k)};
 const skNmCard=(d,k)=>`<b class="sknw"><small class="sknwho">${skWho(k)}</small><b class="sknwz">${skWaza(d,k)}</b></b>`;   // span を使わない（.slots span などの見た目が中にかからないように）
-const skYomi=(d,k)=>SKD[k]?(SKD[k].nm3&&skStage(d,k)===3?SKD[k].yomi3:SKD[k].yomi):"";
-function skDs0(d,k,s){s=s||skStage(d,k);const r=skEvRow(k);if(!r||s===1)return SK[k].ds;const t=r.ds[s-1];return typeof t==="string"?t:t.t}
+const skYomi=(d,k)=>SKD[k]?(SKD[k].nm3&&sk3n(d,k)?SKD[k].yomi3:SKD[k].yomi):"";
+function skDs0(d,k,s){const i=s?s-1:skIx(d,k),r=skEvRow(k);if(!r||i===0)return SK[k].ds;const t=r.ds[i];return typeof t==="string"?t:t.t}   // TN1：s 4＝化けた田沼意次
 // RV1-2（D62 の10）：♥の勝負だけで効くスキルと、HPの所だけ♥の勝負のスキルは、説明の最後にことわる
 const SK_HEART=["ogori","gotoba","perry","himiko","mutsu","sato"];   // sato は D63 の7
 function skDs(d,k,s){let x=skDs0(d,k,s);if(SK_HEART.includes(k))x+="（♥の勝負だけで効く）";else if(k==="yoshitsune")x+="（HPは♥の勝負だけ）";return k==="gakumon"&&d&&typeof mgHas==="function"&&!mgHas(d)?x+"（星の水がめが届いてから効く）":x}
@@ -11416,7 +11438,7 @@ function skDs(d,k,s){let x=skDs0(d,k,s);if(SK_HEART.includes(k))x+="（♥の勝
 /* --- SV1（相談81 の②）：スキルの進化の一行。カードはⅠの文の下に、進化した段ごとの一行（Ⅱ＝銀・Ⅲ＝金）。進化の全画面・結果画面もその段の一行。
    文は claude/部品/届け/相談81/スキル進化の追加の一行_決定.md の1（GK2 で直した文。変えるときは副塾長の確認）。数は CFG とその段の働き e から差しこむ。
    SK_EVL[k]＝[Ⅱの一行, Ⅲの一行]（どれも e＝その段の働き → 文）。章のデータの skill の行に evl:[…] があれば、そちらを使う（公民の章などを足すとき）。
-   化ける田沼意次のⅢは一行なし（名前と説明が変わる）。一行のないスキル・段は、今までどおりその段の説明（skDs）。 --- */
+   化けた田沼意次は一行なし（名前と説明が変わる）。見えるⅢ（TN1・相談103 の1 の4）は金の一行。一行のないスキル・段は、今までどおりその段の説明（skDs）。 --- */
 const skFr=f=>{for(let b=2;b<=12;b++){const a=Math.round(f*b);if(Math.abs(a/b-f)<1e-9)return a*2===b?"半分":`${b}分の${a}`}return String(f)};
 const SK_EVL={
  himiko:[e=>"最初のまちがいでは、コンボもとぎれなくなった！",e=>"HPが1になったとき、1度だけHPが1もどるようになった！"],
@@ -11439,7 +11461,7 @@ const SK_EVL={
  ieyasu:[e=>`HPが0になっても、HP${e.revive.to}のまま続けられるようになった！`,e=>`1プレイに${e.revive.n}回、HPが0になっても続けられるようになった！`],
  yoshimune:[e=>`和同開珎が＋${e.dayCoin.n}になった！`,e=>`和同開珎が＋${e.dayCoin.n}になった！`],
  oshio:[e=>`クリティカルが＋${e.crit.p}％になった！`,e=>`クリティカルが＋${e.crit.p}％になった！`],
- tanuma:[e=>`取られる和同開珎が${e.tanuma.loss}枚に減った！`,null],
+ tanuma:[e=>`取られる和同開珎が${e.tanuma.loss}枚に減った！`,e=>`取られる和同開珎が${e.tanuma.loss}枚に減った！`],   // TN1（相談103 の1 の4）：見えるⅢの一行
  kakoimai:[e=>"HPのあるすべてのプレイ（関ヶ原はのぞく）で効くようになった！",e=>"観測を終えた次の日も、効くようになった！"],
  mutsu:[e=>`1プレイに${e.twinHeal.n}回、HPがもどるようになった！`,e=>`1プレイに${e.twinHeal.n}回HPがもどり、HPが最大のときはかわりにコンボが${e.twinHeal.cb}つ多く進むようになった！`],
  iwakura:[e=>`1プレイに${e.bounce.n}回、HPがもどるようになった！`,e=>`1プレイに${e.bounce.n}回、HPがもどるようになった！`],
@@ -11455,8 +11477,8 @@ const SK_EVL={
 };
 // その段（2・3）の一行（なければ ""）
 function skEvLine(k,s){if(s<2||s>3)return "";const r=skEvRow(k);if(!r||!r.e||!r.e[s-1])return "";const L=(SKD[k]&&SKD[k].evl)||SK_EVL[k],f=L&&L[s-2];if(!f)return "";try{return typeof f==="function"?f(r.e[s-1]):String(f)}catch(e){return ""}}
-// カードの説明：Ⅰの文 ＋ 進化した段ごとの一行。化けた田沼意次（Ⅲ）と、一行のない段があるスキルは今までどおり
-function skDsCard(d,k){const s=skStage(d,k);if(!skEvo(k)||s<2||(skBake(k)&&s===3))return `<div class="ds">${skDs(d,k)}</div>`;
+// カードの説明：Ⅰの文 ＋ 進化した段ごとの一行。化けた田沼意次と、一行のない段があるスキルは今までどおり
+function skDsCard(d,k){const s=skStage(d,k);if(!skEvo(k)||s<2||skBk(d,k))return `<div class="ds">${skDs(d,k)}</div>`;
   const L=[];for(let i=2;i<=s;i++){const t=skEvLine(k,i);if(!t)return `<div class="ds">${skDs(d,k)}</div>`;L.push(`<div class="skevl s${i}"><b class="skevb">${["","Ⅰ","Ⅱ","Ⅲ"][i]}</b><span class="skevt">${t}</span></div>`)}
   return `<div class="ds">${skDs(d,k,1)}</div>${L.join("")}`}
 // 進化した（全画面・結果画面の箱）の文：その段の一行。なければ今までどおりその段の説明
@@ -11465,10 +11487,10 @@ const skEvS=(d,k,s)=>skEvLine(k,s||skStage(d,k))||skDs(d,k);
 const skPerDay=k=>skBake(k)&&CFG.sk.bake&&CFG.sk.bake.perDay?CFG.sk.bake.perDay:CFG.sk.perDay;
 const SK_REST=["himiko","daibutsu","yoritomo","hakuseki","ieyasu","kakoimai","mutsu","iwakura","yoshida","inukai","sato","ogori","gotoba","perry","montesquieu"];
 const skRest=(d,k)=>SK_REST.includes(k)||(k==="mitsunari"&&!skAw(d,"mitsunari"));   // U10（⑥の続き）
-const skLr=(d,k)=>SKD[k]&&SKD[k].lr3&&skStage(d,k)===3?SKD[k].lr3:SK[k].lr;
+const skLr=(d,k)=>SKD[k]&&SKD[k].lr3&&sk3n(d,k)?SKD[k].lr3:SK[k].lr;
 const skBake=k=>!!(SKD[k]&&SKD[k].bake);
 // 付けているスキルの、今の段の働き（なければ null）
-function skE(d,k){if(!eqd(d,k))return null;const r=skEvRow(k);return r?r.e[skStage(d,k)-1]:null}
+function skE(d,k){if(!eqd(d,k))return null;const r=skEvRow(k);return r?r.e[skIx(d,k)]:null}
 // 付けているスキルの中から、その働きの形を持つものを1つ探す（第2章からのスキル）。{k,p}
 function skFind(d,prim){for(const k of d.eq){if(!SKD[k])continue;const e=skE(d,k);if(e&&e[prim])return{k,p:e[prim]}}return null}
 
@@ -11621,7 +11643,7 @@ function skBtns(d,it){
   if(ys&&!SK_NOSKIP.includes(st.mode)&&!st.boss){
     const can=((it.k==="s1"&&!it.tile)||[1,2,3,4].includes(it.ty))&&!it.skd&&st.idx<st.set.length-1&&st.sk.skip<ys.p.n;
     a.push(`<button class="sbtn skskip" id="skSkip" ${can?"":"disabled"}>とばす（後回し・のこり${Math.max(0,ys.p.n-st.sk.skip)}）</button>`)}
-  const tn=skFind(d,"tanuma");if(tn&&skStage(d,tn.k)===3)a.push(`<span class="sknj">${skName(d,tn.k)}</span>`);
+  const tn=skFind(d,"tanuma");if(tn&&skBk(d,tn.k))a.push(`<span class="sknj">${skName(d,tn.k)}</span>`);
   if(st.ob&&st.idx===0&&!st.results.length){const r=d.eq.filter(k=>SK[k]&&skRest(d,k));if(r.length)a.push(`<div class="skrestl">おやすみ中：${SK[r[0]].who}${r.length>1?`ほか${r.length-1}つ`:""}（♥の勝負で効く）</div>`)}   // RV1-2（D62 の2-3）
   if(st.idx===0&&!st.results.length){const l=skLkLine(d);if(l)a.push(l)}   // Y1：連携ボーナス・目覚めの一行（1問目だけ）
   return a;
@@ -11669,7 +11691,7 @@ function skGet(d,k){if(owns(d,k))return false;d.own.push(k);if(!d.open.includes(
 function skEv(d,k){const e=d.sk.ev[k]=d.sk.ev[k]||{s:1,n:0,dd:"",dc:0,days:[]};e.days=e.days||[];return e}
 const skNeed2=k=>pasIs(k)?CFG.pas.ev2:skBake(k)?CFG.sk.bake.ev2:SK_REST.includes(k)?CFG.sk.ev2rest:CFG.sk.ev2;   // RV1-2（D63 の4）：観測でおやすみのスキルは Ⅱまで5回   // SK1-5：いつも効くスキルは CFG.pas
 const skNeed3=k=>pasIs(k)?CFG.pas.ev3:skBake(k)?CFG.sk.bake.ev3:CFG.sk.ev3;
-// Ⅲの条件：その人物が答えの問題が全部★3以上（田沼意次は金の★5）。人物の問題がないスキルは、その章の問題の半分が★3以上
+// Ⅲの条件：その人物が答えの問題が全部★3以上（田沼意次は化ける条件＝金の★5。見えるⅢは日数だけ＝TN1）。人物の問題がないスキルは、その章の問題の半分が★3以上
 function skQIds(k){const r=skEvRow(k),ch=skChOf(k);return r&&r.q?r.q.map(id=>chPre(ch)+id):null}
 function skQOk(d,k){const ids=skQIds(k),ch=skChOf(k);
   if(!ids){const Q=chQ(ch);return Q.filter(q=>effM(d,q.id)>=3).length>=Math.ceil(Q.length/2)}
@@ -11679,9 +11701,9 @@ function skLeft(d,k){
   if(pasIs(k))return pasLeft(d,k);   // SK1-5：いつも効くスキルは復習の行動で進化する（27_luck.js）
   const s=skStage(d,k);if(!skEvo(k)||s>=3)return "";const e=d.sk.ev[k]||{n:0,days:[]};
   if(s===1)return SK_REST.includes(k)?`Ⅱまで あと${Math.max(0,skNeed2(k)-e.n)}回（♥の勝負で、付けて最後まで終えたプレイ。1日${CFG.sk.perDay}回まで数える）`:`Ⅱまで あと${Math.max(0,skNeed2(k)-e.n)}回（付けて最後まで終えたプレイ。1日${skPerDay(k)}回まで数える）`;
-  const ids=skQIds(k),q=ids?ids.filter(id=>skBake(k)?effM(d,id)!==5:effM(d,id)<3):[];
+  const bq=skBake(k),ids=bq?null:skQIds(k),q=ids?ids.filter(id=>effM(d,id)<3):[];   // TN1（相談103 の1 の2）：田沼意次は日数だけ（人物の問題の条件は書かない）
   const dl=Math.max(0,skNeed3(k)-e.days.length);
-  const qt=ids?(q.length?`${ids.map(id=>QBY[id]?QBY[id].a:id).filter((v,i,a)=>a.indexOf(v)===i).join("・")}の問題をあと${q.length}問${skBake(k)?"金の★5":"★3"}に`:""):(skQOk(d,k)?"":`${chNo(skChOf(k))}の問題の半分を★3に`);
+  const qt=bq?"":ids?(q.length?`${ids.map(id=>QBY[id]?QBY[id].a:id).filter((v,i,a)=>a.indexOf(v)===i).join("・")}の問題をあと${q.length}問${skBake(k)?"金の★5":"★3"}に`:""):(skQOk(d,k)?"":`${chNo(skChOf(k))}の問題の半分を★3に`);
   return `Ⅲまで ${dl?`あと${dl}日（付けて挑戦した日）`:""}${dl&&qt?"・":""}${qt}${!dl&&!qt?"次のプレイで進化":""}`;
 }
 
@@ -11693,13 +11715,17 @@ function skFinish(d,why,before){
     // 1. 進化（付けているスキル）
     const eb=skFind(d,"evoBoost"),ebN=[];   // SK1-3：田中角栄の列島改造
     const skHalf=why!=="over"&&(!st||st.results.filter(r=>!r.to&&!r.see).length*2>=st.set.length);   // RV1-2（D63 の3）：半分以上に答えて終えたプレイだけ数える。RD1（副塾長 2026-12-02「over は数えない」）：経験値0 で終わる回（"over"）は数えない
-    d.eq.filter(skEvo).forEach(k=>{if(!skHalf||(st&&st.osa)||(st&&st.ob&&skRest(d,k)))return;const e=skEv(d,k),s0=e.s;   // RV1-2（D62 の2-5）：おやすみのスキルは、今日の観測では進化の回数を進めない
+    d.eq.filter(skEvo).forEach(k=>{if(!skHalf||(st&&st.osa)||(st&&st.ob&&skRest(d,k)))return;const e=skEv(d,k),s0=e.s,bk0=!!e.bk,bq=skBake(k),B=CFG.sk.bake;   // RV1-2（D62 の2-5）：おやすみのスキルは、今日の観測では進化の回数を進めない
       if(e.s===1){if(e.dd!==today){e.dd=today;e.dc=0}if(e.dc<skPerDay(k)){e.dc++;e.n++;if(eb&&eb.k!==k){e.n+=eb.p.n;ebN.push(k)}}if(e.n>=skNeed2(k)){e.s=2;e.days=[]}}
-      else if(e.s===2){if(!e.days.includes(today))e.days.push(today);if(e.days.length>=skNeed3(k)&&skQOk(d,k))e.s=3}
-      if(e.s>s0){const nm=skName(d,k),mk=["","Ⅰ","Ⅱ","Ⅲ"][e.s];
-        html.push(`<div class="get skget"><div class="k">スキルが進化した！</div><div class="v">${nm}　${mk}</div><div class="s${skEvLine(k,e.s)?` skevs s${e.s}`:""}">${skEvS(d,k,e.s)}</div></div>`);   // SV1：その段の一行
-        if(skBake(k)&&e.s===3)fx.push({run:done=>skBakeFx(k,done)});
-        else fx.push({k:"skev",cls:"skevfx",t:"スキルが進化した！",v:`${nm}　${mk}`,s:skEvS(d,k,e.s)})}});   // SV1：その段の一行
+      else if(e.s===2){const b0=e.days.length;if(!e.days.includes(today))e.days.push(today);
+        if(e.days.length>=skNeed3(k)&&(bq||skQOk(d,k))){e.s=3;   // TN1（相談103 の1 の2）：田沼意次は日数だけで見えるⅢ
+          if(bq){e.t3=1;e.bn=Math.min(B.bk,Math.max(0,b0-skNeed3(k))*2);if(e.bn>=B.bk&&skQOk(d,k))e.bk=Date.now()}}}   // 1 の10：前の版で10日をこえていた日数×2回を持ち越す（16回まで）。届いて2問も金なら見えるⅢを飛ばして化ける
+      else if(e.s===3&&bq&&!e.bk){e.bn=(e.bn||0)+1;if(e.bn>=B.bk&&skQOk(d,k))e.bk=Date.now()}   // TN1（1 の5・6）：見えるⅢのあと付けて終えたプレイ（1日の上限なし）。16回以上で2問が金の★5なら、この結果画面で化ける
+      const bkN=bq&&!!e.bk&&!bk0;   // 化けた（見えるⅢの演出・一行は出さない）
+      if(e.s>s0||bkN){const nm=skName(d,k),mk=["","Ⅰ","Ⅱ","Ⅲ"][e.s],ln=!bkN&&skEvLine(k,e.s),sx=bkN?skDs(d,k,4):skEvS(d,k,e.s);
+        html.push(`<div class="get skget"><div class="k">スキルが進化した！</div><div class="v">${nm}　${mk}</div><div class="s${ln?` skevs s${e.s}`:""}">${sx}</div></div>`);   // SV1：その段の一行
+        if(bkN)fx.push({run:done=>skBakeFx(k,done)});
+        else fx.push({k:"skev",cls:"skevfx",t:"スキルが進化した！",v:`${nm}　${mk}`,s:sx})}});   // SV1：その段の一行
     if(ebN.length)html.push(`<div class="skline">${SK[eb.k].name}：${ebN.map(k=>skName(d,k)).join("・")}の「Ⅱまでの回数」が${eb.p.n}回多く進んだ</div>`);
     // 2. 章のスキル（強・平凡・弱・地雷）を手に入れる
     //    SP1（D25）：ポイントで取得するスキルは、ここで「開放」（効き目が全部見える）。取得はスキルの画面でポイントを払う
@@ -11818,9 +11844,9 @@ function skills(){
   const own=d.own.filter(k=>SK[k]);
   const slotSk=own.filter(k=>SK[k].ty==="slot"),pas=own.filter(k=>SK[k].ty==="pas");
   const pct=Math.min(CFG.expCap,pas.reduce((t,k)=>t+(CFG.pct[k]||0),0)+skOgori(d));
-  const card=k=>{const s=SK[k],on=eqd(d,k),ev=skEvo(k),st3=skStage(d,k),bk=skBake(k),nm=skName(d,k);
-    return `<div class="skc ${on||s.ty!=="slot"?"have":""} ${bk?"skbk"+st3:""}" data-sk="${k}"><div><span class="nm">${skNmCard(d,k)}</span>${ev?`<span class="skst s${st3}">${["","Ⅰ","Ⅱ","Ⅲ"][st3]}</span>`:""}${s.ty==="pas"?`<span class="ty pas">いつも効く</span>`:s.ty==="god"?`<span class="ty kami">★</span>`:on?`<span class="ty">付けている</span>`:""}${skRest(d,k)?`<span class="ty skrest">観測ではおやすみ</span>`:""}</div>
-    ${skDsCard(d,k)}${ev&&st3<3?`<div class="sknext">進化すると強くなる　<small>${skLeft(d,k)}</small></div>`:""}<div class="lr">${skLr(d,k)}</div>${skAwHtml(d,k)}${bk&&st3<3?`<div class="skhint">${SKD[k].hint}</div>`:""}${spBackBtn(d,k)}
+  const card=k=>{const s=SK[k],on=eqd(d,k),ev=skEvo(k),st3=skStage(d,k),bk=skBake(k),nm=skName(d,k),bkd=skBk(d,k);
+    return `<div class="skc ${on||s.ty!=="slot"?"have":""} ${bk?"skbk"+(bkd?3:Math.min(st3,2)):""}" data-sk="${k}"><div><span class="nm">${skNmCard(d,k)}</span>${ev?`<span class="skst s${st3}">${["","Ⅰ","Ⅱ","Ⅲ"][st3]}</span>`:""}${s.ty==="pas"?`<span class="ty pas">いつも効く</span>`:s.ty==="god"?`<span class="ty kami">★</span>`:on?`<span class="ty">付けている</span>`:""}${skRest(d,k)?`<span class="ty skrest">観測ではおやすみ</span>`:""}</div>
+    ${skDsCard(d,k)}${ev&&st3<3?`<div class="sknext">進化すると強くなる　<small>${skLeft(d,k)}</small></div>`:""}<div class="lr">${skLr(d,k)}</div>${skAwHtml(d,k)}${bk&&!bkd?`<div class="skhint">${st3===3&&SKD[k].hint3?SKD[k].hint3:SKD[k].hint}</div>`:""}${spBackBtn(d,k)}
     ${s.ty==="slot"?`<button class="btn ${on?"ghost":""}" data-eq="${k}" ${!on&&d.eq.length>=n?"disabled":""}>${on?"外す":d.eq.length>=n?"枠がいっぱい":"付ける"}</button>`:""}</div>`};
   const lock=k=>{const v=skRv(d,k),r=SKD[k];
     if(!v)return `<div class="skc lock mini" data-lk="${k}"><span class="nm">？？？</span>${r&&r.how.t==="shop"?`<span class="ty shop">店</span>`:""}<small>人物・手に入れ方・効き目：？？？</small></div>`;
@@ -11835,7 +11861,7 @@ function skills(){
     return `<details class="ssfold skfold" data-ch="${ch}"${SK_FOLD.has(ch)?" open":""}><summary><span><span style="white-space:nowrap">${chNo(ch)}</span>　<span style="white-space:nowrap">手に入れていないスキル　${L.length}${tsuKo(L.length)}</span></span><span class="ssar">▶</span></summary><div class="sopts">${L.map(lock).join("")}</div></details>`}).join("");
   const lead="スキルは、レベルや地図の星座・★3の数で増えます。枠に付けたスキルだけが効きます（いつでも付けかえられます）。付けて使い続けると、スキルが進化します。";
   let h=`<div class="card"><div class="sshd"><div class="tag">スキル</div><button type="button" class="ssq" id="skQ" aria-label="スキルの説明">？</button></div>${skStarHtml(d)}${spBoxHtml(d)}
-  <div class="slots">${Array.from({length:Math.max(3,n)},(_,i)=>i<n?`<span class="${d.eq[i]?"on":""} ${d.eq[i]&&skBake(d.eq[i])&&skStage(d,d.eq[i])===3?"sknj":""}">${d.eq[i]?skNmCard(d,d.eq[i]):"空き"}</span>`:`<span class="off">枠${i+1}<br>まだ</span>`).join("")}</div>
+  <div class="slots">${Array.from({length:Math.max(3,n)},(_,i)=>i<n?`<span class="${d.eq[i]?"on":""} ${d.eq[i]&&skBk(d,d.eq[i])?"sknj":""}">${d.eq[i]?skNmCard(d,d.eq[i]):"空き"}</span>`:`<span class="off">枠${i+1}<br>まだ</span>`).join("")}</div>
   <div class="branch"><h3>枠に付けるスキル<small>${slotSk.length}${tsuKo(slotSk.length)}</small></h3><div class="sopts">${slotSk.length?slotSk.map(card).join(""):`<div class="skc secret"><div class="ds">まだありません</div></div>`}</div></div>
   ${spOpenHtml(d)}
   ${skLkBox(d)}
@@ -12247,7 +12273,7 @@ const KO_UW=[
   t:["急に深い霧が出る日には、不思議なことが起きるんだって。","星めぐりや星のおさらいの前に霧が出たら、引き返さずに進んでみるといいらしいよ。"]},
  {k:"U2",c:d=>!!(d.fxSeen&&d.fxSeen.sekifx),f:d=>!!(d.fxSeen&&d.fxSeen.sekitk),
   t:["天下をとった人だけが見られる光が、あるらしいよ。","関ヶ原で何度も勝ちぬいた人は、金色の光を見るらしいよ。"]},   // SE3（相談86 の決定の3の7）：2段目を直した
- {k:"U3",c:d=>owns(d,"tanuma"),f:d=>typeof skStage==="function"&&skStage(d,"tanuma")===3,
+ {k:"U3",c:d=>owns(d,"tanuma"),f:d=>typeof skBk==="function"&&skBk(d,"tanuma"),   // TN1（相談103 の1 の7）：化けたときだけ「見つけた」
   t:["人の評判って、時がたつと変わることもあるんだよね。","田沼意次の評判って、本当に悪いだけなのかな……。"]},
  {k:"U4",c:d=>!!(d.kb&&typeof kbStageMax==="function"&&kbStageMax(d)>=3),f:d=>!!(d.sk&&d.sk.lk&&Object.keys(d.sk.lk).length),
   t:["歴史の人物は、ひとりで歴史をつくったわけじゃないんだよね。","ゆかりのある人どうしの力を、いっしょに付けるとね……何かが起きるらしいよ。"]},
@@ -15194,7 +15220,7 @@ function kjOn(){try{return !(HK.kjOff&&HK.kjOff())}catch(e){return true}}
 // 記録 d.kj：{スキルのkey:初めて見た時刻, key+":3":Ⅲ, key+":aw":目覚め}。初めて作るときは、今持っている・Ⅲ・目覚めているものを「見たこと」（0）にする
 function kjR(d){if(d.kj)return d.kj;const k={};
   (d.own||[]).forEach(x=>{k[x]=0});
-  const ev=d.sk&&d.sk.ev||{};Object.keys(ev).forEach(x=>{if(ev[x]&&ev[x].s>=3)k[x+":3"]=0});
+  const ev=d.sk&&d.sk.ev||{};Object.keys(ev).forEach(x=>{if(ev[x]&&ev[x].s>=3&&!(SKD[x]&&SKD[x].bake&&!(typeof skBk==="function"&&skBk(d,x))))k[x+":3"]=0});   // TN1：田沼意次の見えるⅢは「化けた口上を見た」にしない
   const aw=d.sk&&d.sk.aw||{};Object.keys(aw).forEach(x=>{k[x+":aw"]=0});
   if(d.sk&&d.sk.bake)k["tanuma:3"]=0;
   return d.kj=k}
@@ -15372,7 +15398,7 @@ const JC_TXT={
      ["","枠のスキルはつけかえられるよ。付けたスキルは、次のプレイから効くんだ。"],
      ["sp","スキルポイントで取得したスキルは、取り消せないよ。迷ったら、効き目をもう一度読もう。"]]};
 // Ⅲの人物の問題の残り（「卑弥呼の問題をあと1問★3にする」の形）。人物の問題がないスキルは、その章の問題の半分
-function jcQtxt(d,k){const ids=skQIds(k),bk=skBake(k);
+function jcQtxt(d,k){const ids=skQIds(k),bk=skBake(k);if(bk)return null;   // TN1：田沼意次の見えるⅢは日数だけ（化ける条件は出さない）
   if(!ids){const ch=skChOf(k),Q=chQ(ch),r=Math.ceil(Q.length/2)-Q.filter(q=>effM(d,q.id)>=3).length;return r>0?{n:r,t:`${chNo(ch)}の問題をあと${r}問★3にする`}:null}
   const q=ids.filter(id=>bk?effM(d,id)!==5:effM(d,id)<3);if(!q.length)return null;
   const who=ids.map(id=>QBY[id]?QBY[id].a:id).filter((v,i,a)=>a.indexOf(v)===i).join("・");
@@ -17102,7 +17128,7 @@ const n3Px=(t,max)=>{const w=Math.min(window.innerWidth||390,420)-96,n=Math.max(
     P.lbl=typeof KJ_TXT!=="undefined"&&KJ_TXT.ev3?KJ_TXT.ev3:"";
     if(w){const wz=[...w.waza].map((c,i)=>`<span class="n3c" style="--i:${i}">${esc(c)}</span>`).join("");
       P.vHtml=`<div class="n3who">${esc(w.who)}</div><div class="n3waza" style="font-size:${n3Px(w.waza,48)}px">${wz}</div>`}
-    P.say={face:"joy",text:N3_TXT.ev3}}
+    if(!(k&&typeof skBake==="function"&&skBake(k)))P.say={face:"joy",text:N3_TXT.ev3}}   // TN1（相談103）：田沼意次の見えるⅢでは「最後の段だよ」を言わない（化けるので）
   return P}}
 
 /* --- 画面に置いたあと（45 の spDeco のあと） --- */
@@ -17513,6 +17539,96 @@ if(typeof finish==="function"){const f=finish;finish=function(){const x0=jc2Fx,r
     if(!talk&&jc2On()){const id=jc2Rn%2===0?"R1":"R2";jc2Rn++;m.insertAdjacentHTML("afterend",`<div class="jcres">${jc2Html(id)}</div>`)}
     m.remove()}}catch(e){}
   return r}}
+/* ===== 今日の暦と世阿弥の言葉2つ（KG1、相談102。2026-12-09） ===== */
+// 決まりは「claude/引き継ぎ/今日の暦.md」、文の正本は「claude/問題/今日の暦_一覧.md」（副塾長 2026-12-09 09:31・09:34 確定。文は1文字も変えない）。
+// ①今日の暦：その日に初めて開いたときのオープニング（30 の opShow）に、こよみの吹き出しで1つ。その日の話がない日は出さない。
+//   「昔の暦の」で始まる日だけ、吹き出しの下に小さな字（KYO_OLD。2行まで）。初めて開いた子の初めての日（こよみの「ようこそ」の一言が出る日）は出さない。
+//   記録は増やさない（見たかどうかは残さない）。タップで閉じる（［はじめる］はそのまま）。
+// ②世阿弥の言葉A：ひみつの手帳（26 の kkTechoHtml）のいちばん上の行に、口上と同じ形（原文 → 下に小さく訳と出典）。
+// ③世阿弥の言葉B：金の星のひびを初めて直したとき（答え合わせの帯。1回だけ）。記録 d.ko.nx.fx＝出した時刻（足す形。24 の nxR の記録に1つ足す）。
+//   関ヶ原（天下人も）の答え合わせ（17 の stLine の how "hon"）では出さない。テンポアップで自動で次へ進む答えでも、この1回は止めて［つぎへ］（読む時間のため）。
+// ほかの部品は直さない（30 の opShow・26 の kkTechoHtml・04 の mUp・17 の stLine・10 の fbAuto を包む）。差しこみ口 KYO_FORCE（マスター版：月日をえらんで出す）。
+// 確かめの道具用：window.__kyoOff=1 で今日の暦を出さない（オープニングを v98 の形で見る道具。日付で吹き出しが出るため）。
+
+// KYO ここから（make_kyo.py が正本から作る。手で直さない）
+const KYO={
+ "12/10":"1949年の今日、湯川秀樹が、日本人で初めてのノーベル賞を受け取ったよ。戦争のあとの日本に、明るいニュースが届いたんだ。",   // 昭和
+ "12/11":"1997年の今日、地球温暖化を防ぐための約束「京都議定書」が、京都で決まったよ。先進国が温室効果ガスをへらす目標を、初めて数字で決めたんだ。",   // 平成
+ "12/12":"昔の暦の12月12日（今の暦では1835年）、福沢諭吉が生まれたよ。「諭吉」の名前は、お父さんがその日に手に入れた本の題名からとったんだって。",   // 江戸
+ "12/16":"1890年の今日、東京と横浜のあいだで、日本で初めて電話のサービスが始まったよ。最初に電話を引いたのは、役所や会社など、東京と横浜を合わせて200ほどだったんだ。",   // 明治
+ "12/18":"1956年の今日、日本は80番目の加盟国として、国際連合に入ったんだ。",   // 昭和
+ "12/20":"昔の暦の12月20日（753年）、鑑真がついに日本の地をふんだよ。6回目の航海だったんだ。",   // 奈良
+ "12/21":"昔の暦の12月21日（1854年）、下田で日露和親条約が結ばれたよ。今の暦だと1855年2月なので、本によって1854年と1855年の両方があるんだ。",   // 江戸
+ "12/22":"1885年の今日、内閣のしくみができて、伊藤博文が初代の内閣総理大臣になったんだ。",   // 明治
+ "12/23":"1958年の今日、東京タワーが完成したよ。高さは333mで、完成したときは、自立式の鉄塔として世界一の高さだったんだ。",   // 昭和
+ "12/25":"1926年の今日、元号が昭和に変わったよ。昭和元年は、12月25日から31日までの、たった7日間だったんだ。",   // 昭和
+ "12/30":"1927年の今日、上野と浅草のあいだに、日本で初めての地下鉄が開業したよ。アジアでも初めての地下鉄だったんだ。",   // 昭和
+ "12/31":"明治5年には、12月31日がなかったんだ。12月3日が、いきなり明治6年1月1日になったからだよ。",   // 明治
+ "1/1":"昔の暦の1月1日（646年）、改新の詔が出されたと『日本書紀』に書かれているよ。土地と人びとを国のものにする、という方針が示されたんだ。",   // 飛鳥
+ "1/10":"1920年の今日、国際連盟ができたよ。新渡戸稲造が、事務局次長として活躍したんだ。",   // 大正
+ "1/11":"昔の暦の1月11日（1745年）、伊能忠敬が生まれたよ。全国の測量に出発したのは、55歳になってからなんだ。",   // 江戸
+ "1/17":"1874年の今日、板垣退助たちが民撰議院設立建白書を出したよ。土佐出身の板垣から、自由民権運動が広がっていくんだ。",   // 明治
+ "1/25":"昔の暦の1月25日（901年）、菅原道真が大宰府へ移されたよ。亡くなった日も25日なので、天神さまのお祭りの日（縁日）は毎月25日なんだ。",   // 平安
+ "1/26":"1949年の今日、法隆寺の金堂で火事があり、壁画の多くが焼けてしまったんだ。これがきっかけで、次の年に文化財保護法ができたよ。",   // 昭和
+ "1/30":"1902年の今日、ロンドンで日英同盟が結ばれたよ。日本がヨーロッパの大国と結んだ初めての同盟だったんだ。",   // 明治
+ "2/1":"1953年の今日、日本で初めてテレビの本放送が始まったよ。最初に受信の契約をしたのは、たった866件だったんだ。",   // 昭和
+ "2/4":"昔の暦の2月4日（754年）、鑑真が平城京に着いて、東大寺に迎えられたよ。九州に着いてから、1か月半ほどの旅だったんだ。",   // 奈良
+ "2/11":"1889年の今日、大日本帝国憲法が発布されたよ。町では山車や仮装行列が出て、お祭りさわぎだったんだって。",   // 明治
+ "2/12":"昔の暦の2月12日（1603年）、徳川家康が征夷大将軍になったよ。将軍になる式は、江戸ではなく、京都の伏見城で行われたんだ。",   // 江戸
+ "2/19":"昔の暦の2月19日（1837年）、大塩平八郎が、ききんに苦しむ人びとを救おうと、大坂で反乱を起こしたよ。もとは大坂町奉行所の役人だったんだ。",   // 江戸
+};
+// KYO ここまで
+const KYO_OLD="昔の暦…明治5年まで使っていた、月の満ち欠けで日を数える暦。同じ月日でも、今の季節とは少しずれるよ。";   // 今日の暦.md の1の3（「昔の暦の」で始まる日だけ）
+const KYO_SEAMI_A={o:"秘すれば花なり",t:"（かくしているからこそ、人の心を動かす力になる）――世阿弥『風姿花伝』"};   // 一覧の「世阿弥の言葉2つ」の1
+const KYO_SEAMI_B={t:"ひびが直ったね！世阿弥の「初心忘るべからず」は、できなかったころを忘れないことが力になる、という意味なんだって。",s:"――世阿弥『花鏡』"};   // 同じく2（出典は吹き出しの外に小さく）
+
+/* --- ①今日の暦 --- */
+const kyoKey=t=>{const x=new Date(t==null?Date.now():t);return (x.getMonth()+1)+"/"+x.getDate()};
+// その日の文（なければ ""）。2/29 は、うるう年の2/29 だけ（行があれば）
+const kyoTxt=k=>Object.prototype.hasOwnProperty.call(KYO,k)?KYO[k]:"";
+const kyoOld=s=>/^昔の暦の/.test(s);
+function kyoBubHtml(s){return `<div class="opbub opkyo" id="opKyo"><b>こよみ</b>${s}${kyoOld(s)?`<span class="kynt">${KYO_OLD}</span>`:""}<small>タップで閉じる</small></div>`}
+let KYO_FORCE=null;   // マスター版：この月日の今日の暦で出す（opShow の o.kyo）
+{const o0=opShow;
+ opShow=function(next,o){
+   const r=o0.apply(this,arguments);
+   try{const S=opOn,el=S&&S.el;if(!el||el.querySelector("#opBub")||window.__kyoOff)return r;   // 初めての子の「ようこそ」の日は出さない（1画面1回）
+     const k=o&&o.kyo?o.kyo:KYO_FORCE||kyoKey(),s=kyoTxt(k);if(!s)return r;
+     const obs=el.querySelector(".opobs");if(!obs)return r;
+     obs.insertAdjacentHTML("beforeend",kyoBubHtml(s));const bub=el.querySelector("#opKyo");el.dataset.kyo=k;
+     if(typeof furiRun==="function")furiRun(bub);   // ふりがなを先に付けてから、置き場所を決める（ルビのぶん高くなるため）
+     opBubFit(el,bub);   // 30 の UI2：題字・合言葉・［はじめる］に重ねない
+     el.addEventListener("click",e=>{if(e.target.closest("#opGo"))return;if(bub.isConnected)bub.remove()});   // タップで閉じる（オープニングは閉じない）
+   }catch(e){console.error("今日の暦",e)}
+   return r}}
+
+/* --- ②世阿弥の言葉A：ひみつの手帳の最初の行 --- */
+const kyoSeamiA=()=>`<div class="kysm"><span class="kysm1">${KYO_SEAMI_A.o}</span><span class="kysm2">${KYO_SEAMI_A.t}</span></div>`;
+{const k0=kkTechoHtml;
+ kkTechoHtml=function(d){const h=k0.apply(this,arguments),i=h.indexOf("</b>");return i<0?h:h.slice(0,i+4)+kyoSeamiA()+h.slice(i+4)}}
+
+/* --- ③世阿弥の言葉B：金の星のひびを初めて直したとき --- */
+let kyoFix=null,kyoHold=0;   // kyoFix：この答えでひびを直した問題（st と問題の番号で、その答えのものか見る）。kyoHold：自動で次へ進めない印
+{const m0=mUp;
+ mUp=function(d,id){const r=m0.apply(this,arguments);
+   try{if(r&&r.fix){if(!kyoFix||kyoFix.st!==st||kyoFix.i!==(st&&st.idx))kyoFix={st,i:st&&st.idx,ids:[]};kyoFix.ids.push(id)}}catch(e){}
+   return r}}
+const kyoSeamiBHtml=()=>`<div class="stl kock kysmb"><span>${KYO_SEAMI_B.t}</span></div><div class="kysmsrc">${KYO_SEAMI_B.s}</div>`;
+{const s0=stLine;
+ stLine=function(res,how){let h=s0.apply(this,arguments);kyoHold=0;
+   try{const f=kyoFix;kyoFix=null;
+     if(f&&f.st===st&&f.i===(st&&st.idx)&&how!=="hon"&&res&&(res.sc||[]).some(x=>f.ids.includes(x.id))){
+       const d=load(),x=typeof nxR==="function"?nxR(d):null;
+       if(x&&!x.fx){x.fx=Date.now();save(d);h=(h||"")+kyoSeamiBHtml();if(how==="auto")kyoHold=1}}}
+   catch(e){console.error("世阿弥の言葉",e)}
+   return h}}
+// テンポアップの自動で次へ（10 の fbAuto）：世阿弥の言葉を出した答えだけは、はじめから止めた形（［つぎへ］）
+{const f0=fbAuto;
+ fbAuto=function(w,next,noLine,last){if(!kyoHold)return f0.apply(this,arguments);kyoHold=0;
+   const f=document.getElementById("fb");if(st)st.fbPause=true;
+   if(f){f.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"つぎへ"}</button></div>`);
+     document.getElementById("next").onclick=()=>{clearTimeout(adv);next()};fbPlace()}
+   else next()}}
 /* ===== ふりがな（UI3、P8・T11。2026-11-30） ===== */
 // 決まり：claude/部品/届け/UI3/文とふりがなの一覧_案.md の 8・9 の6・11（副塾長 2026-11-30 21:06・21:37「おすすめで」）。
 //   ・語の表 FURI_W の語に、その文（いちばん近い p・li・button・summary・td・th・h1〜h3・dt・dd・label・div）の中で最初に出る所だけ、ふりがなを付ける。
@@ -18132,6 +18248,20 @@ const FURI_W=[
  ["扉", "とびら"],   // UI6（D83 の 8 の4・P18）
  ["惣", "そう"],   // UI6（D83 の 8 の4・P18）
  ["藩", "はん"],   // UI6（D83 の 8 の4・P18）
+ ["民撰議院設立建白書", "みんせんぎいんせつりつけんぱくしょ"],   // KG1（相談102：今日の暦）
+ ["新渡戸稲造", "にとべいなぞう"],   // KG1（相談102：今日の暦）
+ ["町奉行所", "まちぶぎょうしょ"],   // KG1（相談102：今日の暦）
+ ["伏見城", "ふしみじょう"],   // KG1（相談102：今日の暦）
+ ["大宰府", "だざいふ"],   // KG1（相談102：今日の暦）
+ ["鉄塔", "てっとう"],   // KG1（相談102：今日の暦）
+ ["縁日", "えんにち"],   // KG1（相談102：今日の暦）
+ ["同盟", "どうめい"],   // KG1（相談102：今日の暦）
+ ["契約", "けいやく"],   // KG1（相談102：今日の暦）
+ ["山車", "だし"],   // KG1（相談102：今日の暦）
+ ["金堂", "こんどう"],   // KG1（相談102：今日の暦）
+ ["風姿花伝", "ふうしかでん"],   // KG1（相談102：今日の暦）
+ ["花鏡", "かきょう"],   // KG1（相談102：今日の暦）
+ ["詔", "みことのり"],   // KG1（相談102：今日の暦）
 ];
 const FURI_TRE={"teppau": "てつはう", "erekiteru": "エレキテル", "fusetsu": "オランダ<ruby>風説書<rt>ふうせつがき</rt></ruby>", "senba": "<ruby>千歯<rt>せんば</rt></ruby>こき", "ichigoki": "1<ruby>号機関車<rt>ごうきかんしゃ</rt></ruby>", "myojo": "『<ruby>明星<rt>みょうじょう</rt></ruby>』1904年9月号", "seito": "『<ruby>青鞜<rt>せいとう</rt></ruby>』<ruby>創刊号<rt>そうかんごう</rt></ruby>", "koseki": "<ruby>鉱石<rt>こうせき</rt></ruby>ラジオ", "zerokei": "0<ruby>系新幹線<rt>けいしんかんせん</rt></ruby>", "iroha": "いろは<ruby>歌の手習い<rt>うたのてならい</rt></ruby>", "kojo": "『<ruby>荒城の月<rt>こうじょうのつき</rt></ruby>』の<ruby>楽譜<rt>がくふ</rt></ruby>"};
 function furiTre(t){if(FURI_TRE[t.k]!=null)return FURI_TRE[t.k];return t.yomi&&/[\u4e00-\u9fff]/.test(t.nm)?`<ruby>${t.nm}<rt>${t.yomi}</rt></ruby>`:t.nm}
