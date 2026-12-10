@@ -3622,8 +3622,8 @@ const CFG={
  sup:{on:0,n:8,time:25},                     // 超上級（S1・S2、D13）：on＝本番で見せるか（1月下旬の S4 で 1 に。0 のあいだは入り口・知らせ・見聞・入試の陣に出さない）・1回の問題数・1問の秒数
  tsu:{n:6},                                   // 通史の並べかえ（N1、v21）：1回の問題数（1問は並べかえと同じ秒数）
  // 相談82（U64。仮）：sk.tamura＝坂上田村麻呂『征夷の遠征』Ⅰ・Ⅱ・Ⅲで、今日の観測の1問にのびる秒
- sk:{reveal:1,ev2:10,perDay:3,ev3:5,bake:{ev2:30,ev3:10,perDay:5,bk:16},tamura:[3,5,8],shop:60,kaitai:500,disc:20,ogori:[10,12,15],ev2rest:5,god:{days:20,gold:5,chs:3},star:{half:0.5,fx:4000,tri:3500},bakeFx:4500,
-  lk:{kb2:100,kb3:250,st2:3,st3:5,hp:1,exp:15,exp2:5,mul:1.5,cb:2.5,cap:5},tk:{hp:1},kg:{sec:1,hp:1},aw:{tsuda:5,sei:3,mitsu:10}},   // スキル（SK1、D15）：1レベルで分かる項目・Ⅱまでのプレイ回数・1日に数える回数・Ⅲまでの日数・化ける地雷の回数と日数・店のスキルの値段・解体新書の値段・楽市楽座の値引き（％）・平清盛の驕りⅠⅡⅢの％・神スキルの隠しミッション（続ける日数・金の★5の数・章の数）・化ける演出（ミリ秒）
+ sk:{reveal:1,ev2:10,perDay:3,ev3:5,bake:{ev2:30,ev3:10,perDay:5,bk:16},tamura:[3,5,8],shop:60,kaitai:1000,disc:20,ogori:[10,12,15],ev2rest:5,god:{days:20,spend:2500,gold:5,chs:3},star:{half:0.5,fx:4000,tri:3500},bakeFx:4500,
+  lk:{kb2:100,kb3:250,st2:3,st3:5,hp:1,exp:15,exp2:5,mul:1.5,cb:2.5,cap:5},tk:{hp:1},kg:{sec:1,hp:1},aw:{tsuda:5,sei:3,mitsu:10}},   // スキル（SK1、D15）：1レベルで分かる項目・Ⅱまでのプレイ回数・1日に数える回数・Ⅲまでの日数・化ける地雷の回数と日数・店のスキルの値段・解体新書の値段・楽市楽座の値引き（％）・平清盛の驕りⅠⅡⅢの％・神スキルの隠しミッション（続ける日数・金の★5の数・章の数）・化ける演出（ミリ秒）。U78（D102）：god.spend＝楽市楽座の条件（店で使った和同開珎の合計）・kaitai 500→1000。god.days は楽市楽座には使わない（d.sk.rz の長さ＝松平定信の囲い米が読む）
   // ↑ lk・tk・kg・aw（Y1、D18。U6 で 23 から移した。どれも仮＝T3）：連携＝見聞の数（G3 の段がないとき）・G3 の段（どれかの章）・最大HP・3人の経験値％／ボスの特効の最大HP／関ヶ原の東軍（家康）の1問の秒・西軍（三成）の最大HP／目覚め＝津田梅子のコンボ・清少納言の回数・三成の1プレイの枚数
  jin:{n:20,time:300,adv:4,sort:3,sup:1,clear:100,fx:2800},   // 入試の陣（N2・N3、v23）：1回の問題数・制限時間（秒）・上級編（型1〜4から）・並べかえ・超上級（見えるときだけ。上級編の分と入れかえ）の問題数・満点のボーナス（EXP、1日1回）・初めての満点の演出（ミリ秒、3000まで）
  allmix:{n:20},   // 全章ミックス（AM1、D46、v44）：1回の問題数（届いたすべての章の Step1 から。20 をこえない＝副塾長の決定。20 をこえる値は 39_allmix.js の amN が 20 にする）
@@ -9237,8 +9237,19 @@ function wdR(d){
   w.upSeen=w.upSeen||{};   // C5：銭のカードを見た {gin・kin・niji：時刻}
   w.upNew=w.upNew||[]; // C5：届いて、まだ知らせていない銭 [[段,節目のkey]…]（結果画面・地図と夜空・メニュー・ショップで知らせて空にする）
   w.big=w.big||{};     // C5（D14）：高額の品物 {shoso・kiki・tenka：手に入れた時刻}
+  if(w.spent==null){try{w.spent=wdSpent0(d)}catch(e){}}   // U78（D102 の1-2・1-3）：店で使った和同開珎の合計（楽市楽座の条件）。ない記録は、持っている一度だけの物の定価の合計から始める（読みこみの途中で部品がそろっていないときは、次に読んだときに作る）
   return w;
 }
+// U78（D102 の1-3）：前の版の記録の始めの数＝持っている一度だけの物（星やどりの品・キトラ古墳の天文図・高額の品物・解体新書・店のスキル）の定価（値引きの前）の合計。解体新書は v101 までの定価 500。使ってなくなった品物は数えない
+function wdSpent0(d){const w=d.wd,b=w.big||{};let n=0;
+  Object.keys(w.tre||{}).forEach(k=>{const t=TREBY[k];if(t)n+=+CFG.wd.tre[["p12","p34","p56","p78"][Math.min(3,TRE_SHELF[t.sh].i>>1)]]||0});
+  if(w.kitora)n+=+CFG.wd.price.kitora||0;
+  ["shoso","kiki","tenka"].forEach(k=>{if(b[k])n+=+CFG.wd.big[k]||0});
+  if(b.kaitai)n+=500;
+  skShopKeys().forEach(k=>{if(owns(d,k))n+=+CFG.sk.shop||0});
+  return n}
+// U78（D102 の1-2）：店で払った和同開珎の枚数を足す（両替して払った分も、払った和同開珎の枚数で。両替そのもの・銅鏡の払い戻しは数えない）
+function wdSpend(w,p){w.spent=(+w.spent||0)+(+p||0)}
 const wdKitora=d=>!!wdR(d).kitora;
 
 // 品物（説明＝ds は史実。2026-11-15 に確認済み。fx は働き。ef は効き目の大きな一言＝v10、U1）
@@ -9447,8 +9458,8 @@ function wdBigAsk(k,back){
   const pl=wdPlan(w,p);if(!pl)return;
   wdConfirm(`<div class="treci">${wdIcon("big_"+k)}</div><b>${it.nm}を${p}枚で買う？</b><p>${pl.v?wdPlanLine(pl):`持っている和同開珎 ${w.n}枚 → 買ったあと ${w.n-p}枚`}</p>`,"買う",()=>wdNijiAsk(pl,()=>{
     const d2=load(),w2=wdR(d2),p2=wdPlan(w2,p);if(!p2||w2.big[k])return;
-    wdPlanDo(w2,p2);w2.n-=p;w2.big[k]=Date.now();save(d2);
-    shopView(back,"item",true);
+    wdPlanDo(w2,p2);w2.n-=p;wdSpend(w2,p);w2.big[k]=Date.now();save(d2);
+    shopView(back,"item",true);skGodBuy(back);   // U78：楽市楽座
     if(typeof spBig==="function"&&spotOn()){spBig(k);return}   // NW2（相談73）：全画面。止めたとき（__spotOff）は今のカード
     const el=popup(`<div class="trecard"><div class="trek">${it.nm}を手に入れた！</div><div class="treci">${wdIcon("big_"+k)}</div><div class="trecn">${it.nm}</div><div class="trecy">${it.yomi}</div><div class="wdef">${it.ef}</div><p class="treds">${it.fx}</p>${k==="kiki"?`<p class="treds">ホームの上級編のすぐ下に「通史の並べかえ」が出る。</p>`:""}</div>`);
     el.classList.add("wdbigget");
@@ -9774,7 +9785,7 @@ function shopView(back,tab,keep){
       if(w2.n<p)return;
       if(k==="kitora"){if(w2.kitora)return;w2.kitora=Date.now()}
       else{if((w2.own[k]||0)>=wdMax(d2))return;w2.own[k]=(w2.own[k]||0)+1}
-      w2.n-=p;save(d2);shopView(back,null,true);
+      w2.n-=p;wdSpend(w2,p);save(d2);shopView(back,null,true);skGodBuy(back);   // U78：楽市楽座
       if(k==="kitora")popup(`<div class="tag">キトラ古墳の天文図</div><div style="text-align:center">${wdIcon("kitora")}</div><p style="font-size:14px">夜空で、まだ完成していない星座の線画が、うっすら見えるようになった。</p>`)})});
   app.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>wdTry(b.dataset.try));
   app.querySelectorAll("[data-big]").forEach(b=>b.onclick=()=>wdBigAsk(b.dataset.big,back));
@@ -9911,7 +9922,7 @@ function treAsk(k,back){
 function treBuy(k,back){
   const t=TREBY[k],p=treP(t.sh),d=load(),w=wdR(d);
   if(treHas(d,k)||w.n<p||!treItemArrived(d,t))return;
-  w.n-=p;w.tre[k]=Date.now();
+  w.n-=p;wdSpend(w,p);w.tre[k]=Date.now();   // U78：店で使った和同開珎
   const fx=[];
   if(treFull(d,t.sh))fx.push({k:"treshelf",cls:"tre",t:"棚がそろった！",v:treShelfName(t.sh),s:"棚のふちが金色になった"});
   {const ch=t.ch,its=treChItems(ch),tt=chTitle(ch,"tre");   // K2：その章の宝物が全部そろうと、その章の称号
@@ -9920,6 +9931,7 @@ function treBuy(k,back){
   save(d);
   shopView(back,"tre",true);
   treCard(k,()=>playFx(fx),true);
+  skGodBuy(back);   // U78：楽市楽座（宝物のカードと、棚・称号の演出が閉じてから）
 }
 // 宝物のカード（名前・読み・時代〈棚の名前〉・説明）。got：買ったばかり
 function treCard(k,onClose,got){
@@ -11269,7 +11281,7 @@ const SK_GODS=["mochizuki","nobunaga","hideyoshi"];
 /* --- スタースキル（CH4、D23）：名前・称号・星のお告げ（3-3。[1段目, 2段目]）。スキル画面の三角形の並びも SK_GODS の順（上・左下・右下） --- */
 const SK_STAR_NM="スタースキル",SK_STAR_TITLE="三つ星";
 const SK_STAR_HINT={mochizuki:["満ちた月は、欠けることを知らぬ","欠けたるところなき夜空を"],
- nobunaga:["一日一日を、積み上げよ","日々のつとめを、二十日積み重ねよ"],
+ nobunaga:["銭は、めぐらせてこそ生きる","店で多くの和同開珎を使い、町をにぎわせよ"],   // U78（D102 の3-1）
  hideyoshi:["天下は、ひとつの国では取れぬ","三つの時代に、金の星をともせ"]};
 // 差しこみ口（KK1 など）：SK_STAR_FOOT(k,d)→ 手に入れた演出のカードの最後に足す一行の HTML（k は スキルの key か "tri"＝三つ星）。SK_STAR_GOT は手に入れたときに呼ぶ関数の並び f(k,d)（k は key か "tri"。save は呼んだ側）
 let SK_STAR_FOOT=null;const SK_STAR_GOT=[];
@@ -11287,7 +11299,7 @@ function skStarP(d,k){
   if(typeof HK.skStarP==="function"){const v=HK.skStarP(k);if(v!=null)return v}
   if(owns(d,k))return 1;
   if(k==="mochizuki")return Math.max(0,...chList().map(ch=>skCh3(d,ch)));
-  if(k==="nobunaga")return Math.min(1,skRzRun(d.sk)/CFG.sk.god.days);
+  if(k==="nobunaga")return Math.min(1,(+wdR(d).spent||0)/CFG.sk.god.spend);   // U78（D102 の1-4）：店で使った和同開珎 ÷ CFG.sk.god.spend
   if(k==="hideyoshi"){const g=CFG.sk.god.gold,n=CFG.sk.god.chs,a=chList().map(ch=>Math.min(g,chQ(ch).filter(q=>effM(d,q.id)===5).length)).sort((x,y)=>y-x).slice(0,n);
     return a.reduce((t,v)=>t+v,0)/(n*g)}
   return 0;
@@ -11402,7 +11414,7 @@ function spShopHtml(d,V){if(!spTokuShow(d))return "";const s=spR(d),it=SP_TOKU,p
 function spShopBind(back){const b=app.querySelector("[data-sptoku]");if(!b)return;
   b.onclick=()=>{const p=spTokuP(),d=load(),w=wdR(d),s=spR(d);if(s.tk>=wdMax(d))return;const pl=wdPlan(w,p);if(!pl)return;
     wdConfirm(`<div class="treci">${spTokuIcon(1)}</div><b>${SP_TOKU.nm}を${p}枚で買う？</b><p>${pl.v?wdPlanLine(pl):`持っている和同開珎 ${w.n}枚 → 買ったあと ${w.n-p}枚`}</p>`,"買う",()=>wdNijiAsk(pl,()=>{
-      const d2=load(),w2=wdR(d2),p2=wdPlan(w2,p),s2=spR(d2);if(!p2||s2.tk>=wdMax(d2))return;wdPlanDo(w2,p2);w2.n-=p;s2.tk++;save(d2);shopView(back,"item",true);
+      const d2=load(),w2=wdR(d2),p2=wdPlan(w2,p),s2=spR(d2);if(!p2||s2.tk>=wdMax(d2))return;wdPlanDo(w2,p2);w2.n-=p;wdSpend(w2,p);s2.tk++;save(d2);shopView(back,"item",true);skGodBuy(back);   // U78：楽市楽座
       popup(`<div class="trecard"><div class="trek">${SP_TOKU.nm}を手に入れた！</div><div class="treci">${spTokuIcon(1)}</div><div class="trecn">${SP_TOKU.nm}</div><div class="trecy">${SP_TOKU.yomi}</div><div class="wdef">${SP_TOKU.ef}</div><p class="treds">スキルの画面の、ポイントで取得したスキルのカードで使う。</p></div>`)}))}}
 
 /* --- 記録 d.sk：ev＝{key:{s:段1〜3, n:Ⅱまでに数えたプレイ, dd:数えた日, dc:その日に数えた数, days:[Ⅱのあと付けて挑戦した日]}}、rv＝{key:分かった項目の数0〜3}、
@@ -11780,8 +11792,18 @@ function skFinish(d,why,before){
   if(L>S.lv){const g=skReveal(d,(L-S.lv)*CFG.sk.reveal);S.lv=L;if(g&&!skKaitai(d))html.push(`<div class="skline">🔓 まだ手に入れていないスキルの手がかりが${g}${tsuKo(g)}分かった（スキルの画面）</div>`)}
   return{html:html.join(""),fx};
 }
-// 今日の復習を0にした日が、CFG.sk.god.days 日続いているか
-function skRzOk(S,d){d=d||load();return (d.ob&&d.ob.nd||0)>=CFG.sk.god.days}   // RV1-2（D61 の1-7）：今日の観測を終えた日が累計 CFG.sk.god.days 日
+// 楽市楽座の隠しミッション：U78（D102 の1-1）から、店で使った和同開珎の合計（d.wd.spent）が CFG.sk.god.spend 枚以上（v101 までは今日の観測を終えた日の累計 CFG.sk.god.days 日＝D61 の1-7）
+function skRzOk(S,d){d=d||load();return (+wdR(d).spent||0)>=CFG.sk.god.spend}
+// U78（D102 の5 の申し送り。Claude判断）：店で買った直後に条件に届いたら、店の画面で手に入れる（ほかの演出・箱〈品物のカード・高額の品物の全画面など〉が閉じるのを待ってから、skFinish と同じ流れ＝skStarFxList）。
+//   待つあいだに店の画面を離れたら、ここでは手に入れず、次の結果画面（skFinish の「4.」）で手に入れる。手に入れたら店を描き直す（2割引きがその場で効く）
+function skGodBuy(back){const d0=load();if(owns(d0,"nobunaga")||!skRzOk(null,d0))return;
+  const busy=()=>(typeof EQG!=="undefined"&&EQG)||!!document.querySelector(".nwsp,.fx,.dlg,.tu,.kjnw");
+  let n=0;const go=()=>{if(!document.querySelector(".wdshop"))return;if(busy()){if(++n<200)setTimeout(go,300);return}
+    const d=load();skR(d);if(owns(d,"nobunaga")||!skRzOk(d.sk,d))return;const S=d.sk,fx=[];
+    skGet(d,"nobunaga");S.st.nobunaga=Date.now();fx.push(...skStarFxList("nobunaga"));SK_STAR_GOT.forEach(f=>{try{f("nobunaga",d)}catch(e){}});
+    if(skStarAll(d)&&!S.tri){S.tri=Date.now();if(!d.titles.includes(SK_STAR_TITLE))d.titles.push(SK_STAR_TITLE);fx.push(...skStarFxList("tri"));SK_STAR_GOT.forEach(f=>{try{f("tri",d)}catch(e){}})}
+    save(d);shopView(back,null,true);playFx(fx)};
+  setTimeout(go,120)}
 // 金の★5が CFG.sk.god.gold 問以上の章の数
 const skGoldChs=d=>chList().filter(ch=>chQ(ch).filter(q=>effM(d,q.id)===5).length>=CFG.sk.god.gold).length;
 
@@ -11915,12 +11937,12 @@ function skShopHtml(d,V){
 function skShopBind(back){
   app.querySelectorAll("[data-skbuy]").forEach(b=>b.onclick=()=>{const k=b.dataset.skbuy,p=skDisc(CFG.sk.shop),d=load(),w=wdR(d);if(owns(d,k))return;const pl=wdPlan(w,p);if(!pl)return;
     wdConfirm(`<div class="treci">${skIcon("sk")}</div><b>${skRv(d,k)>=1?SK[k].name:"？？？（"+chNo(SKD[k].ch)+"のスキル）"}を${p}枚で買う？</b><p>${pl.v?wdPlanLine(pl):`持っている和同開珎 ${w.n}枚 → 買ったあと ${w.n-p}枚`}</p>`,"買う",()=>wdNijiAsk(pl,()=>{
-      const d2=load(),w2=wdR(d2),p2=wdPlan(w2,p);if(!p2||owns(d2,k))return;wdPlanDo(w2,p2);w2.n-=p;skR(d2);skGet(d2,k);save(d2);shopView(back,"item",true);
+      const d2=load(),w2=wdR(d2),p2=wdPlan(w2,p);if(!p2||owns(d2,k))return;wdPlanDo(w2,p2);w2.n-=p;wdSpend(w2,p);skR(d2);skGet(d2,k);save(d2);shopView(back,"item",true);skGodBuy(back);   // U78：楽市楽座
       popup(`<div class="trecard"><div class="trek">スキルを手に入れた！</div><div class="treci">${skIcon("sk")}</div><div class="trecn">${skNmCard(d2,k)}</div><div class="wdef">${skDs(d2,k,1)}</div><p class="treds">${SK[k].lr}</p><p class="treds">スキルの画面で、枠に付けると効く。</p></div>`)}))});
   const kb=app.querySelector("[data-kaitai]");
   if(kb)kb.onclick=()=>{const p=skKaitaiP(),d=load(),w=wdR(d);if(w.big.kaitai)return;const pl=wdPlan(w,p);if(!pl)return;
     wdConfirm(`<div class="treci">${skIcon("kaitai")}</div><b>${SK_KAITAI.nm}を${p}枚で買う？</b><p>${pl.v?wdPlanLine(pl):`持っている和同開珎 ${w.n}枚 → 買ったあと ${w.n-p}枚`}</p>`,"買う",()=>wdNijiAsk(pl,()=>{
-      const d2=load(),w2=wdR(d2),p2=wdPlan(w2,p);if(!p2||w2.big.kaitai)return;wdPlanDo(w2,p2);w2.n-=p;w2.big.kaitai=Date.now();save(d2);shopView(back,"item",true);
+      const d2=load(),w2=wdR(d2),p2=wdPlan(w2,p);if(!p2||w2.big.kaitai)return;wdPlanDo(w2,p2);w2.n-=p;wdSpend(w2,p);w2.big.kaitai=Date.now();save(d2);shopView(back,"item",true);skGodBuy(back);   // U78：楽市楽座
       popup(`<div class="trecard"><div class="trek">${SK_KAITAI.nm}を手に入れた！</div><div class="treci">${skIcon("kaitai")}</div><div class="trecn">${SK_KAITAI.nm}</div><div class="trecy">${SK_KAITAI.yomi}</div><div class="wdef">${SK_KAITAI.ef}</div><p class="treds">${SK_KAITAI.fx}</p></div>`)}))};
   spShopBind(back);   // SP1：徳政令
 }
@@ -12514,7 +12536,7 @@ document.addEventListener("click",e=>{
 // k はスキルの key か "tri"（3つそろった）。こよみがスタースキルの手がかりを言うのは、うわさ U7 とこの祝福だけ（3-3）
 const KO_STAR={
  mochizuki:"おめでとう！ スタースキル『藤原道長の望月の栄華』を手に入れたよ。ひとつの章の星が、欠けることなく全部そろったんだね。まさに望月だ！",
- nobunaga:"おめでとう！ スタースキル『織田信長の楽市楽座』だよ。二十日間、今日の観測を積み重ねたんだね。",   // RV1-T の決定3（D61 の1-7：累計20日）
+ nobunaga:"おめでとう！ スタースキル『織田信長の楽市楽座』だよ。店で和同開珎をたくさん使って、町をにぎわせたんだね。",   // U78（D102 の3-2）
  hideyoshi:"おめでとう！ スタースキル『豊臣秀吉の天下統一』だよ。三つの章に金の星をともすなんて、まさに天下統一だね！",
  tri:"三つのスタースキルが、夜空でひとつにつながったよ。称号『三つ星』、本当におめでとう！"};
 function koStarFx(k){const t=KO_STAR[k];if(!t)return null;return {k:"skstarko",ko:1,cls:"kofx",t:koHtml("joy",t),v:"",s:"",ms:3000}}
@@ -18692,6 +18714,12 @@ const FURI_W=[
  ["畳", "じょう", "ほ"],   // KG1-3（今日の暦 11/5）
  ["幻", "まぼろし"],   // KG1-3（今日の暦 11/11）
  ["炉", "ろ"],   // KG1-3（今日の暦 11/18）
+ ["銅銭", ""],   // U78：「銭」の読みが「ぜに」でない語はとばす（上級編・超上級の文。v101 と同じく読みを付けない）
+ ["地子銭", ""],   // U78（知る人ぞ知る 明智光秀）
+ ["1銭", ""],   // U78（今日の暦 3/20）
+ ["2銭", ""],   // U78（今日の暦 3/20）
+ ["「銭」", ""],   // U78（今日の暦 5/10。お金の単位の「銭」＝せん）
+ ["銭", "ぜに"],   // U78（D102 の3-3。1字の語。富本銭・宋銭など長い語より後ろ）
 ];
 const FURI_TRE={"teppau": "てつはう", "erekiteru": "エレキテル", "fusetsu": "オランダ<ruby>風説書<rt>ふうせつがき</rt></ruby>", "senba": "<ruby>千歯<rt>せんば</rt></ruby>こき", "ichigoki": "1<ruby>号機関車<rt>ごうきかんしゃ</rt></ruby>", "myojo": "『<ruby>明星<rt>みょうじょう</rt></ruby>』1904年9月号", "seito": "『<ruby>青鞜<rt>せいとう</rt></ruby>』<ruby>創刊号<rt>そうかんごう</rt></ruby>", "koseki": "<ruby>鉱石<rt>こうせき</rt></ruby>ラジオ", "zerokei": "0<ruby>系新幹線<rt>けいしんかんせん</rt></ruby>", "iroha": "いろは<ruby>歌の手習い<rt>うたのてならい</rt></ruby>", "kojo": "『<ruby>荒城の月<rt>こうじょうのつき</rt></ruby>』の<ruby>楽譜<rt>がくふ</rt></ruby>"};
 function furiTre(t){if(FURI_TRE[t.k]!=null)return FURI_TRE[t.k];return t.yomi&&/[\u4e00-\u9fff]/.test(t.nm)?`<ruby>${t.nm}<rt>${t.yomi}</rt></ruby>`:t.nm}
