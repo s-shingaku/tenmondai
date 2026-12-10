@@ -3540,6 +3540,8 @@ ruby.nwk rt,ruby.nwh rt{opacity:0;animation:inherit}
 /* ③世阿弥の言葉B：答え合わせの帯（ひびを初めて直したとき）。出典は吹き出しの外に小さく */
 .fb .stl.kysmb{color:#6b4a12;border:1px solid #d4a400;background:#fffbe9;font-weight:700}
 .fb .kysmsrc{margin:2px 8px 0 0;text-align:right;font-size:11px;font-weight:500;color:var(--sub)}
+/* ④今日の暦（ループ）：ホームのこよみの吹き出しの小さな字（U79、相談107。オープニングの .kynt と同じ形） */
+.kot .kynt{display:block;margin-top:5px;padding-top:4px;border-top:1px dashed #c9b58a;font-size:11px;font-weight:500;line-height:1.45;color:#5a4a36}
 /* ===== ふりがな（UI3、P8・T11）：44_furi.js が付ける ruby.fu と、星祭りの棚の品の名前 ===== */
 ruby.fu rt,.treit b rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
 ruby.fu{ruby-position:over}
@@ -17899,6 +17901,23 @@ const kyoSeamiBHtml=()=>`<div class="stl kock kysmb"><span>${KYO_SEAMI_B.t}</spa
    if(f){f.insertAdjacentHTML("beforeend",`<div class="row"><button class="btn" id="next">${last?"結果を見る":"つぎへ"}</button></div>`);
      document.getElementById("next").onclick=()=>{clearTimeout(adv);next()};fbPlace()}
    else next()}}
+
+/* --- ④今日の暦を、ホームのこよみのループ（羅針盤）にも（U79、相談107。決まりは「claude/引き継ぎ/今日の暦のループ.md」〈D103〉） --- */
+// 位置は①（koAdvice）のすぐ次。文は KYO のまま（「昔の暦の」で始まる日は小さな字 KYO_OLD も）。話のない日・window.__kyoOff のときは v102 と同じ。
+// 月日は kyoKey()（端末の日付。マスター版の日付の進め・もどしも効く）。記録は増やさない（ループで見たかどうかは残さない）。表情は normal・ボタンなし。
+// koCi の番号（41 の hsTap が見る 1＝T・2＝N、koUse の先頭など）は変えない：①を出しているとき（koCi 0）の次のタップで今日の暦を出し、koCi は 0 のまま（kyoLp）。
+//   その次のタップで今までの次（天文台のある子は T、ない子は使い方）へ。24 の koTap（天文台のないとき）も 41 の koTap（あるとき）も、この1つで包む（48 は 41 のあと）。
+const kyoLoop=()=>{if(window.__kyoOff)return null;const s=kyoTxt(kyoKey());return s?["normal",s+(kyoOld(s)?`<span class="kynt">${KYO_OLD}</span>`:"")]:null};
+let kyoLp=0;   // 1：今の吹き出しはループの今日の暦（koCi は 0 のまま）
+{const t0=koTap;
+ koTap=function(c){
+   if(kyoLp&&koCi===0){kyoLp=0;return t0.apply(this,arguments)}
+   kyoLp=0;
+   try{if(c&&koCi===0){const r=kyoLoop();if(r){
+     const keep=c.classList.contains("komenu")?"komenu kocomp":"kocomp";
+     c.outerHTML=koHtml(r[0],r[1],{cls:keep,id:"koComp",tap:1});kyoLp=1;return}}}
+   catch(e){console.error("今日の暦（ループ）",e)}
+   return t0.apply(this,arguments)}}
 /* ===== ふりがな（UI3、P8・T11。2026-11-30） ===== */
 // 決まり：claude/部品/届け/UI3/文とふりがなの一覧_案.md の 8・9 の6・11（副塾長 2026-11-30 21:06・21:37「おすすめで」）。
 //   ・語の表 FURI_W の語に、その文（いちばん近い p・li・button・summary・td・th・h1〜h3・dt・dd・label・div）の中で最初に出る所だけ、ふりがなを付ける。
