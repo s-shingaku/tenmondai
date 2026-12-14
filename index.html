@@ -1838,6 +1838,7 @@ html.kbg8:not(.hon-mode):not(.tenka-mode) .links,html.kbg8:not(.hon-mode):not(.t
 .skmc .skmh{grid-column:1;grid-row:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
 .skmc .skmh .ty{margin-left:0}
 .skmc .skmhn{grid-column:1;grid-row:2;font-size:13px;color:#5b5446;line-height:1.45;overflow-wrap:anywhere}
+.sklock h3 small{display:block;margin:3px 0 0;font-size:11px;line-height:1.55}   /* U81（相談109＝D105 の1の2）：見出しの小さな字は見出しの下の2行（2行目は <br> のあと） */
 .skmc .skmg{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:1px;align-self:start}
 .skmc .skmg small{font-size:11px;color:#6b6250;white-space:nowrap;line-height:1.3}
 .skmc .skmg .skmsv{display:block;overflow:visible}
@@ -11740,6 +11741,7 @@ function skMoonF(d,k,M,lv){
   if(r.t==="plays")return (d.plays||0)>=v?1:0;
   return r.c(ctx(d))?1:0}
 const skMoonHint=k=>{if(SKD[k])return SKD[k].how.t==="shop"?"店で買える":`${chNo(SKD[k].ch)}の星を灯していくと取得できる`;const r=ROAD.find(x=>x.id==="sk:"+k);return r&&r.t==="plays"?"今日の観測を1回終えると手に入る":"レベルが上がると手に入る"};
+const SKM_FULL='条件を満たした！ 下の<span style="white-space:nowrap">「次のスキル」</span>から順に手に入る';   // U81（相談109＝D105 の1の1）：第1章（開く道筋＝SKD にない）のスキルで、満月（skMoonF が 1）なのにまだ手に入っていないカードのヒント。満月でないときは skMoonHint のまま。「次のスキル」は途中で折り返さない
 let skmSvgN=0;   // 月の絵のグラデーションの id（たたんだ章〈details〉の中の絵の id を指すと Chromium で塗られないので、絵ごとに別の id）
 function skMoonSvg(f){const r=17,c=20,id="skmgr"+(++skmSvgN);let lit="";
   if(f>=1)lit=`<circle cx="${c}" cy="${c}" r="${r}" fill="url(#${id})"/>`;
@@ -11940,7 +11942,7 @@ function skills(){
     ${s.ty==="slot"?`<button class="btn ${on?"ghost":""}" data-eq="${k}" ${!on&&d.eq.length>=n?"disabled":""}>${on?"外す":d.eq.length>=n?"枠がいっぱい":"付ける"}</button>`:""}</div>`};
   let skmDirty=false;
   const lock=k=>{const v=skRv(d,k),r=SKD[k],nx=skRoadNx(d,k),wz=v>=1||nx,ef=v>=2,hw=v>=3||nx,f=skMoonF(d,k),sg=f===null?-1:skmSt(f),gl=f!==null&&skMoonGlow(d,k,sg);if(gl)skmDirty=true;   // TM1（D104 の2）：人物とヒントと月は最初から。技の名前 → 効き目 → くわしい手に入れ方はレベルで
-    return `<div class="skc lock skmc" data-lk="${k}"><div class="skmh"><b class="nm skmwho">${wz?skNmCard(d,k):esc(skWho(k))}</b>${r&&r.how.t==="shop"?`<span class="ty shop">店</span>`:""}</div>${f===null?"":`<div class="skmg${gl?" skmgl":""}" data-st="${sg}">${skMoonSvg(f)}<small>${SKM_NM[sg]}</small></div>`}<div class="skmhn">${skMoonHint(k)}</div>
+    return `<div class="skc lock skmc" data-lk="${k}"><div class="skmh"><b class="nm skmwho">${wz?skNmCard(d,k):esc(skWho(k))}</b>${r&&r.how.t==="shop"?`<span class="ty shop">店</span>`:""}</div>${f===null?"":`<div class="skmg${gl?" skmgl":""}" data-st="${sg}">${skMoonSvg(f)}<small>${SKM_NM[sg]}</small></div>`}<div class="skmhn">${!r&&f!==null&&f>=1?SKM_FULL:skMoonHint(k)}</div>
     ${wz?"":`<div class="skmlk"><span>技の名前：</span>？？？</div>`}<div class="skmlk"><span>効き目：</span>${ef?skDs(d,k,1):"？？？"}</div><div class="skmlk"><span>くわしい手に入れ方：</span>${hw?skHow(d,k):"？？？"}</div>${ef&&spNeed(k)?`<div class="skmlk"><span>取得に：</span>スキルポイント<span class="spdot">${spDots(spCost(k))}</span></div>`:""}</div>`};
   const chs=[CFG.ch[0].id,...chList().filter(ch=>SK_CH[ch])].filter((v,i,a)=>a.indexOf(v)===i);
   // SS1（S7、相談51）：まだ手に入れていないスキルは、今の章のぶんだけ開き、ほかの章は「明月の章　手に入れていないスキル　6つ ▶」の1行にたたむ（押すと今と同じ枠が開く。開いた章は、この画面を描き直しても開いたまま。言い方は U43〈v67〉）
@@ -11956,7 +11958,7 @@ function skills(){
   ${spOpenHtml(d)}
   ${skLkBox(d)}
   <div class="branch"><h3>いつも効くスキル<small>経験値 合計＋${pct}％（${skOgori(d)>0?"付けているスキルもふくむ。":""}上限＋${CFG.expCap}％）</small></h3><div class="sopts">${pas.length?pas.map(card).join(""):`<div class="skc secret"><div class="ds">まだありません</div></div>`}</div></div>
-  ${lockH?`<div class="branch sklock"><h3>まだ手に入れていないスキル<small>${skKaitai(d)?"解体新書で、中身が全部分かる":"レベルが1上がるたびに、1つ分かる"}</small></h3><div class="sopts">${lockH}</div></div>`:""}
+  ${lockH?`<div class="branch sklock"><h3>まだ手に入れていないスキル<small>${skKaitai(d)?"解体新書で、中身が全部分かる":"？？？は、レベルが1上がるたびに1つ分かる"}<br>満月は条件を満たした印（月は近づくほど満ちる）</small></h3><div class="sopts">${lockH}</div></div>`:""}
   ${skNextHtml(d)}<div class="row"><button class="btn ghost" id="back">ホームへ</button></div></div>`;
   app.innerHTML=h;
   if(skmDirty)save(d);   // TM1：光らせた段（d.sk.mg）
